@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vào lớp | Học Hóa cùng Thầy Lộc</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 50%, #0f766e 100%);
+      color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .card {
+      width: 100%; max-width: 420px; background: #fff; border-radius: 18px;
+      padding: 28px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .sub { color: #64748b; font-size: 0.95rem; margin-bottom: 20px; line-height: 1.5; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin: 14px 0 6px; }
+    input, select {
+      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 1rem; font: inherit; background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+    .btn {
+      width: 100%; margin-top: 20px; border: 0; border-radius: 10px; padding: 13px;
+      background: #0f172a; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    .btn:hover { background: #1e293b; }
+    .err {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+      background: #ffe4e6; color: #9f1239; font-size: 0.9rem;
+    }
+    .err.show { display: block; }
+    .hint { margin-top: 16px; font-size: 0.85rem; color: #64748b; text-align: center; line-height: 1.45; }
+    .badge {
+      display: inline-block; background: #ecfdf5; color: #047857; font-size: 0.8rem;
+      font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Lớp Hóa 10</div>
+    <h1>Vào lớp học</h1>
+    <p class="sub">Chọn <b>mã lớp</b> thầy đã gửi và nhập <b>họ tên</b> của em để bắt đầu học.</p>
+
+    <label for="classCode">Mã lớp</label>
+    <select id="classCode">
+      <option value="">— Đang tải danh sách lớp —</option>
+    </select>
+
+    <label for="studentName">Họ và tên</label>
+    <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name">
+
+    <button type="button" class="btn" id="goBtn">Bắt đầu học</button>
+    <div class="err" id="err"></div>
+    <p class="hint" id="classHint">Nếu không thấy mã lớp của mình, báo thầy kiểm tra trang Quản lý lớp.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const next = params.get("next") || "index.html";
+      const codeSel = document.getElementById("classCode");
+      const nameInput = document.getElementById("studentName");
+      const err = document.getElementById("err");
+      const P = window.HocHoaProgress;
+
+      if (P && P.isLoggedIn()) {
+        location.replace(next);
+        return;
+      }
+      if (P.getStudentName()) nameInput.value = P.getStudentName();
+      var savedCode = P.getClassCode ? P.getClassCode() : "";
+
+
+      function showErr(msg) {
+        err.textContent = msg;
+        err.classList.add("show");
+      }
+
+      function fillCodes(rows) {
+        codeSel.innerHTML = "";
+        const opt0 = document.createElement("option");
+        opt0.value = "";
+        opt0.textContent = rows.length ? "— Chọn mã lớp —" : "— Chưa có lớp (báo thầy) —";
+        codeSel.appendChild(opt0);
+        rows.forEach(function (r) {
+          const o = document.createElement("option");
+          o.value = r.code;
+          o.textContent = r.code + (r.name ? " — " + r.name : "");
+          codeSel.appendChild(o);
+        });
+        var hint = document.getElementById("classHint");
+        if (hint && rows.length) {
+          hint.textContent = "Chọn đúng mã thầy gửi (vd. 10A1). Họ tên ghi rõ của em.";
+        }
+      }
+
+      (async function init() {
+        var rows = [];
+        try {
+          if (P.refreshClassList) rows = await P.refreshClassList();
+        } catch (e) {}
+        if (!rows || !rows.length) {
+          var codes = P.allowedClassCodes ? P.allowedClassCodes() : [];
+          rows = codes.map(function (c) {
+            return { code: c, name: P.classNameOf ? P.classNameOf(c) : c };
+          });
+        }
+        fillCodes(rows || []);
+        if (savedCode) {
+          codeSel.value = savedCode;
+          if (codeSel.value !== savedCode) {
+            // mã cũ không còn trong list — vẫn thêm option để không kẹt
+            var o = document.createElement("option");
+            o.value = savedCode;
+            o.textContent = savedCode + " (đã đăng nhập)";
+            codeSel.appendChild(o);
+            codeSel.value = savedCode;
+          }
+        }
+        // Đã có phiên → vào thẳng, không bắt form lại
+        if (P.isLoggedIn()) {
+          location.replace(next);
+          return;
+        }
+      })();
+
+      async function submit() {
+        err.classList.remove("show");
+        try {
+          if (P.refreshClassList) await P.refreshClassList();
+        } catch (e) {}
+
+        var code = (codeSel.value || "").trim();
+        var name = (nameInput.value || "").trim();
+        if (!code) {
+          showErr("Em chưa chọn mã lớp. Hãy chọn mã thầy gửi (vd. 10A1) trong danh sách.");
+          codeSel.focus();
+          return;
+        }
+        if (!name) {
+          showErr("Em chưa nhập họ tên.");
+          nameInput.focus();
+          return;
+        }
+
+        const res = P.login(code, name);
+        if (!res.ok) {
+          var allowed = P.allowedClassCodes ? P.allowedClassCodes().join(", ") : "";
+          showErr((res.error || "Không vào được lớp.") + (allowed ? " Mã đang mở: " + allowed : ""));
+          return;
+        }
+        if (P.cloudEnabled()) {
+          P.pullCloudForStudent(res.studentName).finally(function () {
+            location.href = next;
+          });
+        } else {
+          location.href = next;
+        }
+      }
+
+      document.getElementById("goBtn").onclick = submit;
+      nameInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") submit();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theo dõi lớp | Học Hóa cùng Thầy Lộc</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f1f5f9; color: #0f172a; }
+    header {
+      background: #0f172a; color: #fff; padding: 16px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    header a { color: #93c5fd; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; }
+    .meta { color: #64748b; font-size: 0.9rem; }
+    .gate {
+      max-width: 380px; margin: 40px auto; background: #fff; border-radius: 14px;
+      padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+    .gate input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; margin: 8px 0 12px; }
+    .btn {
+      border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer;
+      background: #0f172a; color: #fff; font: inherit;
+    }
+    .btn.ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn.sm { padding: 6px 10px; font-size: 0.85rem; }
+    .hidden { display: none !important; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0;
+    }
+    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: #fff; border-radius: 12px; padding: 14px 12px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04); border: 1px solid #e2e8f0;
+    }
+    .stat b { display: block; font-size: 1.5rem; line-height: 1.2; }
+    .stat span { font-size: 0.8rem; color: #64748b; }
+    .stat.warn b { color: #b45309; }
+    .stat.bad b { color: #b91c1c; }
+    .stat.ok b { color: #15803d; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; align-items: center; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 6px 12px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; font: inherit;
+    }
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .search {
+      flex: 1; min-width: 160px; padding: 8px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font: inherit;
+    }
+    .status {
+      font-size: 0.85rem; padding: 6px 10px; border-radius: 8px;
+      background: #fef3c7; color: #92400e;
+    }
+    .status.ok { background: #dcfce7; color: #166534; }
+
+    .student {
+      background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04); border: 1px solid #e2e8f0;
+    }
+    .student.flag-idle { border-left: 4px solid #f59e0b; }
+    .student.flag-low { border-left: 4px solid #ef4444; }
+    .student.flag-ok { border-left: 4px solid #22c55e; }
+    .row-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .student h2 { margin: 0; font-size: 1.1rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 3px 8px;
+      border-radius: 999px; background: #e2e8f0; color: #334155;
+    }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.warn { background: #fef3c7; color: #92400e; }
+    .tag.bad { background: #fee2e2; color: #b91c1c; }
+    .summary-line { margin-top: 8px; font-size: 0.9rem; color: #475569; }
+    .lesson { border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+    .lesson-title { font-weight: 600; font-size: 0.95rem; }
+    .sections { margin: 6px 0 0; padding-left: 18px; color: #64748b; font-size: 0.88rem; }
+    .empty { text-align: center; color: #64748b; padding: 28px 12px; background: #fff; border-radius: 12px; }
+    details summary { cursor: pointer; color: #2563eb; font-size: 0.9rem; font-weight: 600; margin-top: 8px; }
+    .remind {
+      margin-top: 10px; padding: 10px 12px; background: #fff7ed; border: 1px solid #fed7aa;
+      border-radius: 10px; font-size: 0.88rem; color: #9a3412;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Theo dõi lớp</strong>
+      <div class="meta" id="classMeta" style="color:#94a3b8"></div>
+    </div>
+    <div><a href="quan-ly-lop.html">Quản lý lớp</a> · <a href="index.html">Trang chủ</a></div>
+  </header>
+
+  <div class="wrap">
+    <div class="gate" id="gate">
+      <h1>Dành cho giáo viên</h1>
+      <p class="meta">Nhập PIN để xem hoạt động cả lớp và lọc em cần nhắc.</p>
+      <label for="pin"><b>PIN</b></label>
+      <input id="pin" type="password" placeholder="PIN giáo viên" autocomplete="current-password">
+      <button type="button" class="btn" id="pinBtn">Vào theo dõi</button>
+      <p class="meta" style="margin-top:12px">PIN trong config.js (TEACHER_PIN)</p>
+    </div>
+
+    <div id="app" class="hidden">
+      <h1>Tổng quan lớp</h1>
+      <p class="meta" id="subMeta"></p>
+
+      <div class="stats" id="stats">
+        <div class="stat"><b id="stTotal">0</b><span>Học sinh đã vào</span></div>
+        <div class="stat ok"><b id="stActive">0</b><span>Học trong 3 ngày</span></div>
+        <div class="stat warn"><b id="stIdle">0</b><span>Im ≥ 3 ngày</span></div>
+        <div class="stat bad"><b id="stLow">0</b><span>Điểm TN yếu</span></div>
+      </div>
+
+      <div class="toolbar">
+        <select id="classFilter" class="search" style="max-width:200px;flex:0 0 auto"></select>
+        <input class="search" id="search" type="search" placeholder="Tìm theo tên…">
+        <div class="filters" id="filters">
+          <button type="button" class="chip active" data-f="all">Tất cả</button>
+          <button type="button" class="chip" data-f="idle">Cần nhắc</button>
+          <button type="button" class="chip" data-f="noquiz">Chưa làm TN</button>
+          <button type="button" class="chip" data-f="low">Điểm yếu</button>
+          <button type="button" class="chip" data-f="ok">Đang ổn</button>
+        </div>
+        <button type="button" class="btn" id="refreshBtn">Làm mới</button>
+        <button type="button" class="btn ghost" id="exportBtn">Xuất JSON</button>
+        <button type="button" class="btn ghost" id="clearClassBtn" title="Xóa toàn bộ HS của lớp đang lọc">Xóa HS lớp này</button>
+        <span class="status" id="cloudStatus">…</span>
+      </div>
+
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>
+    const P = window.HocHoaProgress;
+    const C = window.HocHoaConfig || {};
+    const PIN_KEY = "hoc-hoa-thay-loc.teacher";
+    const IDLE_DAYS = 3;
+    const LOW_RATIO = 0.5;
+
+    let allStudents = [];
+    let filter = "all";
+    let query = "";
+
+    document.getElementById("classMeta").textContent =
+      (C.CLASS_NAME || "Hóa 10") + " · Mã " + (C.CLASS_CODE || "H10-26");
+
+    function unlock() {
+      document.getElementById("gate").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      load();
+    }
+    if (sessionStorage.getItem(PIN_KEY) === "1") unlock();
+    document.getElementById("pinBtn").onclick = function () {
+      if ((document.getElementById("pin").value || "").trim() === String(C.TEACHER_PIN || "")) {
+        sessionStorage.setItem(PIN_KEY, "1");
+        unlock();
+      } else alert("PIN không đúng.");
+    };
+
+    function daysSince(iso) {
+      if (!iso) return 999;
+      const t = new Date(iso).getTime();
+      if (Number.isNaN(t)) return 999;
+      return (Date.now() - t) / 86400000;
+    }
+
+    function analyze(s) {
+      const lessons = s.lessons || {};
+      const ids = Object.keys(lessons);
+      let quizDone = 0;
+      let quizWeak = 0;
+      let sectionCount = 0;
+      let bestLine = [];
+
+      ids.forEach(function (lid) {
+        const L = lessons[lid];
+        sectionCount += (L.sections || []).length;
+        const parts = L.quizParts || {};
+        const pkeys = Object.keys(parts);
+        if (pkeys.length) {
+          quizDone += 1;
+          pkeys.forEach(function (p) {
+            const q = parts[p];
+            if (q.total > 0 && q.score / q.total < LOW_RATIO) quizWeak += 1;
+          });
+        } else if (L.quiz) {
+          quizDone += 1;
+          if (L.quiz.total > 0 && L.quiz.score / L.quiz.total < LOW_RATIO) quizWeak += 1;
+        }
+      });
+
+      const idle = daysSince(s.lastActive) >= IDLE_DAYS;
+      const noQuiz = ids.length > 0 && quizDone === 0;
+      const neverOpened = ids.length === 0;
+      const low = quizWeak > 0;
+      const ok = !idle && !low && quizDone > 0;
+
+      let flag = "ok";
+      if (idle || neverOpened) flag = "idle";
+      if (low) flag = "low";
+      if (ok) flag = "ok";
+
+      return {
+        idle: idle,
+        noQuiz: noQuiz || neverOpened,
+        low: low,
+        ok: ok,
+        flag: flag,
+        lessonCount: ids.length,
+        sectionCount: sectionCount,
+        quizDone: quizDone,
+        quizWeak: quizWeak,
+      };
+    }
+
+    function renderStats(list) {
+      let active = 0, idle = 0, low = 0;
+      list.forEach(function (s) {
+        const a = analyze(s);
+        if (daysSince(s.lastActive) < IDLE_DAYS) active += 1;
+        if (a.idle || a.noQuiz) idle += 1;
+        if (a.low) low += 1;
+      });
+      document.getElementById("stTotal").textContent = list.length;
+      document.getElementById("stActive").textContent = active;
+      document.getElementById("stIdle").textContent = idle;
+      document.getElementById("stLow").textContent = low;
+    }
+
+    function matchFilter(s, a) {
+      if (filter === "all") return true;
+      if (filter === "idle") return a.idle || a.noQuiz;
+      if (filter === "noquiz") return a.noQuiz;
+      if (filter === "low") return a.low;
+      if (filter === "ok") return a.ok;
+      return true;
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("list");
+      const q = query.trim().toLowerCase();
+      const rows = allStudents.filter(function (s) {
+        const a = analyze(s);
+        if (!matchFilter(s, a)) return false;
+        if (q && s.name.toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+      if (!allStudents.length) {
+        listEl.innerHTML =
+          "<div class='empty'>Chưa có học sinh. Gửi link + mã <b>" +
+          P.expectedClassCode() +
+          "</b> cho lớp; khi em vào học, danh sách hiện tại đây.</div>";
+        return;
+      }
+      if (!rows.length) {
+        listEl.innerHTML = "<div class='empty'>Không có học sinh khớp bộ lọc / tìm kiếm.</div>";
+        return;
+      }
+
+      listEl.innerHTML = rows
+        .map(function (s) {
+          const a = analyze(s);
+          const badges = [];
+          if (a.idle) badges.push('<span class="tag warn">Im ≥ ' + IDLE_DAYS + ' ngày</span>');
+          if (a.noQuiz) badges.push('<span class="tag warn">Chưa làm TN</span>');
+          if (a.low) badges.push('<span class="tag bad">Điểm TN yếu</span>');
+          if (a.ok) badges.push('<span class="tag ok">Đang ổn</span>');
+          if (!a.idle && !a.ok && a.quizDone) badges.push('<span class="tag">Đã có TN</span>');
+
+          const lessonIds = Object.keys(s.lessons || {});
+          const lessonsHtml = lessonIds
+            .map(function (lid) {
+              const L = s.lessons[lid];
+              const labels = (L.sections || []).map(function (id) {
+                return P.sectionLabel(lid, id);
+              });
+              const parts = L.quizParts || {};
+              const pkeys = Object.keys(parts);
+              let quizTags = "";
+              if (pkeys.length) {
+                quizTags = pkeys
+                  .map(function (p) {
+                    const q = parts[p];
+                    const weak = q.total > 0 && q.score / q.total < LOW_RATIO;
+                    return (
+                      '<span class="tag ' +
+                      (weak ? "bad" : "ok") +
+                      '">' +
+                      P.partLabel(p) +
+                      ": " +
+                      q.score +
+                      "/" +
+                      q.total +
+                      "</span>"
+                    );
+                  })
+                  .join(" ");
+              } else if (L.quiz) {
+                const weak = L.quiz.total > 0 && L.quiz.score / L.quiz.total < LOW_RATIO;
+                quizTags =
+                  '<span class="tag ' +
+                  (weak ? "bad" : "ok") +
+                  '">TN ' +
+                  L.quiz.score +
+                  "/" +
+                  L.quiz.total +
+                  "</span>";
+              } else {
+                quizTags = '<span class="tag warn">Chưa TN</span>';
+              }
+              return (
+                '<div class="lesson"><div class="lesson-title">' +
+                P.lessonTitle(lid) +
+                (L.dwellMs ? ' <span class="tag">' + P.formatDuration(L.dwellMs) + "</span>" : "") +
+                '</div><div style="margin-top:6px">' +
+                quizTags +
+                "</div>" +
+                (labels.length
+                  ? '<ul class="sections">' +
+                    labels
+                      .map(function (t) {
+                        return "<li>" + t + "</li>";
+                      })
+                      .join("") +
+                    "</ul>"
+                  : "") +
+                "</div>"
+              );
+            })
+            .join("");
+
+          let remind = "";
+          if (a.idle || a.noQuiz || a.low) {
+            const bits = [];
+            if (a.idle) bits.push("đã không vào học ≥ " + IDLE_DAYS + " ngày");
+            if (a.noQuiz) bits.push("chưa làm trắc nghiệm");
+            if (a.low) bits.push("có phần TN dưới 50%");
+            remind =
+              '<div class="remind">📌 Gợi ý nhắc: <b>' +
+              s.name +
+              "</b> " +
+              bits.join("; ") +
+              ".</div>";
+          }
+
+          const classTag = s.classCode
+            ? '<span class="tag">' + s.classCode + "</span> "
+            : "";
+          return (
+            '<article class="student flag-' +
+            a.flag +
+            '"><div class="row-top"><div><h2>' +
+            s.name +
+            '</h2><p class="meta">' +
+            classTag +
+            "Hoạt động: " +
+            P.formatRelative(s.lastActive) +
+            " · " +
+            a.lessonCount +
+            " bài · " +
+            a.sectionCount +
+            ' mục</p></div><div class="badges">' +
+            badges.join("") +
+            ' <button type="button" class="btn ghost sm js-del-hs" data-name="' +
+            s.name.replace(/"/g, "") +
+            '" data-class="' +
+            (s.classCode || "") +
+            '">Xóa HS</button>' +
+            '</div></div><p class="summary-line">' +
+            (a.quizDone
+              ? "Đã làm TN trên " + a.quizDone + " bài"
+              : "Chưa có bài trắc nghiệm") +
+            "</p>" +
+            remind +
+            (lessonIds.length
+              ? "<details><summary>Chi tiết bài học</summary>" + lessonsHtml + "</details>"
+              : "<p class='meta'>Chưa mở bài nào</p>") +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
+    function fillClassFilter() {
+      const sel = document.getElementById("classFilter");
+      if (!sel || !P.allowedClassCodes) return;
+      const codes = P.allowedClassCodes();
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">Tất cả lớp</option>' +
+        codes.map(function (c) {
+          const label = P.classNameOf ? P.classNameOf(c) : c;
+          return '<option value="' + c + '">' + c + " — " + label + "</option>";
+        }).join("");
+      if (cur) sel.value = cur;
+    }
+
+    let classFilter = "";
+
+    async function load() {
+      const st = document.getElementById("cloudStatus");
+      if (P.cloudEnabled()) {
+        st.textContent = "Cloud: Supabase";
+        st.className = "status ok";
+      } else {
+        st.textContent = "Local — chưa gắn Supabase";
+        st.className = "status";
+      }
+      if (P.refreshClassList) {
+        try { await P.refreshClassList(); } catch (e) {}
+      }
+      fillClassFilter();
+      const codes = P.allowedClassCodes ? P.allowedClassCodes() : [P.expectedClassCode()];
+      document.getElementById("subMeta").textContent =
+        "Mã lớp: " + codes.join(", ") + " · " + (C.TEACHER_EMAIL || "");
+
+      document.getElementById("list").innerHTML = "<p class='meta'>Đang tải…</p>";
+      try {
+        allStudents = await P.listStudentsCloud(classFilter || null);
+      } catch (e) {
+        allStudents = P.listStudents();
+      }
+      renderStats(allStudents);
+      renderList();
+    }
+
+    const cf = document.getElementById("classFilter");
+    if (cf) cf.onchange = function () {
+      classFilter = (cf.value || "").trim();
+      load();
+    };
+    document.getElementById("refreshBtn").onclick = load;
+    document.getElementById("exportBtn").onclick = function () {
+      const blob = new Blob([JSON.stringify(P.loadAll(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tien-do-lop-" + P.expectedClassCode() + ".json";
+      a.click();
+    };
+    document.getElementById("search").oninput = function (e) {
+      query = e.target.value || "";
+      renderList();
+    };
+    document.querySelectorAll("#filters .chip").forEach(function (btn) {
+      btn.onclick = function () {
+        document.querySelectorAll("#filters .chip").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        btn.classList.add("active");
+        filter = btn.getAttribute("data-f");
+        renderList();
+      };
+    });
+
+    document.getElementById("list").addEventListener("click", async function (e) {
+      var btn = e.target.closest(".js-del-hs");
+      if (!btn) return;
+      var name = btn.getAttribute("data-name");
+      var code = btn.getAttribute("data-class") || classFilter || "";
+      if (!confirm("Xóa tiến độ của học sinh «" + name + "»" + (code ? (" (lớp " + code + ")") : "") + "?\nEm có thể vào học lại như mới.")) return;
+      var r = await P.deleteStudent(name, code);
+      if (!r || !r.ok) {
+        alert("Không xóa được: " + ((r && r.error) || "lỗi"));
+        return;
+      }
+      load();
+    });
+
+    var clearBtn = document.getElementById("clearClassBtn");
+    if (clearBtn) {
+      clearBtn.onclick = async function () {
+        var code = classFilter || "";
+        if (!code) {
+          alert("Hãy chọn một lớp trên danh sách lọc (không để «Tất cả lớp») rồi bấm Xóa HS lớp này.");
+          return;
+        }
+        if (!confirm("Xóa TOÀN BỘ học sinh đã theo dõi của lớp «" + code + "»?\nKhông hoàn tác được trên Cloud.")) return;
+        if (!confirm("Xác nhận lần 2: xóa hết HS lớp " + code + "?")) return;
+        var r = await P.deleteStudentsByClass(code);
+        if (!r || !r.ok) {
+          alert("Không xóa được: " + ((r && r.error) || "lỗi"));
+          return;
+        }
+        load();
+      };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 1. Thành phần của nguyên tử | Học Hóa cùng Thầy Lộc</title>
+  <meta name="description" content="Bài 1 Hóa 10 - Thành phần của nguyên tử: proton, neutron, electron, số hiệu Z, số khối A. Học theo chương trình KNTT.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #06b6d4;
+      --dark: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      --font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .back {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+    }
+    .back:hover { background: #dbeafe; text-decoration: none; }
+    .prog { height: 4px; background: #e2e8f0; }
+    .bar { height: 100%; width: 0; background: var(--grad); transition: width 0.1s linear; }
+
+    /* Layout */
+    .layout {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+    }
+    .side {
+      position: sticky;
+      top: 72px;
+      height: max-content;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+    .side h3 { margin: 0 0 12px; font-size: 0.95rem; }
+    .side a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .side a:hover, .side a.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 32px 28px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+      border-color: #dbeafe;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.2;
+      margin: 14px 0 8px;
+      font-weight: 800;
+    }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+
+    .card {
+      padding: 26px 24px;
+      margin-top: 18px;
+      scroll-margin-top: 80px;
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .card h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card p { margin: 0 0 12px; }
+    .card ul, .card ol { margin: 0 0 14px; padding-left: 1.3em; }
+    .card li { margin-bottom: 6px; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .box b { display: block; margin-bottom: 4px; color: var(--dark); }
+
+    .callout {
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+    }
+    .memory {
+      padding: 16px 18px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+    }
+    .note {
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    /* Atom illustration */
+    .atom {
+      height: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #eff6ff, #f8fafc);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .nucleus {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      background: var(--grad);
+      z-index: 2;
+      box-shadow: 0 0 0 8px rgba(37,99,235,0.15);
+    }
+    .orbit {
+      position: absolute;
+      border: 2px solid #93c5fd;
+      border-radius: 50%;
+      width: 210px;
+      height: 120px;
+      transform: rotate(28deg);
+      animation: spin 8s linear infinite;
+    }
+    .orbit.o2 {
+      transform: rotate(-32deg);
+      width: 190px;
+      height: 100px;
+      animation-direction: reverse;
+      animation-duration: 11s;
+      border-color: #67e8f9;
+    }
+    .dot {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      box-shadow: 0 0 0 5px rgba(14,165,233,0.25);
+    }
+    .d1 { left: 26%; top: 32%; }
+    .d2 { right: 24%; bottom: 28%; }
+    @keyframes spin {
+      from { transform: rotate(28deg); }
+      to { transform: rotate(388deg); }
+    }
+    .orbit.o2 { animation-name: spin2; }
+    @keyframes spin2 {
+      from { transform: rotate(-32deg); }
+      to { transform: rotate(-392deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit, .orbit.o2 { animation: none; }
+    }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 14px 0;
+      overflow-x: auto;
+      display: block;
+    }
+    .data-table table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    .data-table th, .data-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .data-table th {
+      background: #eff6ff;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .data-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .formula {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+
+    .example {
+      padding: 16px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    .answer, .result {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .answer.show, .result.show { display: block; }
+
+    .option {
+      display: block;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option:hover { background: #f8fafc; border-color: #bfdbfe; }
+    .option input { margin-right: 8px; }
+
+    .quiz-q {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-q:last-of-type { border-bottom: none; }
+    .quiz-q.quiz-correct {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-wrong {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-unanswered {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .question-feedback {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .question-explanation {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-year {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      z-index: 40;
+    }
+    .top-btn.show { display: grid; place-items: center; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 0 14px; }
+      .side { position: relative; top: 0; }
+      .grid2 { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .card { padding: 20px 16px; }
+      .history-item { grid-template-columns: 70px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="head">
+      <a class="logo" href="index.html">🧪 Học Hóa cùng <span>Thầy Lộc</span></a>
+      <a class="back" href="index.html#lessons">← Danh sách bài học</a>
+    </div>
+    <div class="prog"><div id="bar" class="bar"></div></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <h3>📑 Mục lục</h3>
+      <a href="#muctieu">🎯 Mục tiêu</a>
+      <a href="#lichsu">📜 Lịch sử phát hiện</a>
+      <a href="#cautao">📖 Cấu tạo nguyên tử</a>
+      <a href="#bangso">📊 Bảng số liệu</a>
+      <a href="#kichthuoc">📐 Kích thước &amp; khối lượng</a>
+      <a href="#za">🔢 Số hiệu Z &amp; số khối A</a>
+      <a href="#minhhoa">🧪 Hình minh họa</a>
+      <a href="#vidu">💡 Ví dụ</a>
+      <a href="#luyentap">📝 Luyện tập</a>
+      <a href="#quiz">❓ Trắc nghiệm</a>
+      <a href="#ghinho">⭐ Ghi nhớ</a>
+    </aside>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <span class="badge">🧪 HÓA HỌC 10 · KNTT</span>
+        <h1>Bài 1. Thành phần của nguyên tử</h1>
+        <p class="muted">Nguyên tử gồm những hạt gì? Proton, neutron, electron được phát hiện như thế nào? Số hiệu nguyên tử và số khối là gì?</p>
+      </section>
+
+      <!-- Mục tiêu -->
+      <section id="muctieu" class="card">
+        <h2>🎯 Mục tiêu bài học</h2>
+        <div class="grid2">
+          <div class="box">
+            <b>Kiến thức</b>
+            Trình bày được thành phần của nguyên tử: hạt nhân (proton, neutron) và lớp vỏ (electron); điện tích, khối lượng mỗi loại hạt.
+          </div>
+          <div class="box">
+            <b>So sánh &amp; vận dụng</b>
+            So sánh khối lượng electron với proton/neutron; kích thước hạt nhân với nguyên tử. Tính số p, n, e từ Z và A.
+          </div>
+        </div>
+      </section>
+
+      <!-- Lịch sử -->
+      <section id="lichsu" class="card">
+        <h2>📜 Các loại hạt cấu tạo nên nguyên tử – Lịch sử phát hiện</h2>
+        <p>Các nhà khoa học đã lần lượt phát hiện các hạt cấu tạo nên nguyên tử qua các thí nghiệm quan trọng:</p>
+
+        <div class="history-item">
+          <div class="history-year">1897</div>
+          <div>
+            <b>J. J. Thomson (Anh)</b> — thí nghiệm phóng điện qua không khí loãng, phát hiện chùm tia từ cực âm bị hút về phía cực dương → hạt mang điện âm: <b>electron</b>.
+          </div>
+        </div>
+        <div class="history-item">
+          <div class="history-year">1911</div>
+          <div>
+            <b>E. Rutherford (New Zealand)</b> — bắn phá lá vàng mỏng bằng hạt α. Hầu hết hạt α xuyên thẳng → nguyên tử cấu tạo <b>rỗng</b>, ở tâm có <b>hạt nhân</b> mang điện dương, kích thước rất nhỏ.
+          </div>
+        </div>
+        <div class="history-item">
+          <div class="history-year">1918</div>
+          <div>
+            <b>Rutherford</b> và cộng sự dùng hạt α bắn phá nitrogen → phát hiện hạt <b>proton</b>.
+          </div>
+        </div>
+        <div class="history-item">
+          <div class="history-year">1932</div>
+          <div>
+            <b>J. Chadwick (Anh)</b> — bắn phá beryllium bằng hạt α → phát hiện hạt <b>neutron</b>.
+          </div>
+        </div>
+
+        <div class="callout">
+          <b>Kết luận:</b> Proton, neutron và electron là các hạt cấu tạo nên nguyên tử.
+        </div>
+        <p class="muted" style="font-size:0.88rem;margin:0;">(*) Hạt α: hạt nhân helium, mang điện tích dương.</p>
+      </section>
+
+      <!-- Cấu tạo -->
+      <section id="cautao" class="card">
+        <h2>📖 Thành phần cấu tạo của nguyên tử</h2>
+        <ul>
+          <li><b>Hạt nhân (nucleus):</b> nằm ở tâm nguyên tử, chứa các <b>proton</b> (điện tích dương) và <b>neutron</b> (không mang điện).</li>
+          <li><b>Vỏ nguyên tử:</b> chứa các <b>electron</b> (điện tích âm), chuyển động rất nhanh xung quanh hạt nhân.</li>
+        </ul>
+        <div class="callout">
+          Trong nguyên tử, <b>số proton = số electron</b> → nguyên tử <b>trung hòa điện</b>.
+        </div>
+        <p>Khối lượng electron rất nhỏ so với proton và neutron, nên <b>khối lượng nguyên tử tập trung hầu hết ở hạt nhân</b>.</p>
+      </section>
+
+      <!-- Bảng số liệu -->
+      <section id="bangso" class="card">
+        <h2>📊 Bảng 1.1. Khối lượng, điện tích các hạt</h2>
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạt</th>
+                <th>Kí hiệu</th>
+                <th>Khối lượng (kg)</th>
+                <th>Khối lượng (amu)</th>
+                <th>Điện tích (C)</th>
+                <th>Điện tích tương đối</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Proton</b></td>
+                <td>p</td>
+                <td>1,672 × 10<sup>−27</sup></td>
+                <td>≈ 1</td>
+                <td>1,602 × 10<sup>−19</sup></td>
+                <td><b>+1</b></td>
+              </tr>
+              <tr>
+                <td><b>Neutron</b></td>
+                <td>n</td>
+                <td>1,675 × 10<sup>−27</sup></td>
+                <td>≈ 1</td>
+                <td>0</td>
+                <td><b>0</b></td>
+              </tr>
+              <tr>
+                <td><b>Electron</b></td>
+                <td>e</td>
+                <td>9,109 × 10<sup>−31</sup></td>
+                <td>≈ 1/1837 ≈ 0,00055</td>
+                <td>−1,602 × 10<sup>−19</sup></td>
+                <td><b>−1</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          💡 <b>Nhớ nhanh:</b> p và n gần bằng 1 amu; electron nhẹ hơn khoảng <b>1836 lần</b> so với proton.
+        </div>
+      </section>
+
+      <!-- Kích thước & khối lượng -->
+      <section id="kichthuoc" class="card">
+        <h2>📐 Kích thước và khối lượng của nguyên tử</h2>
+
+        <h3>1. Kích thước</h3>
+        <p>Kích thước nguyên tử là khoảng không gian do electron chuyển động tạo ra. Nếu coi nguyên tử như khối cầu, đường kính khoảng <b>10<sup>−10</sup> m</b>.</p>
+        <ul>
+          <li>1 pm = 10<sup>−12</sup> m; 1 Å = 10<sup>−10</sup> m</li>
+          <li>Nguyên tử hydrogen có bán kính khoảng <b>53 pm</b></li>
+          <li>Hạt nhân có đường kính khoảng <b>10<sup>−2</sup> pm</b> — nhỏ hơn rất nhiều so với nguyên tử</li>
+        </ul>
+
+        <div class="note">
+          <b>Ví dụ hình dung:</b> Nếu phóng đại nguyên tử vàng lên 1 tỉ (10<sup>9</sup>) lần → kích thước tương đương quả bóng rổ (Ø ≈ 30 cm), còn hạt nhân chỉ như một hạt cát (Ø ≈ 0,003 cm).
+        </div>
+
+        <h3>2. Khối lượng</h3>
+        <p>Khối lượng nguyên tử = tổng khối lượng p + n + e. Vì e rất nhẹ, khối lượng gần như bằng khối lượng hạt nhân.</p>
+        <p>Đơn vị thường dùng: <b>amu</b> (atomic mass unit).</p>
+        <div class="formula">1 amu = 1/12 khối lượng nguyên tử carbon-12 = 1,661 × 10<sup>−27</sup> kg</div>
+        <p>Ví dụ: Nguyên tử oxygen có khối lượng ≈ 2,656 × 10<sup>−26</sup> kg ≈ <b>15,990 amu</b>.</p>
+      </section>
+
+      <!-- Z và A -->
+      <section id="za" class="card">
+        <h2>🔢 Điện tích hạt nhân và số khối</h2>
+        <p><b>Số hiệu nguyên tử (Z)</b> = số proton trong hạt nhân = số đơn vị điện tích hạt nhân.</p>
+        <p>Ví dụ: Hạt nhân Na có 11 proton → <b>Z = 11</b>.</p>
+
+        <p><b>Số khối (A)</b> = tổng số proton và neutron (số nucleon):</p>
+        <div class="formula">A = Z + số neutron</div>
+        <p>Ví dụ: Na có 11 proton và 12 neutron → <b>A = 11 + 12 = 23</b>.</p>
+
+        <div class="callout">
+          Trong nguyên tử trung hòa: <b>số electron = Z</b> (bằng số proton).
+        </div>
+      </section>
+
+      <!-- Hình minh họa -->
+      <section id="minhhoa" class="card">
+        <h2>🧪 Hình minh họa – Mô hình nguyên tử</h2>
+        <div class="atom">
+          <div class="orbit"></div>
+          <div class="orbit o2"></div>
+          <div class="nucleus">Hạt<br>NHÂN<br><small style="font-weight:600;opacity:.9">p + n</small></div>
+          <div class="dot d1"></div>
+          <div class="dot d2"></div>
+        </div>
+        <p class="muted" style="text-align:center;margin:0;">Mô hình đơn giản: hạt nhân (p, n) ở tâm; electron chuyển động trên các quỹ đạo.</p>
+      </section>
+
+      <!-- Ví dụ -->
+      <section id="vidu" class="card">
+        <h2>💡 Ví dụ vận dụng</h2>
+
+        <div class="example">
+          <b>Ví dụ 1.</b> Nguyên tử có 6 proton và 6 electron. Nguyên tử đó có trung hòa về điện không?
+          <br><br>
+          <button type="button" class="btn btn-primary" onclick="toggleAns('ans1', this)">💡 Hiện lời giải</button>
+          <div id="ans1" class="answer">
+            <b>Giải:</b> Số proton = số electron = 6 → điện tích dương và âm cân bằng → nguyên tử <b>trung hòa điện</b>.
+          </div>
+        </div>
+
+        <div class="example">
+          <b>Ví dụ 2.</b> Aluminium có điện tích hạt nhân +13 và số khối A = 27. Tính số proton, neutron và electron trong nguyên tử Al trung hòa.
+          <br><br>
+          <button type="button" class="btn btn-primary" onclick="toggleAns('ans2', this)">💡 Hiện lời giải</button>
+          <div id="ans2" class="answer">
+            <b>Giải:</b><br>
+            • Số proton = Z = 13<br>
+            • Số electron (nguyên tử trung hòa) = 13<br>
+            • Số neutron = A − Z = 27 − 13 = <b>14</b>
+          </div>
+        </div>
+
+        <div class="example">
+          <b>Ví dụ 3.</b> Nguyên tử nitrogen có 7 proton và 7 neutron. So sánh khối lượng hạt nhân với khối lượng vỏ (gợi ý dùng Bảng 1.1).
+          <br><br>
+          <button type="button" class="btn btn-primary" onclick="toggleAns('ans3', this)">💡 Hiện lời giải</button>
+          <div id="ans3" class="answer">
+            <b>Giải (gần đúng):</b><br>
+            • Hạt nhân: 7p + 7n ≈ 14 amu<br>
+            • Vỏ: 7e ≈ 7 × 0,00055 ≈ 0,00385 amu<br>
+            → Khối lượng hạt nhân lớn hơn khối lượng vỏ khoảng <b>3600 lần</b>; khối lượng nguyên tử gần như bằng khối lượng hạt nhân.
+          </div>
+        </div>
+      </section>
+
+      <!-- Luyện tập nhanh -->
+      <section id="luyentap" class="card">
+        <h2>📝 Luyện tập nhanh</h2>
+        <p><b>Câu hỏi:</b> Hạt nào sau đây thuộc lớp vỏ nguyên tử?</p>
+        <label class="option"><input type="radio" name="p" value="A"> A. Proton</label>
+        <label class="option"><input type="radio" name="p" value="B"> B. Neutron</label>
+        <label class="option"><input type="radio" name="p" value="C"> C. Electron</label>
+        <button type="button" class="btn btn-primary" style="margin-top:10px" onclick="practice()">Kiểm tra</button>
+        <div id="pa" class="answer"></div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz" class="card">
+        <h2>❓ Trắc nghiệm (5 câu)</h2>
+        <form id="quizForm">
+          <div class="quiz-q" data-explanation="Hạt nhân gồm proton và neutron. Electron nằm ở lớp vỏ nguyên tử.">
+            <b>Câu 1.</b> Hạt nhân nguyên tử được cấu tạo bởi những hạt nào?
+            <label class="option"><input type="radio" name="q1" value="A"> A. Proton và neutron</label>
+            <label class="option"><input type="radio" name="q1" value="B"> B. Proton và electron</label>
+            <label class="option"><input type="radio" name="q1" value="C"> C. Neutron và electron</label>
+            <label class="option"><input type="radio" name="q1" value="D"> D. Proton, neutron và electron</label>
+          </div>
+
+          <div class="quiz-q" data-explanation="Nguyên tử chứa các hạt mang điện là proton (+1) và electron (−1). Neutron không mang điện.">
+            <b>Câu 2.</b> Nguyên tử chứa những hạt mang điện là:
+            <label class="option"><input type="radio" name="q2" value="A"> A. Proton và α</label>
+            <label class="option"><input type="radio" name="q2" value="B"> B. Proton và neutron</label>
+            <label class="option"><input type="radio" name="q2" value="C"> C. Proton và electron</label>
+            <label class="option"><input type="radio" name="q2" value="D"> D. Electron và neutron</label>
+          </div>
+
+          <div class="quiz-q" data-explanation="Electron cấu tạo nên lớp vỏ nguyên tử.">
+            <b>Câu 3.</b> Hạt nào cấu tạo nên lớp vỏ nguyên tử?
+            <label class="option"><input type="radio" name="q3" value="A"> A. Proton</label>
+            <label class="option"><input type="radio" name="q3" value="B"> B. Neutron</label>
+            <label class="option"><input type="radio" name="q3" value="C"> C. Electron</label>
+          </div>
+
+          <div class="quiz-q" data-explanation="Số hiệu nguyên tử Z bằng số proton. Với Al, Z = 13 → 13 proton, 13 electron; số neutron = A − Z = 27 − 13 = 14.">
+            <b>Câu 4.</b> Nguyên tử aluminium có Z = 13, A = 27. Số neutron trong hạt nhân là:
+            <label class="option"><input type="radio" name="q4" value="A"> A. 13</label>
+            <label class="option"><input type="radio" name="q4" value="B"> B. 14</label>
+            <label class="option"><input type="radio" name="q4" value="C"> C. 27</label>
+            <label class="option"><input type="radio" name="q4" value="D"> D. 40</label>
+          </div>
+
+          <div class="quiz-q" data-explanation="Khối lượng electron ≈ 1/1837 amu, rất nhỏ so với proton và neutron (≈ 1 amu). Do đó khối lượng nguyên tử tập trung hầu hết ở hạt nhân.">
+            <b>Câu 5.</b> Khối lượng nguyên tử tập trung hầu hết ở đâu?
+            <label class="option"><input type="radio" name="q5" value="A"> A. Lớp vỏ electron</label>
+            <label class="option"><input type="radio" name="q5" value="B"> B. Hạt nhân</label>
+            <label class="option"><input type="radio" name="q5" value="C"> C. Phân bố đều khắp nguyên tử</label>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="grade()">Chấm điểm</button>
+        </form>
+        <div id="qr" class="result"></div>
+      </section>
+
+      <!-- Ghi nhớ -->
+      <section id="ghinho" class="card">
+        <h2>⭐ Ghi nhớ – Em đã học</h2>
+        <div class="memory">
+          <ul style="margin:0;padding-left:1.2em">
+            <li>Nguyên tử gồm <b>hạt nhân</b> (proton +, neutron 0) và <b>vỏ</b> (electron −). Nguyên tử trung hòa vì số p = số e.</li>
+            <li>Khối lượng nguyên tử tập trung ở hạt nhân (e rất nhẹ so với p, n).</li>
+            <li>Hạt nhân có kích thước cực nhỏ so với nguyên tử (~10<sup>−2</sup> pm so với ~10<sup>−10</sup> m).</li>
+            <li><b>Z</b> = số proton = số electron (nguyên tử trung hòa); <b>A = Z + số neutron</b>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="nav-btns">
+        <a class="btn btn-secondary" href="hoa10-bai00.html">← Bài Mở đầu</a>
+        <a class="btn btn-primary" href="hoa10-bai02.html">Bài 2 →</a>
+      </div>
+    </main>
+  </div>
+
+  <button id="top" class="top-btn" aria-label="Lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="progress.js"></script>
+<script>if(window.HocHoaProgress)HocHoaProgress.requireLoginRedirect();</script>
+  <script>
+    var __progress = window.HocHoaProgress && HocHoaProgress.trackLessonPage('hoa10-bai01');
+
+    function toggleAns(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'Ẩn lời giải' : '💡 Hiện lời giải';
+    }
+
+    function practice() {
+      const c = document.querySelector('input[name=p]:checked');
+      const e = document.getElementById('pa');
+      e.classList.add('show');
+      e.innerHTML = c && c.value === 'C'
+        ? '✅ Chính xác! Đáp án <b>C. Electron</b> — electron cấu tạo lớp vỏ nguyên tử.'
+        : '❌ Chưa đúng. Hãy xem lại phần <b>Thành phần cấu tạo</b>: vỏ nguyên tử chứa electron.';
+    }
+
+    function grade() {
+      const answers = { q1: 'A', q2: 'C', q3: 'C', q4: 'B', q5: 'B' };
+      let score = 0, answered = 0;
+
+      for (const q in answers) {
+        const checked = document.querySelector('input[name=' + q + ']:checked');
+        if (checked) answered++;
+        const block = document.querySelector('input[name=' + q + ']').closest('.quiz-q');
+        block.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-unanswered');
+        const old = block.querySelector('.question-feedback');
+        if (old) old.remove();
+
+        const ok = checked && checked.value === answers[q];
+        if (ok) score++;
+        block.classList.add(ok ? 'quiz-correct' : (checked ? 'quiz-wrong' : 'quiz-unanswered'));
+
+        const num = q.replace('q', '');
+        const f = document.createElement('div');
+        f.className = 'question-feedback';
+        if (ok) {
+          f.innerHTML = '✅ <b>Câu ' + num + ': Đúng!</b> Bạn chọn <b>' + checked.value + '</b>.' +
+            '<div class="question-explanation">💡 <b>Giải thích:</b> ' + block.dataset.explanation + '</div>';
+        } else if (checked) {
+          f.innerHTML = '❌ <b>Câu ' + num + ': Sai.</b> Bạn chọn <b>' + checked.value + '</b>; đáp án đúng là <b>' + answers[q] + '</b>.' +
+            '<div class="question-explanation">💡 <b>Giải thích:</b> ' + block.dataset.explanation + '</div>';
+        } else {
+          f.innerHTML = '⚪ <b>Câu ' + num + ': Chưa trả lời.</b> Đáp án đúng là <b>' + answers[q] + '</b>.' +
+            '<div class="question-explanation">💡 <b>Giải thích:</b> ' + block.dataset.explanation + '</div>';
+        }
+        block.appendChild(f);
+      }
+
+      const r = document.getElementById('qr');
+      r.classList.add('show');
+      r.innerHTML = '🎯 Kết quả: <b>' + score + '/5</b> câu đúng (' + answered + '/5 đã trả lời).<br>' +
+        (score === 5 ? '🎉 Xuất sắc! Bạn đã nắm vững bài.' :
+          score >= 3 ? '👍 Khá tốt! Xem lại câu sai và phần giải thích.' :
+          '📖 Hãy đọc lại nội dung và xem giải thích từng câu.');
+      if (__progress && __progress.saveQuiz) __progress.saveQuiz(score, 5);
+      r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Progress bar + back to top + active side link
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById('bar').style.width = (max ? (scrollY / max * 100) : 0) + '%';
+      document.getElementById('top').classList.toggle('show', scrollY > 400);
+
+      const sections = document.querySelectorAll('main section[id]');
+      let current = '';
+      sections.forEach(s => {
+        if (scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      document.querySelectorAll('.side a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>

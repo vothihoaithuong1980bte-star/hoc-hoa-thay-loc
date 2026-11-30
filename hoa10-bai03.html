@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 3. Cấu trúc lớp vỏ electron nguyên tử | Học Hóa cùng Thầy Lộc</title>
+  <meta name="description" content="Bài 3 Hóa 10 - Orbital, lớp và phân lớp electron, cấu hình electron 20 nguyên tố đầu. KNTT.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #06b6d4;
+      --dark: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      --font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .back {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+    }
+    .back:hover { background: #dbeafe; text-decoration: none; }
+    .prog { height: 4px; background: #e2e8f0; }
+    .bar { height: 100%; width: 0; background: var(--grad); transition: width 0.1s linear; }
+
+    .layout {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+    }
+    .side {
+      position: sticky;
+      top: 72px;
+      height: max-content;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+    .side h3 { margin: 0 0 12px; font-size: 0.95rem; }
+    .side a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .side a:hover, .side a.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 32px 28px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+      border-color: #dbeafe;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.2;
+      margin: 14px 0 8px;
+      font-weight: 800;
+    }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+
+    .card {
+      padding: 26px 24px;
+      margin-top: 18px;
+      scroll-margin-top: 80px;
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .card h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card p { margin: 0 0 12px; }
+    .card ul, .card ol { margin: 0 0 14px; padding-left: 1.3em; }
+    .card li { margin-bottom: 6px; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .box b { display: block; margin-bottom: 4px; color: var(--dark); }
+
+    .callout {
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+    }
+    .memory {
+      padding: 16px 18px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+    }
+    .note {
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .ask {
+      padding: 14px 16px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .symbol-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px;
+      background: radial-gradient(circle at center, #eff6ff, #f8fafc);
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .nuclide {
+      font-family: ui-monospace, monospace;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      position: relative;
+      line-height: 1;
+      padding: 8px 16px;
+    }
+    .nuclide .A {
+      position: absolute;
+      left: -0.15em;
+      top: -0.35em;
+      font-size: 0.55em;
+    }
+    .nuclide .Z {
+      position: absolute;
+      left: -0.15em;
+      bottom: -0.25em;
+      font-size: 0.55em;
+    }
+    .nuclide .X { margin-left: 0.55em; }
+
+    .isotope-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .iso {
+      text-align: center;
+      padding: 16px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .iso .atom-mini {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 2px solid #93c5fd;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: #eff6ff;
+    }
+    .iso .core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .iso .name { font-weight: 700; font-size: 0.9rem; }
+    .iso .meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .formula {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+    .formula-block {
+      display: block;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.98rem;
+      margin: 12px 0;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .chart {
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .chart h4 { margin: 0 0 12px; font-size: 0.95rem; text-align: center; }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 28px;
+      height: 180px;
+      padding: 0 12px 8px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 64px;
+    }
+    .bar-fill {
+      width: 48px;
+      border-radius: 8px 8px 0 0;
+      background: var(--grad);
+      min-height: 4px;
+    }
+    .bar-pct { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .bar-label { font-size: 0.8rem; font-weight: 600; margin-top: 6px; text-align: center; }
+
+    .example {
+      padding: 16px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--grad); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    .answer, .result {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .answer.show, .result.show { display: block; }
+
+    .option {
+      display: block;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option:hover { background: #f8fafc; border-color: #bfdbfe; }
+    .option input { margin-right: 8px; }
+
+    .quiz-q {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-q:last-of-type { border-bottom: none; }
+    .quiz-q.quiz-correct {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-wrong {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-unanswered {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .question-feedback {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .question-explanation {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 8px;
+      flex-wrap: wrap;
+    }
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      z-index: 40;
+    }
+    .top-btn.show { display: grid; place-items: center; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 0 14px; }
+      .side { position: relative; top: 0; }
+      .grid2, .grid3, .isotope-cards { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .card { padding: 20px 16px; }
+    }
+  
+    .orbit-box {
+      display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; margin: 6px 0;
+    }
+    .orb {
+      width: 28px; height: 28px; border: 2px solid #334155; border-radius: 4px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; background: #fff;
+    }
+    .cfg {
+      font-family: ui-monospace, monospace; background: #0f172a; color: #e2e8f0;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .data-table { width: 100%; overflow-x: auto; margin: 12px 0; }
+    .data-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 320px; }
+    .data-table th, .data-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .data-table th { background: #eff6ff; color: var(--primary); }
+    .data-table tr:nth-child(even) td { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="head">
+      <a class="logo" href="index.html">🧪 Học Hóa cùng <span>Thầy Lộc</span></a>
+      <a class="back" href="index.html#lessons">← Danh sách bài học</a>
+    </div>
+    <div class="prog"><div id="bar" class="bar"></div></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <h3>📑 Mục lục</h3>
+      <a href="#muctieu">🎯 Mục tiêu</a>
+      <a href="#chuyendong">① Chuyển động electron</a>
+      <a href="#orbital">② Orbital &amp; ô orbital</a>
+      <a href="#lop">③ Lớp &amp; phân lớp</a>
+      <a href="#cauhinh">④ Cấu hình electron</a>
+      <a href="#ngoaicung">⑤ Lớp ngoài cùng</a>
+      <a href="#vidu">💡 Ví dụ</a>
+      <a href="#luyentap">📝 Luyện tập</a>
+      <a href="#quiz">❓ Trắc nghiệm</a>
+      <a href="#ghinho">⭐ Ghi nhớ</a>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <span class="badge">🧪 HÓA HỌC 10 · KNTT</span>
+        <h1>Bài 3. Cấu trúc lớp vỏ electron nguyên tử</h1>
+        <p class="muted">Orbital nguyên tử, lớp – phân lớp, cấu hình electron và dự đoán kim loại / phi kim từ lớp ngoài cùng.</p>
+      </section>
+
+      <section id="muctieu" class="card">
+        <h2>🎯 Mục tiêu bài học</h2>
+        <div class="grid2">
+          <div class="box">
+            <b>Kiến thức</b>
+            So sánh mô hình Rutherford–Bohr với mô hình hiện đại; khái niệm AO (s, p); lớp, phân lớp; viết cấu hình electron 20 nguyên tố đầu.
+          </div>
+          <div class="box">
+            <b>Vận dụng</b>
+            Dựa vào electron lớp ngoài cùng dự đoán tính chất cơ bản: kim loại, phi kim hoặc khí hiếm.
+          </div>
+        </div>
+        <div class="ask">
+          <b>❓ Mở đầu:</b> Trong nguyên tử, electron chuyển động như thế nào? Sự sắp xếp electron ở các lớp, phân lớp tuân theo nguyên lí và quy tắc nào?
+        </div>
+      </section>
+
+      <section id="chuyendong" class="card">
+        <h2>① Chuyển động của electron trong nguyên tử</h2>
+        <h3>Mô hình hành tinh (Rutherford – Bohr)</h3>
+        <p>Đầu thế kỉ XX, người ta hình dung electron chuyển động quanh hạt nhân theo <b>quỹ đạo tròn hoặc bầu dục</b>, giống hành tinh quanh Mặt Trời. Mô hình này thúc đẩy lí thuyết cấu tạo nguyên tử nhưng <b>không đầy đủ</b> để giải thích nhiều tính chất.</p>
+        <h3>Mô hình hiện đại</h3>
+        <div class="callout">
+          Electron chuyển động rất nhanh, <b>không theo quỹ đạo xác định</b>. Có thể xác định vùng không gian quanh hạt nhân nơi <b>xác suất tìm thấy electron lớn nhất (~90%)</b> — hình dung như <b>đám mây electron</b>, gọi là <b>orbital nguyên tử (AO)</b>.
+        </div>
+      </section>
+
+      <section id="orbital" class="card">
+        <h2>② Orbital nguyên tử &amp; ô orbital</h2>
+        <h3>1. Hình dạng AO</h3>
+        <p>Phân loại theo hình dạng và định hướng: <b>s, p, d, f</b>.</p>
+        <div class="grid2">
+          <div class="box"><b>Orbital s</b>Dạng <b>hình cầu</b>.</div>
+          <div class="box"><b>Orbital p</b>Dạng <b>hình số 8 nổi</b> (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub> — vuông góc nhau).</div>
+        </div>
+        <h3>2. Ô orbital</h3>
+        <p>Một AO biểu diễn bằng một <b>ô vuông</b> ☐.</p>
+        <ul>
+          <li>Mỗi orbital chứa tối đa <b>2 electron</b> chiều tự quay ngược nhau (<b>nguyên lí Pauli</b>).</li>
+          <li>1 electron: ↑ &nbsp;&nbsp; 2 electron: ↑↓ (mũi tên lên viết trước).</li>
+        </ul>
+        <div class="example">
+          <b>Câu hỏi nhanh:</b> Orbital s có dạng?
+          <label class="option"><input type="radio" name="qs" value="A"> A. Hình tròn phẳng</label>
+          <label class="option"><input type="radio" name="qs" value="B"> B. Hình số tám nổi</label>
+          <label class="option"><input type="radio" name="qs" value="C"> C. Hình cầu</label>
+          <label class="option"><input type="radio" name="qs" value="D"> D. Hình bầu dục</label>
+          <button type="button" class="btn btn-primary" style="margin-top:8px" onclick="qShape()">Kiểm tra</button>
+          <div id="qsA" class="answer"></div>
+        </div>
+      </section>
+
+      <section id="lop" class="card">
+        <h2>③ Lớp và phân lớp electron</h2>
+        <p>Electron sắp xếp theo <b>năng lượng từ thấp đến cao</b>.</p>
+        <h3>1. Lớp electron</h3>
+        <p>Electron gần hạt nhân bị hút mạnh hơn → năng lượng thấp hơn. Electron cùng lớp có mức năng lượng <b>gần bằng nhau</b>.</p>
+        <p>Số thứ tự lớp <b>n = 1 → 7</b> (tên: K, L, M, N, O, P, Q).</p>
+        <div class="data-table">
+          <table>
+            <tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+            <tr><th>Tên lớp</th><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td></tr>
+          </table>
+        </div>
+        <h3>2. Phân lớp electron</h3>
+        <p>Kí hiệu: <b>s, p, d, f</b>. Electron cùng phân lớp có mức năng lượng <b>bằng nhau</b>.</p>
+        <p>Số phân lớp trong lớp n (với n ≤ 4) = n:</p>
+        <ul>
+          <li>n = 1 (K): <b>1s</b></li>
+          <li>n = 2 (L): <b>2s, 2p</b></li>
+          <li>n = 3 (M): <b>3s, 3p, 3d</b></li>
+          <li>n = 4 (N): <b>4s, 4p, 4d, 4f</b></li>
+        </ul>
+        <h3>3. Số lượng AO</h3>
+        <ul>
+          <li>Phân lớp s: <b>1</b> AO &nbsp;·&nbsp; p: <b>3</b> &nbsp;·&nbsp; d: <b>5</b> &nbsp;·&nbsp; f: <b>7</b></li>
+          <li>Lớp thứ n: <b>n²</b> AO (n ≤ 4). Ví dụ lớp L: 2² = 4 AO.</li>
+        </ul>
+        <div class="callout">
+          Electron tối đa: phân lớp s = 2; p = 6; d = 10; f = 14.<br>
+          Lớp bảo hòa: L tối đa <b>8</b>, M tối đa <b>18</b> electron.
+        </div>
+      </section>
+
+      <section id="cauhinh" class="card">
+        <h2>④ Cấu hình electron của nguyên tử</h2>
+        <p>Cấu hình electron biểu diễn sự phân bố electron trên các phân lớp.</p>
+        <ul>
+          <li><b>Nguyên lí vững bền:</b> chiếm orbital năng lượng thấp → cao.</li>
+          <li><b>Nguyên lí Pauli:</b> mỗi AO tối đa 2e, spin ngược.</li>
+          <li><b>Quy tắc Hund:</b> trong cùng phân lớp, ưu tiên electron độc thân, cùng chiều spin.</li>
+        </ul>
+        <h3>Thứ tự điền (20 nguyên tố đầu)</h3>
+        <p><span class="cfg">1s → 2s → 2p → 3s → 3p → 4s …</span></p>
+        <h3>Ví dụ</h3>
+        <div class="example">
+          <b>Oxygen (Z = 8):</b> <span class="cfg">1s² 2s² 2p⁴</span> hoặc [He]2s²2p⁴ hoặc (2, 6).<br>
+          Electron cuối ở p → nguyên tố <b>p</b>.
+        </div>
+        <div class="example">
+          <b>Potassium (Z = 19):</b> <span class="cfg">1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹</span> hoặc [Ar]4s¹ hoặc (2, 8, 8, 1).<br>
+          Electron cuối ở s → nguyên tố <b>s</b>.
+        </div>
+        <div class="example">
+          <b>Nitrogen (Z = 7) theo ô orbital:</b> 1s² 2s² 2p³ — ba electron 2p nằm ở <b>3 ô khác nhau</b>, mũi tên cùng chiều (Hund).
+          <div class="orbit-box" style="margin-top:10px">
+            <span class="orb">↑↓</span><small>1s</small>
+            <span class="orb">↑↓</span><small>2s</small>
+            <span class="orb">↑</span><span class="orb">↑</span><span class="orb">↑</span><small>2p</small>
+          </div>
+        </div>
+
+        <h3>Bảng 3.1 – 20 nguyên tố đầu (rút gọn)</h3>
+        <div class="data-table">
+          <table>
+            <thead><tr><th>Z</th><th>NT</th><th>Cấu hình</th><th>Z</th><th>NT</th><th>Cấu hình</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>H</td><td>1s¹</td><td>11</td><td>Na</td><td>[Ne]3s¹</td></tr>
+              <tr><td>2</td><td>He</td><td>1s²</td><td>12</td><td>Mg</td><td>[Ne]3s²</td></tr>
+              <tr><td>3</td><td>Li</td><td>1s²2s¹</td><td>13</td><td>Al</td><td>[Ne]3s²3p¹</td></tr>
+              <tr><td>6</td><td>C</td><td>1s²2s²2p²</td><td>16</td><td>S</td><td>[Ne]3s²3p⁴</td></tr>
+              <tr><td>7</td><td>N</td><td>1s²2s²2p³</td><td>17</td><td>Cl</td><td>[Ne]3s²3p⁵</td></tr>
+              <tr><td>8</td><td>O</td><td>1s²2s²2p⁴</td><td>18</td><td>Ar</td><td>[Ne]3s²3p⁶</td></tr>
+              <tr><td>10</td><td>Ne</td><td>1s²2s²2p⁶</td><td>19</td><td>K</td><td>[Ar]4s¹</td></tr>
+              <tr><td></td><td></td><td></td><td>20</td><td>Ca</td><td>[Ar]4s²</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ngoaicung" class="card">
+        <h2>⑤ Đặc điểm lớp electron ngoài cùng</h2>
+        <p>Electron lớp ngoài cùng quyết định tính chất hoá học cơ bản.</p>
+        <ul>
+          <li><b>8 electron</b> ngoài cùng (He: 2) → <b>khí hiếm</b>, rất bền, hầu như không phản ứng.</li>
+          <li><b>1, 2, 3</b> electron ngoài cùng → thường <b>kim loại</b> (trừ H, He, B).</li>
+          <li><b>5, 6, 7</b> electron ngoài cùng → thường <b>phi kim</b>.</li>
+          <li><b>4</b> electron ngoài cùng → có thể kim loại hoặc phi kim.</li>
+        </ul>
+      </section>
+
+      <section id="vidu" class="card">
+        <h2>💡 Ví dụ vận dụng</h2>
+        <div class="example">
+          <b>BT6.</b> Cấu hình electron nguyên tử Z = 16 là?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('a6', this)">💡 Hiện lời giải</button>
+          <div id="a6" class="answer"><b>Giải:</b> S (Z = 16) → <span class="cfg">1s²2s²2p⁶3s²3p⁴</span> (đáp án C trong SGK).</div>
+        </div>
+        <div class="example">
+          <b>BT8.</b> Silicon (Z = 14): cấu hình theo ô orbital; nêu Pauli, vững bền, Hund.
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('a8', this)">💡 Hiện lời giải</button>
+          <div id="a8" class="answer">
+            <b>Giải:</b> <span class="cfg">1s²2s²2p⁶3s²3p²</span><br>
+            • Vững bền: điền 1s → 2s → 2p → 3s → 3p.<br>
+            • Pauli: mỗi ô tối đa ↑↓.<br>
+            • Hund: 2 electron 3p ở 2 ô khác nhau, cùng chiều ↑ ↑ (ô thứ 3 trống).
+          </div>
+        </div>
+        <div class="example">
+          <b>BT9.</b> Chlorine (Z = 17): cấu hình? Vì sao là phi kim?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('a9', this)">💡 Hiện lời giải</button>
+          <div id="a9" class="answer">
+            <span class="cfg">1s²2s²2p⁶3s²3p⁵</span> hoặc [Ne]3s²3p⁵.<br>
+            Lớp ngoài cùng: 7 electron (3s²3p⁵) → thường là <b>phi kim</b>.
+          </div>
+        </div>
+        <div class="example">
+          <b>BT10.</b> Calcium: lớp ngoài 4s². Cấu hình đầy đủ? Kim loại / phi kim / khí hiếm?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('a10', this)">💡 Hiện lời giải</button>
+          <div id="a10" class="answer">
+            <span class="cfg">1s²2s²2p⁶3s²3p⁶4s²</span> hoặc [Ar]4s².<br>
+            2 electron ngoài cùng → <b>kim loại</b>.
+          </div>
+        </div>
+      </section>
+
+      <section id="luyentap" class="card">
+        <h2>📝 Luyện tập nhanh</h2>
+        <p><b>Câu hỏi:</b> Tổng electron tối đa của lớp L và lớp M lần lượt là?</p>
+        <label class="option"><input type="radio" name="p" value="A"> A. 2 và 8</label>
+        <label class="option"><input type="radio" name="p" value="B"> B. 8 và 10</label>
+        <label class="option"><input type="radio" name="p" value="C"> C. 8 và 18</label>
+        <label class="option"><input type="radio" name="p" value="D"> D. 18 và 32</label>
+        <button type="button" class="btn btn-primary" style="margin-top:10px" onclick="practice()">Kiểm tra</button>
+        <div id="pa" class="answer"></div>
+      </section>
+
+      <section id="quiz" class="card">
+        <h2>❓ Trắc nghiệm (5 câu)</h2>
+        <form id="quizForm">
+          <div class="quiz-q" data-explanation="Theo mô hình hiện đại, electron không theo quỹ đạo cố định; vùng xác suất cao ~90% gọi là AO (đám mây electron).">
+            <b>Câu 1.</b> Theo mô hình hiện đại, electron trong nguyên tử:
+            <label class="option"><input type="radio" name="q1" value="A"> A. Chạy trên quỹ đạo tròn cố định</label>
+            <label class="option"><input type="radio" name="q1" value="B"> B. Không có quỹ đạo xác định; có vùng xác suất tìm thấy cao (AO)</label>
+            <label class="option"><input type="radio" name="q1" value="C"> C. Đứng yên trong hạt nhân</label>
+            <label class="option"><input type="radio" name="q1" value="D"> D. Chỉ chuyển động trên mặt phẳng</label>
+          </div>
+          <div class="quiz-q" data-explanation="Orbital s có dạng hình cầu; p dạng số 8 nổi.">
+            <b>Câu 2.</b> Orbital s có dạng:
+            <label class="option"><input type="radio" name="q2" value="A"> A. Hình số tám nổi</label>
+            <label class="option"><input type="radio" name="q2" value="B"> B. Hình cầu</label>
+            <label class="option"><input type="radio" name="q2" value="C"> C. Hình bầu dục phẳng</label>
+            <label class="option"><input type="radio" name="q2" value="D"> D. Hình chữ nhật</label>
+          </div>
+          <div class="quiz-q" data-explanation="Nguyên lí Pauli: mỗi AO tối đa 2 electron, spin ngược chiều.">
+            <b>Câu 3.</b> Một orbital chứa tối đa bao nhiêu electron?
+            <label class="option"><input type="radio" name="q3" value="A"> A. 1</label>
+            <label class="option"><input type="radio" name="q3" value="B"> B. 2</label>
+            <label class="option"><input type="radio" name="q3" value="C"> C. 6</label>
+            <label class="option"><input type="radio" name="q3" value="D"> D. 8</label>
+          </div>
+          <div class="quiz-q" data-explanation="Z = 16 → S: 1s²2s²2p⁶3s²3p⁴.">
+            <b>Câu 4.</b> Cấu hình electron nguyên tử Z = 16 là:
+            <label class="option"><input type="radio" name="q4" value="A"> A. 1s²2s²2p⁶3s²3p³</label>
+            <label class="option"><input type="radio" name="q4" value="B"> B. 1s²2s²2p⁶3s²3p⁵</label>
+            <label class="option"><input type="radio" name="q4" value="C"> C. 1s²2s²2p⁶3s²3p⁴</label>
+            <label class="option"><input type="radio" name="q4" value="D"> D. 1s²2s²2p⁵3s²3p⁶</label>
+          </div>
+          <div class="quiz-q" data-explanation="Cl có 7 electron lớp ngoài cùng (3s²3p⁵) → thường là phi kim.">
+            <b>Câu 5.</b> Nguyên tử có 7 electron lớp ngoài cùng thường là:
+            <label class="option"><input type="radio" name="q5" value="A"> A. Kim loại</label>
+            <label class="option"><input type="radio" name="q5" value="B"> B. Phi kim</label>
+            <label class="option"><input type="radio" name="q5" value="C"> C. Khí hiếm</label>
+            <label class="option"><input type="radio" name="q5" value="D"> D. Không xác định được</label>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="grade()">Chấm điểm</button>
+        </form>
+        <div id="qr" class="result"></div>
+      </section>
+
+      <section id="ghinho" class="card">
+        <h2>⭐ Ghi nhớ – Em đã học</h2>
+        <div class="memory">
+          <ul style="margin:0;padding-left:1.2em">
+            <li><b>AO:</b> vùng xác suất tìm thấy electron; s hình cầu, p hình số 8 nổi; mỗi AO ≤ 2e (Pauli).</li>
+            <li><b>Lớp / phân lớp:</b> năng lượng gần bằng / bằng nhau; s(1), p(3), d(5), f(7) AO; lớp n có n² AO (n≤4).</li>
+            <li>Viết cấu hình theo <b>vững bền + Pauli + Hund</b> cho 20 nguyên tố đầu.</li>
+            <li>Lớp ngoài cùng: 8e (He:2) khí hiếm; 1–3e kim loại; 5–7e phi kim.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="nav-btns">
+        <a class="btn btn-secondary" href="hoa10-bai02.html">← Bài 2</a>
+        <a class="btn btn-primary" href="hoa10-bai05.html">Bài 5 →</a>
+      </div>
+    </main>
+  </div>
+
+  <button id="top" class="top-btn" aria-label="Lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>if (window.HocHoaProgress) HocHoaProgress.requireLoginRedirect();</script>
+  <script>
+    var __progress = window.HocHoaProgress && HocHoaProgress.trackLessonPage('hoa10-bai03');
+    function toggleAns(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'Ẩn lời giải' : '💡 Hiện lời giải';
+    }
+    function qShape() {
+      const c = document.querySelector('input[name=qs]:checked');
+      const e = document.getElementById('qsA');
+      e.classList.add('show');
+      e.innerHTML = c && c.value === 'C' ? '✅ Đúng! Orbital s dạng <b>hình cầu</b>.' : '❌ Orbital s dạng hình cầu (đáp án C).';
+    }
+    function practice() {
+      const c = document.querySelector('input[name=p]:checked');
+      const e = document.getElementById('pa');
+      e.classList.add('show');
+      e.innerHTML = c && c.value === 'C'
+        ? '✅ Đúng! Lớp L tối đa 8e, lớp M tối đa 18e.'
+        : '❌ Chưa đúng. Lớp bảo hòa: L = 8, M = 18.';
+    }
+    function grade() {
+      const answers = { q1: 'B', q2: 'B', q3: 'B', q4: 'C', q5: 'B' };
+      let score = 0, answered = 0;
+      for (const q in answers) {
+        const checked = document.querySelector('input[name=' + q + ']:checked');
+        if (checked) answered++;
+        const block = document.querySelector('input[name=' + q + ']').closest('.quiz-q');
+        block.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-unanswered');
+        const old = block.querySelector('.question-feedback');
+        if (old) old.remove();
+        const ok = checked && checked.value === answers[q];
+        if (ok) score++;
+        block.classList.add(ok ? 'quiz-correct' : (checked ? 'quiz-wrong' : 'quiz-unanswered'));
+        const num = q.replace('q', '');
+        const f = document.createElement('div');
+        f.className = 'question-feedback';
+        if (ok) {
+          f.innerHTML = '✅ <b>Câu ' + num + ': Đúng!</b>' +
+            '<div class="question-explanation">💡 ' + block.dataset.explanation + '</div>';
+        } else if (checked) {
+          f.innerHTML = '❌ <b>Câu ' + num + ': Sai.</b> Đáp án đúng: <b>' + answers[q] + '</b>.' +
+            '<div class="question-explanation">💡 ' + block.dataset.explanation + '</div>';
+        } else {
+          f.innerHTML = '⚪ <b>Câu ' + num + ': Chưa trả lời.</b> Đáp án: <b>' + answers[q] + '</b>.' +
+            '<div class="question-explanation">💡 ' + block.dataset.explanation + '</div>';
+        }
+        block.appendChild(f);
+      }
+      const r = document.getElementById('qr');
+      r.classList.add('show');
+      r.innerHTML = '🎯 Kết quả: <b>' + score + '/5</b> (' + answered + '/5 đã trả lời).<br>' +
+        (score === 5 ? '🎉 Xuất sắc!' : score >= 3 ? '👍 Khá tốt!' : '📖 Hãy đọc lại bài.');
+      if (__progress && __progress.saveQuiz) __progress.saveQuiz(score, 5);
+      r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    window.addEventListener('scroll', function () {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById('bar').style.width = (max ? (scrollY / max * 100) : 0) + '%';
+      document.getElementById('top').classList.toggle('show', scrollY > 400);
+      const sections = document.querySelectorAll('main section[id]');
+      let current = '';
+      sections.forEach(function (s) {
+        if (scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      document.querySelectorAll('.side a').forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>

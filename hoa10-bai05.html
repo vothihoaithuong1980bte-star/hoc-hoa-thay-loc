@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 5. Cấu tạo bảng tuần hoàn các nguyên tố hoá học | Học Hóa cùng Thầy Lộc</title>
+  <meta name="description" content="Bài 5 Hóa 10 KNTT - Lịch sử bảng tuần hoàn, ô, chu kì, nhóm, phân loại s p d f, kim loại phi kim khí hiếm.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #06b6d4;
+      --dark: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      --font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .back {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+    }
+    .back:hover { background: #dbeafe; text-decoration: none; }
+    .prog { height: 4px; background: #e2e8f0; }
+    .bar { height: 100%; width: 0; background: var(--grad); transition: width 0.1s linear; }
+
+    .layout {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+    }
+    .side {
+      position: sticky;
+      top: 72px;
+      height: max-content;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+    .side h3 { margin: 0 0 12px; font-size: 0.95rem; }
+    .side a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .side a:hover, .side a.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 32px 28px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+      border-color: #dbeafe;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.2;
+      margin: 14px 0 8px;
+      font-weight: 800;
+    }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+
+    .card {
+      padding: 26px 24px;
+      margin-top: 18px;
+      scroll-margin-top: 80px;
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .card h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card p { margin: 0 0 12px; }
+    .card ul, .card ol { margin: 0 0 14px; padding-left: 1.3em; }
+    .card li { margin-bottom: 6px; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .box b { display: block; margin-bottom: 4px; color: var(--dark); }
+
+    .callout {
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+    }
+    .memory {
+      padding: 16px 18px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+    }
+    .note {
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .ask {
+      padding: 14px 16px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .symbol-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px;
+      background: radial-gradient(circle at center, #eff6ff, #f8fafc);
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .nuclide {
+      font-family: ui-monospace, monospace;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      position: relative;
+      line-height: 1;
+      padding: 8px 16px;
+    }
+    .nuclide .A {
+      position: absolute;
+      left: -0.15em;
+      top: -0.35em;
+      font-size: 0.55em;
+    }
+    .nuclide .Z {
+      position: absolute;
+      left: -0.15em;
+      bottom: -0.25em;
+      font-size: 0.55em;
+    }
+    .nuclide .X { margin-left: 0.55em; }
+
+    .isotope-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .iso {
+      text-align: center;
+      padding: 16px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .iso .atom-mini {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 2px solid #93c5fd;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: #eff6ff;
+    }
+    .iso .core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .iso .name { font-weight: 700; font-size: 0.9rem; }
+    .iso .meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .formula {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+    .formula-block {
+      display: block;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.98rem;
+      margin: 12px 0;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .chart {
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .chart h4 { margin: 0 0 12px; font-size: 0.95rem; text-align: center; }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 28px;
+      height: 180px;
+      padding: 0 12px 8px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 64px;
+    }
+    .bar-fill {
+      width: 48px;
+      border-radius: 8px 8px 0 0;
+      background: var(--grad);
+      min-height: 4px;
+    }
+    .bar-pct { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .bar-label { font-size: 0.8rem; font-weight: 600; margin-top: 6px; text-align: center; }
+
+    .example {
+      padding: 16px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--grad); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    .answer, .result {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .answer.show, .result.show { display: block; }
+
+    .option {
+      display: block;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option:hover { background: #f8fafc; border-color: #bfdbfe; }
+    .option input { margin-right: 8px; }
+
+    .quiz-q {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-q:last-of-type { border-bottom: none; }
+    .quiz-q.quiz-correct {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-wrong {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-unanswered {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .question-feedback {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .question-explanation {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 8px;
+      flex-wrap: wrap;
+    }
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      z-index: 40;
+    }
+    .top-btn.show { display: grid; place-items: center; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 0 14px; }
+      .side { position: relative; top: 0; }
+      .grid2, .grid3, .isotope-cards { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .card { padding: 20px 16px; }
+    }
+  
+    .orbit-box {
+      display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; margin: 6px 0;
+    }
+    .orb {
+      width: 28px; height: 28px; border: 2px solid #334155; border-radius: 4px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; background: #fff;
+    }
+    .cfg {
+      font-family: ui-monospace, monospace; background: #0f172a; color: #e2e8f0;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .data-table { width: 100%; overflow-x: auto; margin: 12px 0; }
+    .data-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 320px; }
+    .data-table th, .data-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .data-table th { background: #eff6ff; color: var(--primary); }
+    .data-table tr:nth-child(even) td { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="head">
+      <a class="logo" href="index.html">🧪 Học Hóa cùng <span>Thầy Lộc</span></a>
+      <a class="back" href="index.html#lessons">← Danh sách bài học</a>
+    </div>
+    <div class="prog"><div id="bar" class="bar"></div></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <h3>📑 Mục lục</h3>
+      <a href="#muctieu">🎯 Mục tiêu</a>
+      <a href="#lichsu">① Lịch sử BTH</a>
+      <a href="#nguyentac">② Nguyên tắc sắp xếp</a>
+      <a href="#cautao">③ Ô – Chu kì – Nhóm</a>
+      <a href="#phanloai">④ Phân loại nguyên tố</a>
+      <a href="#vidu">💡 Ví dụ</a>
+      <a href="#luyentap">📝 Luyện tập</a>
+      <a href="#quiz">❓ Trắc nghiệm</a>
+      <a href="#ghinho">⭐ Ghi nhớ</a>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <span class="badge">🧪 HÓA HỌC 10 · KNTT</span>
+        <h1>Bài 5. Cấu tạo của bảng tuần hoàn các nguyên tố hoá học</h1>
+        <p class="muted">Lịch sử phát minh, nguyên tắc sắp xếp, ô – chu kì – nhóm, phân loại s/p/d/f và kim loại–phi kim–khí hiếm.</p>
+      </section>
+
+      <section id="muctieu" class="card">
+        <h2>🎯 Mục tiêu bài học</h2>
+        <div class="grid2">
+          <div class="box">
+            <b>Kiến thức</b>
+            Nêu lịch sử định luật tuần hoàn và BTH; mô tả ô, chu kì, nhóm; nguyên tắc sắp xếp theo cấu hình electron.
+          </div>
+          <div class="box">
+            <b>Vận dụng</b>
+            Phân loại nguyên tố theo cấu hình (s, p, d, f) và theo tính chất (kim loại, phi kim, khí hiếm).
+          </div>
+        </div>
+        <div class="ask">
+          <b>❓ Mở đầu:</b> Bảng tuần hoàn có cấu tạo như thế nào? Các nguyên tố được sắp xếp theo nguyên tắc nào?
+        </div>
+      </section>
+
+      <section id="lichsu" class="card">
+        <h2>① Lịch sử phát minh bảng tuần hoàn</h2>
+        <div class="history-item" style="display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)">
+          <div style="font-weight:800;color:var(--primary)">1789</div>
+          <div><b>A. Lavoisier</b> — xếp 33 nguyên tố thành nhóm khí, kim loại, phi kim và «đất».</div>
+        </div>
+        <div class="history-item" style="display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)">
+          <div style="font-weight:800;color:var(--primary)">1829</div>
+          <div><b>J. W. Döbereiner</b> — nhóm nguyên tố có tính chất giống nhau (vd. Li, Na, K).</div>
+        </div>
+        <div class="history-item" style="display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)">
+          <div style="font-weight:800;color:var(--primary)">1866</div>
+          <div><b>J. Newlands</b> — xếp theo khối lượng nguyên tử tăng, «octave» (quãng tám).</div>
+        </div>
+        <div class="history-item" style="display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0">
+          <div style="font-weight:800;color:var(--primary)">1869</div>
+          <div><b>D. I. Mendeleev</b> (Nga) và <b>J. L. Meyer</b> (Đức) — xếp theo khối lượng nguyên tử tăng thành hàng/cột khi tính chất lặp lại. Mendeleev đổi vị trí một số nguyên tố cho khớp quy luật và <b>để trống ô</b> cho nguyên tố chưa biết — sau này tìm ra đúng dự đoán.</div>
+        </div>
+        <div class="callout">
+          Hiện nay: 118 nguyên tố sắp xếp theo chiều tăng <b>điện tích hạt nhân</b> (số hiệu nguyên tử Z).
+        </div>
+      </section>
+
+      <section id="nguyentac" class="card">
+        <h2>② Nguyên tắc sắp xếp trong bảng tuần hoàn</h2>
+        <ul>
+          <li>Sắp xếp theo chiều tăng dần <b>điện tích hạt nhân</b>.</li>
+          <li>Cùng <b>số lớp electron</b> → xếp thành một <b>hàng</b> (chu kì).</li>
+          <li>Cùng <b>số electron hoá trị</b> → xếp thành một <b>cột</b> (nhóm).</li>
+        </ul>
+        <div class="note">
+          <b>Electron hoá trị:</b> electron có khả năng tham gia tạo liên kết hoá học, thường ở lớp ngoài cùng và phân lớp sát lớp ngoài cùng.
+        </div>
+        <div class="example">
+          <b>Câu hỏi:</b> Nguyên tắc nào sau đây đúng?
+          <label class="option"><input type="radio" name="nt" value="A"> A. Nguyên tử khối tăng dần (cơ sở hiện đại duy nhất)</label>
+          <label class="option"><input type="radio" name="nt" value="B"> B. Cùng số lớp electron xếp cùng cột</label>
+          <label class="option"><input type="radio" name="nt" value="C"> C. Điện tích hạt nhân tăng dần</label>
+          <label class="option"><input type="radio" name="nt" value="D"> D. Cùng số electron hoá trị xếp cùng hàng</label>
+          <button type="button" class="btn btn-primary" style="margin-top:8px" onclick="checkNt()">Kiểm tra</button>
+          <div id="ntA" class="answer"></div>
+        </div>
+      </section>
+
+      <section id="cautao" class="card">
+        <h2>③ Cấu tạo bảng tuần hoàn</h2>
+        <h3>1. Ô nguyên tố</h3>
+        <p>Mỗi nguyên tố một ô. <b>Số thứ tự ô = số hiệu nguyên tử Z</b>. Ô thường ghi: Z, kí hiệu, tên, nguyên tử khối trung bình…</p>
+        <div class="box" style="max-width:220px;text-align:center;margin:14px auto;border:2px solid #93c5fd">
+          <div style="font-size:0.85rem;color:var(--muted)">13</div>
+          <div style="font-size:1.8rem;font-weight:800">Al</div>
+          <div style="font-size:0.9rem">aluminium</div>
+          <div style="font-size:0.85rem;color:var(--muted)">26,982</div>
+        </div>
+
+        <h3>2. Chu kì</h3>
+        <p><b>Chu kì</b> = dãy nguyên tố có <b>cùng số lớp electron</b>, xếp theo Z tăng dần. Số thứ tự chu kì = số lớp electron.</p>
+        <div class="data-table">
+          <table>
+            <thead><tr><th>Chu kì</th><th>Số NT</th><th>Từ … đến …</th><th>Số lớp e</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>2</td><td>H → He</td><td>1</td></tr>
+              <tr><td>2</td><td>8</td><td>Li → Ne</td><td>2</td></tr>
+              <tr><td>3</td><td>8</td><td>Na → Ar</td><td>3</td></tr>
+              <tr><td>4</td><td>18</td><td>K → Kr</td><td>4</td></tr>
+              <tr><td>5</td><td>18</td><td>Rb → Xe</td><td>5</td></tr>
+              <tr><td>6</td><td>32</td><td>Cs → Rn</td><td>6</td></tr>
+              <tr><td>7</td><td>32</td><td>Fr → Og</td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:0.88rem">(*) Họ lanthanide (chu kì 6) và actinide (chu kì 7) xếp thành hai hàng cuối bảng.</p>
+
+        <h3>3. Nhóm nguyên tố</h3>
+        <p>Nhóm = các nguyên tố có cấu hình electron <b>tương tự</b> → tính chất hoá học gần giống, xếp cùng <b>cột</b>.</p>
+        <ul>
+          <li>18 cột: <b>8 nhóm A</b> (IA–VIIIA) và <b>8 nhóm B</b> (IB–VIIIB; VIIIB gồm 3 cột).</li>
+          <li>Ví dụ: IA — kim loại kiềm; VIIA — halogen.</li>
+          <li>Nhóm A: số electron hoá trị = số thứ tự nhóm (trừ He).</li>
+        </ul>
+      </section>
+
+      <section id="phanloai" class="card">
+        <h2>④ Phân loại nguyên tố</h2>
+        <h3>a) Theo cấu hình electron</h3>
+        <p>Nguyên tố <b>s / p / d / f</b>: electron cuối cùng điền vào phân lớp tương ứng.</p>
+        <div class="grid2">
+          <div class="box"><b>Na (Z=11)</b>1s²2s²2p⁶3s¹ → nguyên tố <b>s</b></div>
+          <div class="box"><b>Al (Z=13)</b>1s²2s²2p⁶3s²3p¹ → nguyên tố <b>p</b></div>
+        </div>
+        <ul>
+          <li>Nhóm A: nguyên tố s (IA, IIA) và p (IIIA–VIIIA, trừ He).</li>
+          <li>Nhóm B: nguyên tố d và f (lanthanide, actinide).</li>
+        </ul>
+        <h3>b) Theo tính chất hoá học</h3>
+        <ul>
+          <li>IA, IIA, IIIA: thường <b>kim loại</b> (trừ H, B).</li>
+          <li>VA, VIA, VIIA: thường <b>phi kim</b>.</li>
+          <li>VIIIA: <b>khí hiếm</b>.</li>
+          <li>Nhóm B: kim loại chuyển tiếp (d, f).</li>
+        </ul>
+      </section>
+
+      <section id="vidu" class="card">
+        <h2>💡 Ví dụ vận dụng</h2>
+        <div class="example">
+          <b>BT4.</b> Cấu hình electron và số e hoá trị của C, Mg, Cl?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v4',this)">💡 Hiện lời giải</button>
+          <div id="v4" class="answer">
+            • C (Z=6): 1s²2s²2p² — 4 e hoá trị (nhóm IVA).<br>
+            • Mg (Z=12): [Ne]3s² — 2 e hoá trị (nhóm IIA).<br>
+            • Cl (Z=17): [Ne]3s²3p⁵ — 7 e hoá trị (nhóm VIIA).
+          </div>
+        </div>
+        <div class="example">
+          <b>BT5.</b> ₁₂Mg, ₁₅P, ₂₆Fe, ₁₈Ar thuộc loại nào?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v5',this)">💡 Hiện lời giải</button>
+          <div id="v5" class="answer">
+            <b>a) s/p/d/f:</b> Mg → s; P → p; Fe → d; Ar → p (khí hiếm, nhóm VIIIA).<br>
+            <b>b) Tính chất:</b> Mg kim loại; P phi kim; Fe kim loại chuyển tiếp; Ar khí hiếm.
+          </div>
+        </div>
+        <div class="example">
+          <b>BT6.</b> P (Z=15) và Ca (Z=20): vị trí BTH; s/p/d; kim loại/phi kim?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v6',this)">💡 Hiện lời giải</button>
+          <div id="v6" class="answer">
+            • P: chu kì 3, nhóm VA — nguyên tố <b>p</b>, <b>phi kim</b>.<br>
+            • Ca: chu kì 4, nhóm IIA — nguyên tố <b>s</b>, <b>kim loại</b>.
+          </div>
+        </div>
+        <div class="example">
+          <b>BT7.</b> S: chu kì 3, nhóm VIA.
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v7',this)">💡 Hiện lời giải</button>
+          <div id="v7" class="answer">
+            a) 6 electron lớp ngoài cùng.<br>
+            b) Phân lớp 3s và 3p.<br>
+            c) 1s²2s²2p⁶3s²3p⁴ hoặc [Ne]3s²3p⁴.<br>
+            d) <b>Phi kim</b>.
+          </div>
+        </div>
+      </section>
+
+      <section id="luyentap" class="card">
+        <h2>📝 Luyện tập nhanh</h2>
+        <p><b>Câu hỏi:</b> Số thứ tự chu kì bằng gì?</p>
+        <label class="option"><input type="radio" name="p" value="A"> A. Số electron hoá trị</label>
+        <label class="option"><input type="radio" name="p" value="B"> B. Số lớp electron của nguyên tử</label>
+        <label class="option"><input type="radio" name="p" value="C"> C. Số neutron</label>
+        <label class="option"><input type="radio" name="p" value="D"> D. Nguyên tử khối</label>
+        <button type="button" class="btn btn-primary" style="margin-top:10px" onclick="practice()">Kiểm tra</button>
+        <div id="pa" class="answer"></div>
+      </section>
+
+      <section id="quiz" class="card">
+        <h2>❓ Trắc nghiệm (5 câu)</h2>
+        <form id="quizForm">
+          <div class="quiz-q" data-explanation="BTH hiện đại sắp xếp theo chiều tăng điện tích hạt nhân (Z).">
+            <b>Câu 1.</b> Cơ sở sắp xếp 118 nguyên tố trong BTH hiện đại là:
+            <label class="option"><input type="radio" name="q1" value="A"> A. Khối lượng nguyên tử tăng dần</label>
+            <label class="option"><input type="radio" name="q1" value="B"> B. Điện tích hạt nhân tăng dần</label>
+            <label class="option"><input type="radio" name="q1" value="C"> C. Tính kim loại tăng dần</label>
+            <label class="option"><input type="radio" name="q1" value="D"> D. Số neutron tăng dần</label>
+          </div>
+          <div class="quiz-q" data-explanation="Chu kì: cùng số lớp electron; số thứ tự chu kì = số lớp e.">
+            <b>Câu 2.</b> Chu kì là dãy nguyên tố:
+            <label class="option"><input type="radio" name="q2" value="A"> A. Cùng số electron hoá trị</label>
+            <label class="option"><input type="radio" name="q2" value="B"> B. Cùng số lớp electron</label>
+            <label class="option"><input type="radio" name="q2" value="C"> C. Cùng nguyên tử khối</label>
+            <label class="option"><input type="radio" name="q2" value="D"> D. Cùng số neutron</label>
+          </div>
+          <div class="quiz-q" data-explanation="Na: electron cuối ở 3s → nguyên tố s.">
+            <b>Câu 3.</b> ₁₁Na thuộc loại nguyên tố:
+            <label class="option"><input type="radio" name="q3" value="A"> A. s</label>
+            <label class="option"><input type="radio" name="q3" value="B"> B. p</label>
+            <label class="option"><input type="radio" name="q3" value="C"> C. d</label>
+            <label class="option"><input type="radio" name="q3" value="D"> D. f</label>
+          </div>
+          <div class="quiz-q" data-explanation="S: chu kì 3 nhóm VIA — 6e ngoài cùng, phi kim.">
+            <b>Câu 4.</b> Nguyên tố S (chu kì 3, nhóm VIA) là:
+            <label class="option"><input type="radio" name="q4" value="A"> A. Kim loại</label>
+            <label class="option"><input type="radio" name="q4" value="B"> B. Phi kim</label>
+            <label class="option"><input type="radio" name="q4" value="C"> C. Khí hiếm</label>
+            <label class="option"><input type="radio" name="q4" value="D"> D. Kim loại chuyển tiếp</label>
+          </div>
+          <div class="quiz-q" data-explanation="Mendeleev để trống ô và dự đoán tính chất nguyên tố chưa biết — điểm nổi bật của bảng 1869.">
+            <b>Câu 5.</b> Điểm nổi bật trong bảng của Mendeleev (1869) là:
+            <label class="option"><input type="radio" name="q5" value="A"> A. Xếp theo Z tăng dần</label>
+            <label class="option"><input type="radio" name="q5" value="B"> B. Để trống ô cho nguyên tố chưa biết và dự đoán tính chất</label>
+            <label class="option"><input type="radio" name="q5" value="C"> C. Chỉ xếp kim loại</label>
+            <label class="option"><input type="radio" name="q5" value="D"> D. Không có cột nhóm</label>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="grade()">Chấm điểm</button>
+        </form>
+        <div id="qr" class="result"></div>
+      </section>
+
+      <section id="ghinho" class="card">
+        <h2>⭐ Ghi nhớ – Em đã học</h2>
+        <div class="memory">
+          <ul style="margin:0;padding-left:1.2em">
+            <li>BTH: sắp theo <b>Z tăng</b>; hàng = chu kì (cùng số lớp e); cột = nhóm (cấu hình tương tự).</li>
+            <li><b>Ô nguyên tố</b>: Z, kí hiệu, tên, Ā…</li>
+            <li>7 chu kì; 18 cột (nhóm A và B).</li>
+            <li>Phân loại: <b>s, p, d, f</b> và <b>kim loại / phi kim / khí hiếm</b>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="nav-btns">
+        <a class="btn btn-secondary" href="hoa10-bai03.html">← Bài 3</a>
+        <a class="btn btn-primary" href="index.html#lessons">🏠 Danh sách</a>
+        <a class="btn btn-secondary" href="hoa10-bai06.html">Bài 6 →</a>
+      </div>
+    </main>
+  </div>
+
+  <button id="top" class="top-btn" aria-label="Lên đầu" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>if (window.HocHoaProgress) HocHoaProgress.requireLoginRedirect();</script>
+  <script>
+    var __progress = window.HocHoaProgress && HocHoaProgress.trackLessonPage('hoa10-bai05');
+    function toggleAns(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'Ẩn lời giải' : '💡 Hiện lời giải';
+    }
+    function checkNt() {
+      const c = document.querySelector('input[name=nt]:checked');
+      const e = document.getElementById('ntA');
+      e.classList.add('show');
+      e.innerHTML = c && c.value === 'C'
+        ? '✅ Đúng! Sắp xếp theo <b>điện tích hạt nhân tăng dần</b>.'
+        : '❌ Đáp án đúng là <b>C</b>. (B: cùng số lớp e xếp cùng <b>hàng</b>; D: e hoá trị cùng <b>cột</b>.)';
+    }
+    function practice() {
+      const c = document.querySelector('input[name=p]:checked');
+      const e = document.getElementById('pa');
+      e.classList.add('show');
+      e.innerHTML = c && c.value === 'B'
+        ? '✅ Đúng! Số thứ tự chu kì = số lớp electron.'
+        : '❌ Đáp án đúng: <b>B</b>.';
+    }
+    function grade() {
+      const answers = { q1: 'B', q2: 'B', q3: 'A', q4: 'B', q5: 'B' };
+      let score = 0, answered = 0;
+      for (const q in answers) {
+        const checked = document.querySelector('input[name=' + q + ']:checked');
+        if (checked) answered++;
+        const block = document.querySelector('input[name=' + q + ']').closest('.quiz-q');
+        block.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-unanswered');
+        const old = block.querySelector('.question-feedback');
+        if (old) old.remove();
+        const ok = checked && checked.value === answers[q];
+        if (ok) score++;
+        block.classList.add(ok ? 'quiz-correct' : (checked ? 'quiz-wrong' : 'quiz-unanswered'));
+        const num = q.replace('q', '');
+        const f = document.createElement('div');
+        f.className = 'question-feedback';
+        if (ok) f.innerHTML = '✅ <b>Câu ' + num + ': Đúng!</b><div class="question-explanation">💡 ' + block.dataset.explanation + '</div>';
+        else if (checked) f.innerHTML = '❌ <b>Câu ' + num + ': Sai.</b> Đáp án: <b>' + answers[q] + '</b>.<div class="question-explanation">💡 ' + block.dataset.explanation + '</div>';
+        else f.innerHTML = '⚪ <b>Câu ' + num + ': Chưa trả lời.</b> Đáp án: <b>' + answers[q] + '</b>.<div class="question-explanation">💡 ' + block.dataset.explanation + '</div>';
+        block.appendChild(f);
+      }
+      const r = document.getElementById('qr');
+      r.classList.add('show');
+      r.innerHTML = '🎯 Kết quả: <b>' + score + '/5</b> (' + answered + '/5 đã trả lời).';
+      if (__progress && __progress.saveQuiz) __progress.saveQuiz(score, 5);
+      r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    window.addEventListener('scroll', function () {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById('bar').style.width = (max ? (scrollY / max * 100) : 0) + '%';
+      document.getElementById('top').classList.toggle('show', scrollY > 400);
+      const sections = document.querySelectorAll('main section[id]');
+      let current = '';
+      sections.forEach(function (s) { if (scrollY >= s.offsetTop - 100) current = s.id; });
+      document.querySelectorAll('.side a').forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>

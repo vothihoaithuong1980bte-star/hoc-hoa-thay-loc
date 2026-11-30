@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc nghiệm Hóa học 10–12</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033;line-height:1.55}
+.header{background:#172033;color:#fff;padding:18px 20px;position:sticky;top:0;z-index:10}
+.head{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo,.back{color:#fff;text-decoration:none;font-weight:700}
+.back{background:rgba(255,255,255,.12);padding:8px 12px;border-radius:8px}
+.container{max-width:980px;margin:28px auto;padding:0 16px}
+.hero,.grade-panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:30px}
+.muted,.hint{color:#667085}
+.grade-select,.lesson-select{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.grade-select button,.lesson-select button{border:1px solid #d8dee9;background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+.grade-select button.active,.lesson-select button.active{background:#172033;color:#fff}
+.panel-head,.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h2,.lesson-head h2{margin:0}
+.lesson{margin-top:18px}
+.lesson:not(.selected){display:none}
+.type-block{border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:18px}
+.type-block h3{margin-top:0}
+.question{border-top:1px solid #edf0f5;padding:14px 0}
+.question:first-child{border-top:0}
+.option{display:block;padding:8px 10px;margin:6px 0;background:#f8fafc;border-radius:8px;cursor:pointer}
+.option:hover{background:#eef2f7}
+.option input{margin-right:8px}
+.short-input{display:block;width:100%;padding:10px 12px;margin-top:10px;border:1px solid #cfd6e2;border-radius:8px;font-size:15px}
+.btn{margin-top:12px;border:0;background:#172033;color:#fff;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:600}
+.result{margin-top:14px;padding:12px;border-radius:9px;background:#f6f8fb;display:none}
+.result.show{display:block}
+.good{color:#137333;font-weight:600}
+.bad{color:#b42318;font-weight:600}
+.explain{margin-top:6px;color:#475467}
+.empty{padding:18px;background:#f8fafc;border-radius:10px;color:#667085;margin-top:16px}
+.footer{text-align:center;color:#667085;padding:20px}
+.student-bar{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.student-bar label{font-weight:600;font-size:14px}
+.student-bar input{flex:1;min-width:160px;padding:9px 12px;border:1px solid #cfd6e2;border-radius:8px;font-size:15px}
+.student-bar button{border:0;background:#172033;color:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.save-msg{font-size:13px;color:#137333;font-weight:600;margin-top:8px}
+.save-msg.err{color:#b42318}
+@media(max-width:650px){.head{align-items:flex-start;flex-direction:column}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="head">
+<a class="logo" href="index.html">🧪 Học Hóa cùng Thầy Lộc</a>
+<a class="back" href="index.html">← Trang chủ</a>
+</div></header>
+
+<div class="container">
+<section class="hero">
+<h1>📝 Trắc nghiệm</h1>
+<p class="muted">Chọn khối để luyện tập. Mỗi khối có cấu trúc tương ứng với menu Hóa 10, Hóa 11 và Hóa 12.</p>
+<div class="student-bar">
+<label for="studentName">Học sinh:</label>
+<input id="studentName" type="text" placeholder="Nhập tên (vd: Trần A)" autocomplete="name">
+<button type="button" id="saveNameBtn">Lưu tên</button>
+<span id="nameStatus" class="muted" style="font-size:13px"></span>
+</div>
+<div class="grade-select">
+<button class="active" onclick="showGrade('hoa10',this)">📗 Hóa 10</button>
+<button onclick="showGrade('hoa11',this)">📘 Hóa 11</button>
+<button onclick="showGrade('hoa12',this)">📙 Hóa 12</button>
+</div>
+</section>
+
+<section class="grade-panel" id="hoa10" style="display:block">
+<div class="panel-head"><h2>📗 Trắc nghiệm Hóa 10</h2><span>Chọn bài</span></div>
+<div class="lesson-select">
+<button class="active" onclick="showLesson('bai1',this)">Bài 1</button>
+<button onclick="showLesson('bai2',this)">Bài 2</button>
+<button onclick="showLesson('bai3',this)">Bài 3</button>
+<button onclick="showLesson('bai5',this)">Bài 5</button>
+<button onclick="showLesson('bai6',this)">Bài 6</button>
+</div>
+
+    <section class="lesson selected" id="bai1">
+      <div class="lesson-head"><h2>🧪 Bài 1. Thành phần của nguyên tử</h2></div>
+      <div class="type-block">
+        <h3>🔵 Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+        <div class="question"><b>Câu 1.</b> Nguyên tử gồm những phần nào?<label class="option"><input type="radio" name="bai1_mc_1" value="A"> <b>A.</b> Hạt nhân và lớp vỏ electron</label><label class="option"><input type="radio" name="bai1_mc_1" value="B"> <b>B.</b> Chỉ có hạt nhân</label><label class="option"><input type="radio" name="bai1_mc_1" value="C"> <b>C.</b> Chỉ có electron</label><label class="option"><input type="radio" name="bai1_mc_1" value="D"> <b>D.</b> Proton và neutron</label></div><div class="question"><b>Câu 2.</b> Hạt nhân nguyên tử gồm những hạt nào?<label class="option"><input type="radio" name="bai1_mc_2" value="A"> <b>A.</b> Electron và proton</label><label class="option"><input type="radio" name="bai1_mc_2" value="B"> <b>B.</b> Proton và neutron</label><label class="option"><input type="radio" name="bai1_mc_2" value="C"> <b>C.</b> Chỉ electron</label><label class="option"><input type="radio" name="bai1_mc_2" value="D"> <b>D.</b> Electron và neutron</label></div><div class="question"><b>Câu 3.</b> Hạt nào cấu tạo nên lớp vỏ nguyên tử?<label class="option"><input type="radio" name="bai1_mc_3" value="A"> <b>A.</b> Proton</label><label class="option"><input type="radio" name="bai1_mc_3" value="B"> <b>B.</b> Neutron</label><label class="option"><input type="radio" name="bai1_mc_3" value="C"> <b>C.</b> Electron</label><label class="option"><input type="radio" name="bai1_mc_3" value="D"> <b>D.</b> Proton và neutron</label></div><div class="question"><b>Câu 4.</b> Trong nguyên tử hydrogen theo ví dụ của bài học, có:<label class="option"><input type="radio" name="bai1_mc_4" value="A"> <b>A.</b> 1 proton và 1 electron</label><label class="option"><input type="radio" name="bai1_mc_4" value="B"> <b>B.</b> 2 proton và 1 electron</label><label class="option"><input type="radio" name="bai1_mc_4" value="C"> <b>C.</b> 1 proton và 2 electron</label><label class="option"><input type="radio" name="bai1_mc_4" value="D"> <b>D.</b> 1 neutron và 1 electron</label></div><div class="question"><b>Câu 5.</b> Phát biểu nào phù hợp với nội dung bài học?<label class="option"><input type="radio" name="bai1_mc_5" value="A"> <b>A.</b> Proton nằm ở lớp vỏ</label><label class="option"><input type="radio" name="bai1_mc_5" value="B"> <b>B.</b> Electron nằm trong hạt nhân</label><label class="option"><input type="radio" name="bai1_mc_5" value="C"> <b>C.</b> Neutron là hạt cấu tạo nên hạt nhân</label><label class="option"><input type="radio" name="bai1_mc_5" value="D"> <b>D.</b> Hạt nhân chỉ gồm electron</label></div>
+        <button class="btn" onclick="gradeMC('bai1')">Chấm phần I</button>
+        <div class="result" id="bai1_mc_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟢 Phần II. Đúng / Sai</h3>
+        <div class="question"><b>Nhận định 1.</b> Proton là hạt cấu tạo nên hạt nhân.<label class="option"><input type="radio" name="bai1_tf_1" value="true"> Đúng</label><label class="option"><input type="radio" name="bai1_tf_1" value="false"> Sai</label></div><div class="question"><b>Nhận định 2.</b> Electron là hạt cấu tạo nên hạt nhân.<label class="option"><input type="radio" name="bai1_tf_2" value="true"> Đúng</label><label class="option"><input type="radio" name="bai1_tf_2" value="false"> Sai</label></div><div class="question"><b>Nhận định 3.</b> Neutron là hạt cấu tạo nên hạt nhân.<label class="option"><input type="radio" name="bai1_tf_3" value="true"> Đúng</label><label class="option"><input type="radio" name="bai1_tf_3" value="false"> Sai</label></div><div class="question"><b>Nhận định 4.</b> Nguyên tử gồm hạt nhân và lớp vỏ electron.<label class="option"><input type="radio" name="bai1_tf_4" value="true"> Đúng</label><label class="option"><input type="radio" name="bai1_tf_4" value="false"> Sai</label></div>
+        <button class="btn" onclick="gradeTF('bai1')">Chấm phần II</button>
+        <div class="result" id="bai1_tf_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟠 Phần III. Trả lời ngắn</h3>
+        <p class="hint">HS nhập <b>kết quả bằng số</b>. Nếu câu yêu cầu nhiều giá trị, nhập theo đúng thứ tự và ngăn cách bằng dấu <b>chấm phẩy (;)</b>.</p>
+        <div class="question"><b>Câu 1.</b> Theo ví dụ trong bài, nguyên tử hydrogen có bao nhiêu proton?<input class="short-input" id="bai1_short_1" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div><div class="question"><b>Câu 2.</b> Theo ví dụ trong bài, nguyên tử hydrogen có bao nhiêu electron?<input class="short-input" id="bai1_short_2" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div><div class="question"><b>Câu 3.</b> Hạt nhân nguyên tử hydrogen theo ví dụ có bao nhiêu proton và neutron? Nhập theo dạng p;n.<input class="short-input" id="bai1_short_3" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div>
+        <button class="btn" onclick="gradeShort('bai1')">Chấm phần III</button>
+        <div class="result" id="bai1_short_result"></div>
+      </div>
+    </section>
+    <section class="lesson" id="bai2">
+      <div class="lesson-head"><h2>🧪 Bài 2. Nguyên tố hoá học</h2></div>
+      <div class="type-block">
+        <h3>🔵 Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+        <div class="question"><b>Câu 1.</b> Nguyên tố hoá học là tập hợp những nguyên tử có cùng:<label class="option"><input type="radio" name="bai2_mc_1" value="A"> <b>A.</b> Số neutron trong hạt nhân</label><label class="option"><input type="radio" name="bai2_mc_1" value="B"> <b>B.</b> Số electron ở lớp vỏ</label><label class="option"><input type="radio" name="bai2_mc_1" value="C"> <b>C.</b> Số proton trong hạt nhân</label><label class="option"><input type="radio" name="bai2_mc_1" value="D"> <b>D.</b> Khối lượng nguyên tử</label></div><div class="question"><b>Câu 2.</b> Số hiệu nguyên tử được kí hiệu là:<label class="option"><input type="radio" name="bai2_mc_2" value="A"> <b>A.</b> A</label><label class="option"><input type="radio" name="bai2_mc_2" value="B"> <b>B.</b> N</label><label class="option"><input type="radio" name="bai2_mc_2" value="C"> <b>C.</b> Z</label><label class="option"><input type="radio" name="bai2_mc_2" value="D"> <b>D.</b> P</label></div><div class="question"><b>Câu 3.</b> Với nguyên tử trung hoà, quan hệ nào đúng?<label class="option"><input type="radio" name="bai2_mc_3" value="A"> <b>A.</b> Z = số proton = số electron</label><label class="option"><input type="radio" name="bai2_mc_3" value="B"> <b>B.</b> Z = số neutron</label><label class="option"><input type="radio" name="bai2_mc_3" value="C"> <b>C.</b> Z = số electron - số proton</label><label class="option"><input type="radio" name="bai2_mc_3" value="D"> <b>D.</b> Z = số proton + số neutron</label></div><div class="question"><b>Câu 4.</b> Kí hiệu hoá học đúng của sodium là:<label class="option"><input type="radio" name="bai2_mc_4" value="A"> <b>A.</b> NA</label><label class="option"><input type="radio" name="bai2_mc_4" value="B"> <b>B.</b> na</label><label class="option"><input type="radio" name="bai2_mc_4" value="C"> <b>C.</b> Na</label><label class="option"><input type="radio" name="bai2_mc_4" value="D"> <b>D.</b> nA</label></div><div class="question"><b>Câu 5.</b> Nguyên tử có 11 proton có số hiệu nguyên tử là:<label class="option"><input type="radio" name="bai2_mc_5" value="A"> <b>A.</b> 10</label><label class="option"><input type="radio" name="bai2_mc_5" value="B"> <b>B.</b> 11</label><label class="option"><input type="radio" name="bai2_mc_5" value="C"> <b>C.</b> 12</label><label class="option"><input type="radio" name="bai2_mc_5" value="D"> <b>D.</b> 22</label></div>
+        <button class="btn" onclick="gradeMC('bai2')">Chấm phần I</button>
+        <div class="result" id="bai2_mc_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟢 Phần II. Đúng / Sai</h3>
+        <div class="question"><b>Nhận định 1.</b> Các nguyên tử có cùng số proton thuộc cùng một nguyên tố hoá học.<label class="option"><input type="radio" name="bai2_tf_1" value="true"> Đúng</label><label class="option"><input type="radio" name="bai2_tf_1" value="false"> Sai</label></div><div class="question"><b>Nhận định 2.</b> Số hiệu nguyên tử được kí hiệu là Z.<label class="option"><input type="radio" name="bai2_tf_2" value="true"> Đúng</label><label class="option"><input type="radio" name="bai2_tf_2" value="false"> Sai</label></div><div class="question"><b>Nhận định 3.</b> Trong nguyên tử trung hoà, số proton khác số electron.<label class="option"><input type="radio" name="bai2_tf_3" value="true"> Đúng</label><label class="option"><input type="radio" name="bai2_tf_3" value="false"> Sai</label></div><div class="question"><b>Nhận định 4.</b> Kí hiệu hoá học Na là cách viết đúng của sodium.<label class="option"><input type="radio" name="bai2_tf_4" value="true"> Đúng</label><label class="option"><input type="radio" name="bai2_tf_4" value="false"> Sai</label></div>
+        <button class="btn" onclick="gradeTF('bai2')">Chấm phần II</button>
+        <div class="result" id="bai2_tf_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟠 Phần III. Trả lời ngắn</h3>
+        <p class="hint">HS nhập <b>kết quả bằng số</b>. Nếu câu yêu cầu nhiều giá trị, nhập theo đúng thứ tự và ngăn cách bằng dấu <b>chấm phẩy (;)</b>.</p>
+        <div class="question"><b>Câu 1.</b> Một nguyên tử có 8 proton. Số hiệu nguyên tử Z bằng bao nhiêu?<input class="short-input" id="bai2_short_1" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div><div class="question"><b>Câu 2.</b> Với nguyên tử trung hoà có Z = 11, số electron bằng bao nhiêu?<input class="short-input" id="bai2_short_2" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div><div class="question"><b>Câu 3.</b> Một nguyên tử có Z = 17. Số proton của nguyên tử là bao nhiêu?<input class="short-input" id="bai2_short_3" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div>
+        <button class="btn" onclick="gradeShort('bai2')">Chấm phần III</button>
+        <div class="result" id="bai2_short_result"></div>
+      </div>
+    </section>
+    <section class="lesson" id="bai3">
+      <div class="lesson-head"><h2>🧪 Bài 3. Cấu trúc lớp vỏ electron nguyên tử</h2></div>
+      <div class="type-block">
+        <h3>🔵 Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+        <div class="question"><b>Câu 1.</b> Theo mô hình hiện đại, electron trong nguyên tử:<label class="option"><input type="radio" name="bai3_mc_1" value="A"> <b>A.</b> Chuyển động theo quỹ đạo tròn xác định</label><label class="option"><input type="radio" name="bai3_mc_1" value="B"> <b>B.</b> Chuyển động theo những quỹ đạo cố định như hành tinh</label><label class="option"><input type="radio" name="bai3_mc_1" value="C"> <b>C.</b> Không theo quỹ đạo xác định; có thể xác định vùng không gian có xác suất gặp electron lớn</label><label class="option"><input type="radio" name="bai3_mc_1" value="D"> <b>D.</b> Đứng yên quanh hạt nhân</label></div><div class="question"><b>Câu 2.</b> Orbital nguyên tử được kí hiệu là:<label class="option"><input type="radio" name="bai3_mc_2" value="A"> <b>A.</b> AO</label><label class="option"><input type="radio" name="bai3_mc_2" value="B"> <b>B.</b> AR</label><label class="option"><input type="radio" name="bai3_mc_2" value="C"> <b>C.</b> EO</label><label class="option"><input type="radio" name="bai3_mc_2" value="D"> <b>D.</b> OA</label></div><div class="question"><b>Câu 3.</b> Orbital s có dạng gần đúng:<label class="option"><input type="radio" name="bai3_mc_3" value="A"> <b>A.</b> Hình cầu</label><label class="option"><input type="radio" name="bai3_mc_3" value="B"> <b>B.</b> Hình số tám</label><label class="option"><input type="radio" name="bai3_mc_3" value="C"> <b>C.</b> Hình vuông</label><label class="option"><input type="radio" name="bai3_mc_3" value="D"> <b>D.</b> Hình tam giác</label></div><div class="question"><b>Câu 4.</b> Phân lớp p có số orbital là:<label class="option"><input type="radio" name="bai3_mc_4" value="A"> <b>A.</b> 1</label><label class="option"><input type="radio" name="bai3_mc_4" value="B"> <b>B.</b> 2</label><label class="option"><input type="radio" name="bai3_mc_4" value="C"> <b>C.</b> 3</label><label class="option"><input type="radio" name="bai3_mc_4" value="D"> <b>D.</b> 5</label></div><div class="question"><b>Câu 5.</b> Một orbital nguyên tử chứa tối đa bao nhiêu electron?<label class="option"><input type="radio" name="bai3_mc_5" value="A"> <b>A.</b> 1</label><label class="option"><input type="radio" name="bai3_mc_5" value="B"> <b>B.</b> 2</label><label class="option"><input type="radio" name="bai3_mc_5" value="C"> <b>C.</b> 6</label><label class="option"><input type="radio" name="bai3_mc_5" value="D"> <b>D.</b> 8</label></div>
+        <button class="btn" onclick="gradeMC('bai3')">Chấm phần I</button>
+        <div class="result" id="bai3_mc_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟢 Phần II. Đúng / Sai</h3>
+        <div class="question"><b>Nhận định 1.</b> Electron trong nguyên tử được sắp xếp thành các lớp và phân lớp theo năng lượng từ thấp đến cao.<label class="option"><input type="radio" name="bai3_tf_1" value="true"> Đúng</label><label class="option"><input type="radio" name="bai3_tf_1" value="false"> Sai</label></div><div class="question"><b>Nhận định 2.</b> Một AO có thể chứa tối đa 2 electron.<label class="option"><input type="radio" name="bai3_tf_2" value="true"> Đúng</label><label class="option"><input type="radio" name="bai3_tf_2" value="false"> Sai</label></div><div class="question"><b>Nhận định 3.</b> Phân lớp s có 3 AO.<label class="option"><input type="radio" name="bai3_tf_3" value="true"> Đúng</label><label class="option"><input type="radio" name="bai3_tf_3" value="false"> Sai</label></div><div class="question"><b>Nhận định 4.</b> Phân lớp p có 3 AO.<label class="option"><input type="radio" name="bai3_tf_4" value="true"> Đúng</label><label class="option"><input type="radio" name="bai3_tf_4" value="false"> Sai</label></div>
+        <button class="btn" onclick="gradeTF('bai3')">Chấm phần II</button>
+        <div class="result" id="bai3_tf_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟠 Phần III. Trả lời ngắn</h3>
+        <p class="hint">HS nhập <b>kết quả bằng số</b>. Nếu câu yêu cầu nhiều giá trị, nhập theo đúng thứ tự và ngăn cách bằng dấu <b>chấm phẩy (;)</b>.</p>
+        <div class="question"><b>Câu 1.</b> Phân lớp p có bao nhiêu orbital?<input class="short-input" id="bai3_short_1" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div><div class="question"><b>Câu 2.</b> Một orbital nguyên tử chứa tối đa bao nhiêu electron?<input class="short-input" id="bai3_short_2" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div><div class="question"><b>Câu 3.</b> Phân lớp d có bao nhiêu orbital?<input class="short-input" id="bai3_short_3" type="text" inputmode="numeric" pattern="[0-9; ]*" placeholder="Nhập số; nếu có nhiều số, dùng dấu ;"></div>
+        <button class="btn" onclick="gradeShort('bai3')">Chấm phần III</button>
+        <div class="result" id="bai3_short_result"></div>
+      </div>
+    </section>
+
+    <section class="lesson" id="bai5">
+      <div class="lesson-head"><h2>📊 Bài 5. Cấu tạo bảng tuần hoàn</h2></div>
+      <div class="type-block">
+        <h3>🔵 Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+        <div class="question"><b>Câu 1.</b> Cơ sở sắp xếp 118 nguyên tố trong BTH hiện đại là:<label class="option"><input type="radio" name="bai5_mc_1" value="A"> <b>A.</b> Khối lượng nguyên tử tăng dần</label><label class="option"><input type="radio" name="bai5_mc_1" value="B"> <b>B.</b> Điện tích hạt nhân tăng dần</label><label class="option"><input type="radio" name="bai5_mc_1" value="C"> <b>C.</b> Tính kim loại tăng dần</label><label class="option"><input type="radio" name="bai5_mc_1" value="D"> <b>D.</b> Số neutron tăng dần</label></div>
+        <div class="question"><b>Câu 2.</b> Chu kì là dãy các nguyên tố:<label class="option"><input type="radio" name="bai5_mc_2" value="A"> <b>A.</b> Cùng số electron hoá trị</label><label class="option"><input type="radio" name="bai5_mc_2" value="B"> <b>B.</b> Cùng số lớp electron</label><label class="option"><input type="radio" name="bai5_mc_2" value="C"> <b>C.</b> Cùng nguyên tử khối</label><label class="option"><input type="radio" name="bai5_mc_2" value="D"> <b>D.</b> Cùng số neutron</label></div>
+        <div class="question"><b>Câu 3.</b> ₁₁Na thuộc loại nguyên tố:<label class="option"><input type="radio" name="bai5_mc_3" value="A"> <b>A.</b> s</label><label class="option"><input type="radio" name="bai5_mc_3" value="B"> <b>B.</b> p</label><label class="option"><input type="radio" name="bai5_mc_3" value="C"> <b>C.</b> d</label><label class="option"><input type="radio" name="bai5_mc_3" value="D"> <b>D.</b> f</label></div>
+        <div class="question"><b>Câu 4.</b> Nguyên tố S (chu kì 3, nhóm VIA) là:<label class="option"><input type="radio" name="bai5_mc_4" value="A"> <b>A.</b> Kim loại</label><label class="option"><input type="radio" name="bai5_mc_4" value="B"> <b>B.</b> Phi kim</label><label class="option"><input type="radio" name="bai5_mc_4" value="C"> <b>C.</b> Khí hiếm</label><label class="option"><input type="radio" name="bai5_mc_4" value="D"> <b>D.</b> Kim loại chuyển tiếp</label></div>
+        <div class="question"><b>Câu 5.</b> Điểm nổi bật bảng Mendeleev 1869:<label class="option"><input type="radio" name="bai5_mc_5" value="A"> <b>A.</b> Xếp theo Z tăng dần</label><label class="option"><input type="radio" name="bai5_mc_5" value="B"> <b>B.</b> Để trống ô cho nguyên tố chưa biết và dự đoán tính chất</label><label class="option"><input type="radio" name="bai5_mc_5" value="C"> <b>C.</b> Chỉ xếp kim loại</label><label class="option"><input type="radio" name="bai5_mc_5" value="D"> <b>D.</b> Không có nhóm</label></div>
+        <button class="btn" onclick="gradeMC('bai5')">Chấm phần I</button>
+        <div class="result" id="bai5_mc_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟢 Phần II. Đúng / Sai</h3>
+        <div class="question"><b>Nhận định 1.</b> Các nguyên tố cùng số lớp electron được xếp cùng một cột trong BTH.<label class="option"><input type="radio" name="bai5_tf_1" value="true"> Đúng</label><label class="option"><input type="radio" name="bai5_tf_1" value="false"> Sai</label></div>
+        <div class="question"><b>Nhận định 2.</b> Số thứ tự chu kì bằng số lớp electron của nguyên tử các nguyên tố trong chu kì đó.<label class="option"><input type="radio" name="bai5_tf_2" value="true"> Đúng</label><label class="option"><input type="radio" name="bai5_tf_2" value="false"> Sai</label></div>
+        <div class="question"><b>Nhận định 3.</b> Nhóm VIIIA gồm các nguyên tố khí hiếm.<label class="option"><input type="radio" name="bai5_tf_3" value="true"> Đúng</label><label class="option"><input type="radio" name="bai5_tf_3" value="false"> Sai</label></div>
+        <div class="question"><b>Nhận định 4.</b> ₁₃Al là nguyên tố s.<label class="option"><input type="radio" name="bai5_tf_4" value="true"> Đúng</label><label class="option"><input type="radio" name="bai5_tf_4" value="false"> Sai</label></div>
+        <button class="btn" onclick="gradeTF('bai5')">Chấm phần II</button>
+        <div class="result" id="bai5_tf_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟠 Phần III. Trả lời ngắn</h3>
+        <p class="hint">Nhập số hoặc chữ theo yêu cầu.</p>
+        <div class="question"><b>Câu 1.</b> Số lớp electron của nguyên tử thuộc chu kì 3?<input class="short-input" id="bai5_short_1" type="text" placeholder="Nhập số"></div>
+        <div class="question"><b>Câu 2.</b> Số electron hoá trị nhóm VIIA (trừ He)?<input class="short-input" id="bai5_short_2" type="text" placeholder="Nhập số"></div>
+        <div class="question"><b>Câu 3.</b> ₁₃Al thuộc loại s, p, d hay f? (chữ thường)<input class="short-input" id="bai5_short_3" type="text" placeholder="vd: p"></div>
+        <button class="btn" onclick="gradeShort('bai5')">Chấm phần III</button>
+        <div class="result" id="bai5_short_result"></div>
+      </div>
+    </section>
+    <section class="lesson" id="bai6">
+      <div class="lesson-head"><h2>📉 Bài 6. Xu hướng biến đổi tính chất</h2></div>
+      <div class="type-block">
+        <h3>🔵 Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+        <div class="question"><b>Câu 1.</b> Trong một chu kì, bán kính nguyên tử:<label class="option"><input type="radio" name="bai6_mc_1" value="A"> <b>A.</b> Tăng theo chiều tăng Z</label><label class="option"><input type="radio" name="bai6_mc_1" value="B"> <b>B.</b> Giảm theo chiều tăng Z</label><label class="option"><input type="radio" name="bai6_mc_1" value="C"> <b>C.</b> Không đổi</label><label class="option"><input type="radio" name="bai6_mc_1" value="D"> <b>D.</b> Tăng rồi giảm</label></div>
+        <div class="question"><b>Câu 2.</b> Trong một nhóm A, từ trên xuống dưới:<label class="option"><input type="radio" name="bai6_mc_2" value="A"> <b>A.</b> Bán kính giảm, độ âm điện tăng</label><label class="option"><input type="radio" name="bai6_mc_2" value="B"> <b>B.</b> Bán kính tăng, độ âm điện giảm</label><label class="option"><input type="radio" name="bai6_mc_2" value="C"> <b>C.</b> Cả hai tăng</label><label class="option"><input type="radio" name="bai6_mc_2" value="D"> <b>D.</b> Cả hai giảm</label></div>
+        <div class="question"><b>Câu 3.</b> Trong một chu kì, theo chiều tăng Z:<label class="option"><input type="radio" name="bai6_mc_3" value="A"> <b>A.</b> Tính kim loại tăng, phi kim giảm</label><label class="option"><input type="radio" name="bai6_mc_3" value="B"> <b>B.</b> Tính kim loại giảm, phi kim tăng</label><label class="option"><input type="radio" name="bai6_mc_3" value="C"> <b>C.</b> Cả hai tăng</label><label class="option"><input type="radio" name="bai6_mc_3" value="D"> <b>D.</b> Cả hai giảm</label></div>
+        <div class="question"><b>Câu 4.</b> Nguyên tố có tính kim loại mạnh nhất trong Li, Na, K, Cs:<label class="option"><input type="radio" name="bai6_mc_4" value="A"> <b>A.</b> Li</label><label class="option"><input type="radio" name="bai6_mc_4" value="B"> <b>B.</b> Na</label><label class="option"><input type="radio" name="bai6_mc_4" value="C"> <b>C.</b> K</label><label class="option"><input type="radio" name="bai6_mc_4" value="D"> <b>D.</b> Cs</label></div>
+        <div class="question"><b>Câu 5.</b> Trong O, F, Cl, Se nguyên tố có tính phi kim mạnh nhất:<label class="option"><input type="radio" name="bai6_mc_5" value="A"> <b>A.</b> O</label><label class="option"><input type="radio" name="bai6_mc_5" value="B"> <b>B.</b> F</label><label class="option"><input type="radio" name="bai6_mc_5" value="C"> <b>C.</b> Se</label><label class="option"><input type="radio" name="bai6_mc_5" value="D"> <b>D.</b> Cl</label></div>
+        <button class="btn" onclick="gradeMC('bai6')">Chấm phần I</button>
+        <div class="result" id="bai6_mc_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟢 Phần II. Đúng / Sai</h3>
+        <div class="question"><b>Nhận định 1.</b> Trong một chu kì, độ âm điện tăng từ trái sang phải.<label class="option"><input type="radio" name="bai6_tf_1" value="true"> Đúng</label><label class="option"><input type="radio" name="bai6_tf_1" value="false"> Sai</label></div>
+        <div class="question"><b>Nhận định 2.</b> Trong một nhóm A, bán kính nguyên tử giảm từ trên xuống dưới.<label class="option"><input type="radio" name="bai6_tf_2" value="true"> Đúng</label><label class="option"><input type="radio" name="bai6_tf_2" value="false"> Sai</label></div>
+        <div class="question"><b>Nhận định 3.</b> Trong nhóm IA, tính kim loại tăng từ Li đến Cs.<label class="option"><input type="radio" name="bai6_tf_3" value="true"> Đúng</label><label class="option"><input type="radio" name="bai6_tf_3" value="false"> Sai</label></div>
+        <div class="question"><b>Nhận định 4.</b> Trong nhóm VIIA, tính phi kim tăng từ F đến I.<label class="option"><input type="radio" name="bai6_tf_4" value="true"> Đúng</label><label class="option"><input type="radio" name="bai6_tf_4" value="false"> Sai</label></div>
+        <button class="btn" onclick="gradeTF('bai6')">Chấm phần II</button>
+        <div class="result" id="bai6_tf_result"></div>
+      </div>
+      <div class="type-block">
+        <h3>🟠 Phần III. Trả lời ngắn</h3>
+        <p class="hint">HS nhập <b>kết quả</b>. Số e ngoài cùng hoặc chữ cái đáp án ngắn.</p>
+        <div class="question"><b>Câu 1.</b> Số electron lớp ngoài cùng của Cl (nhóm VIIA):<input class="short-input" id="bai6_short_1" type="text" inputmode="numeric" placeholder="Nhập số"></div>
+        <div class="question"><b>Câu 2.</b> Trong chu kì 3, nguyên tố có bán kính nhỏ nhất trong Na–Ar (điền kí hiệu, vd: Ar):<input class="short-input" id="bai6_short_2" type="text" placeholder="Kí hiệu"></div>
+        <div class="question"><b>Câu 3.</b> Số electron hoá trị của nguyên tố nhóm VIA:<input class="short-input" id="bai6_short_3" type="text" inputmode="numeric" placeholder="Nhập số"></div>
+        <button class="btn" onclick="gradeShort('bai6')">Chấm phần III</button>
+        <div class="result" id="bai6_short_result"></div>
+      </div>
+    </section>
+
+</section>
+
+<section class="grade-panel" id="hoa11" style="display:none">
+<div class="panel-head"><h2>📘 Trắc nghiệm Hóa 11</h2><span>Đang cập nhật</span></div>
+<div class="empty">Danh sách bài và ngân hàng câu hỏi Hóa 11 sẽ được bổ sung sau.</div>
+</section>
+
+<section class="grade-panel" id="hoa12" style="display:none">
+<div class="panel-head"><h2>📙 Trắc nghiệm Hóa 12</h2><span>Đang cập nhật</span></div>
+<div class="empty">Danh sách bài và ngân hàng câu hỏi Hóa 12 sẽ được bổ sung sau.</div>
+</section>
+
+<div class="footer">Học Hóa cùng Thầy Lộc</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="progress.js"></script>
+<script>if(window.HocHoaProgress)HocHoaProgress.requireLoginRedirect();</script>
+<script>
+const DATA={"bai1": {"mc": {"bai1_mc_1": ["A", "Nguyên tử gồm hạt nhân nằm ở tâm và lớp vỏ electron."], "bai1_mc_2": ["B", "Hạt nhân được cấu tạo bởi proton và neutron."], "bai1_mc_3": ["C", "Electron là hạt cấu tạo nên lớp vỏ nguyên tử."], "bai1_mc_4": ["A", "Ví dụ trong bài học nêu nguyên tử hydrogen có 1 proton và 1 electron."], "bai1_mc_5": ["C", "Neutron là một trong các hạt cấu tạo nên hạt nhân."]}, "tf": {"bai1_tf_1": ["true", "Proton là một trong các hạt cấu tạo nên hạt nhân."], "bai1_tf_2": ["false", "Electron là hạt cấu tạo nên lớp vỏ nguyên tử."], "bai1_tf_3": ["true", "Neutron là một trong các hạt cấu tạo nên hạt nhân."], "bai1_tf_4": ["true", "Đây là cấu trúc cơ bản của nguyên tử được nêu trong bài."]}, "short": {"bai1_short_1": [["1"], "Đáp án: 1."], "bai1_short_2": [["1"], "Đáp án: 1."], "bai1_short_3": [["1;0", "1; 0"], "Đáp án: 1;0."]}}, "bai2": {"mc": {"bai2_mc_1": ["C", "Các nguyên tử có cùng số proton trong hạt nhân thuộc cùng một nguyên tố hoá học."], "bai2_mc_2": ["C", "Số hiệu nguyên tử được kí hiệu là Z."], "bai2_mc_3": ["A", "Với nguyên tử trung hoà: Z = số proton = số electron."], "bai2_mc_4": ["C", "Kí hiệu nguyên tố thường gồm một hoặc hai chữ cái; chữ đầu viết hoa, chữ thứ hai nếu có viết thường."], "bai2_mc_5": ["B", "Số hiệu nguyên tử Z bằng số proton trong hạt nhân, nên Z = 11."]}, "tf": {"bai2_tf_1": ["true", "Số proton trong hạt nhân là đặc trưng của một nguyên tố hoá học."], "bai2_tf_2": ["true", "Z là kí hiệu của số hiệu nguyên tử."], "bai2_tf_3": ["false", "Trong nguyên tử trung hoà, số proton bằng số electron và đều bằng Z."], "bai2_tf_4": ["true", "Na có chữ N viết hoa và chữ a viết thường."]}, "short": {"bai2_short_1": [["8"], "Đáp án: 8."], "bai2_short_2": [["11"], "Đáp án: 11."], "bai2_short_3": [["17"], "Đáp án: 17."]}}, "bai3": {"mc": {"bai3_mc_1": ["C", "Mô hình hiện đại không mô tả electron bằng một quỹ đạo xác định; orbital là vùng không gian quanh hạt nhân có xác suất gặp electron lớn."], "bai3_mc_2": ["A", "Orbital nguyên tử được kí hiệu là AO (Atomic Orbital)."], "bai3_mc_3": ["A", "AO s có dạng hình cầu."], "bai3_mc_4": ["C", "Phân lớp p có 3 AO: p_x, p_y và p_z."], "bai3_mc_5": ["B", "Một AO chứa tối đa 2 electron."]}, "tf": {"bai3_tf_1": ["true", "Bài học trình bày sự sắp xếp electron thành lớp và phân lớp theo năng lượng."], "bai3_tf_2": ["true", "Đây là giới hạn số electron trong một orbital nguyên tử."], "bai3_tf_3": ["false", "Phân lớp s có 1 AO."], "bai3_tf_4": ["true", "Phân lớp p có 3 AO định hướng theo ba phương trong không gian."]}, "short": {"bai3_short_1": [["3"], "Đáp án: 3."], "bai3_short_2": [["2"], "Đáp án: 2."], "bai3_short_3": [["5"], "Đáp án: 5."]}}, "bai5": {"mc": {"bai5_mc_1": ["B", "BTH hiện đại sắp xếp theo chiều tăng điện tích hạt nhân (Z)."], "bai5_mc_2": ["B", "Chu kì: cùng số lớp electron."], "bai5_mc_3": ["A", "Na: electron cuối ở 3s → nguyên tố s."], "bai5_mc_4": ["B", "S nhóm VIA: 6e ngoài cùng → phi kim."], "bai5_mc_5": ["B", "Mendeleev để trống ô và dự đoán tính chất nguyên tố chưa biết."]}, "tf": {"bai5_tf_1": ["false", "Cùng số lớp electron xếp thành hàng (chu kì), không phải cột."], "bai5_tf_2": ["true", "Số thứ tự chu kì = số lớp electron."], "bai5_tf_3": ["true", "Nhóm VIIIA gồm khí hiếm."], "bai5_tf_4": ["false", "Al: electron cuối ở 3p → nguyên tố p."]}, "short": {"bai5_short_1": [["3"], "Đáp án: 3."], "bai5_short_2": [["7"], "Đáp án: 7."], "bai5_short_3": [["p"], "Đáp án: p."]}}, "bai6": {"mc": {"bai6_mc_1": ["B", "Trong chu kì bán kính giảm theo chiều tăng Z."], "bai6_mc_2": ["B", "Trong nhóm A bán kính tăng, độ âm điện giảm từ trên xuống."], "bai6_mc_3": ["B", "Trong chu kì tính kim loại giảm, phi kim tăng."], "bai6_mc_4": ["D", "Nhóm IA: tính kim loại tăng từ trên xuống → Cs mạnh nhất."], "bai6_mc_5": ["B", "F có tính phi kim mạnh nhất trong các nguyên tố nêu."]}, "tf": {"bai6_tf_1": ["true", "Độ âm điện tăng từ trái sang phải trong chu kì."], "bai6_tf_2": ["false", "Trong nhóm A bán kính tăng từ trên xuống, không giảm."], "bai6_tf_3": ["true", "Nhóm IA: tính kim loại tăng Li → Cs."], "bai6_tf_4": ["false", "Trong nhóm VIIA tính phi kim giảm từ F xuống I."]}, "short": {"bai6_short_1": [["7"], "Cl nhóm VIIA: 7 electron ngoài cùng."], "bai6_short_2": [["ar", "Ar"], "Ar bán kính nhỏ nhất trong chu kì 3 (Na–Ar)."], "bai6_short_3": [["6"], "Nhóm VIA: 6 electron hoá trị."]}}};
+function showGrade(id,btn){
+  document.querySelectorAll('.grade-panel').forEach(function(x){ x.style.display='none'; });
+  var panel=document.getElementById(id);
+  if(!panel){ console.error('Không có khối', id); return; }
+  panel.style.display='block';
+  document.querySelectorAll('.grade-select button').forEach(function(x){ x.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+}
+function showLesson(id,btn){
+  var panel = (btn && btn.closest) ? btn.closest('.grade-panel') : document.getElementById('hoa10');
+  if(!panel) panel = document.querySelector('.grade-panel');
+  var lesson = document.getElementById(id);
+  if(!lesson){ console.error('Không tìm thấy bài', id); alert('Chưa có nội dung bài: '+id); return; }
+  if(panel){
+    panel.querySelectorAll('.lesson').forEach(function(x){ x.classList.remove('selected'); });
+    panel.querySelectorAll('.lesson-select button').forEach(function(x){ x.classList.remove('active'); });
+  } else {
+    document.querySelectorAll('.lesson').forEach(function(x){ x.classList.remove('selected'); });
+  }
+  lesson.classList.add('selected');
+  if(btn) btn.classList.add('active');
+  try { window.scrollTo({top:0,behavior:'smooth'}); } catch(e){ window.scrollTo(0,0); }
+}
+// Gắn sự kiện dự phòng (không chỉ dựa vào onclick)
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.grade-select button').forEach(function(btn){
+    btn.addEventListener('click', function(ev){
+      var m = (btn.getAttribute('onclick')||'').match(/showGrade\('([^']+)'/);
+      if(m) showGrade(m[1], btn);
+    });
+  });
+  document.querySelectorAll('.lesson-select button').forEach(function(btn){
+    btn.addEventListener('click', function(ev){
+      var m = (btn.getAttribute('onclick')||'').match(/showLesson\('([^']+)'/);
+      if(m) showLesson(m[1], btn);
+    });
+  });
+});
+function render(id,html){const e=document.getElementById(id);e.innerHTML=html;e.classList.add('show')}
+const LESSON_MAP={bai1:'hoa10-bai01',bai2:'hoa10-bai02',bai3:'hoa10-bai03',bai5:'hoa10-bai05',bai6:'hoa10-bai06'};
+function requireStudent(){
+  const input=document.getElementById('studentName');
+  let name=(input&&input.value||'').trim();
+  if(!name && window.HocHoaProgress) name=HocHoaProgress.getStudentName()||'';
+  if(!name){
+    alert('Vui lòng nhập tên học sinh ở ô phía trên rồi bấm «Lưu tên» trước khi chấm bài.');
+    if(input) input.focus();
+    return null;
+  }
+  if(window.HocHoaProgress) HocHoaProgress.setStudentName(name);
+  if(input) input.value=name;
+  const st=document.getElementById('nameStatus');
+  if(st) st.textContent='Đang theo dõi: '+name;
+  return name;
+}
+function saveProgress(key,part,score,total){
+  const name=requireStudent();
+  if(!name) return;
+  if(!window.HocHoaProgress||!HocHoaProgress.recordQuiz){
+    alert('Không tải được module theo dõi (progress.js). Kiểm tra file progress.js cùng thư mục.');
+    return;
+  }
+  const lid=LESSON_MAP[key]||key;
+  const res=HocHoaProgress.recordQuiz(lid,score,total,part);
+  const boxId=key+'_'+(part==='mc'?'mc':part==='tf'?'tf':'short')+'_result';
+  const box=document.getElementById(boxId);
+  if(box){
+    const msg=document.createElement('div');
+    msg.className=res&&res.ok?'save-msg':'save-msg err';
+    msg.textContent=res&&res.ok
+      ?('✓ Đã lưu cho học sinh «'+name+'» — '+ (HocHoaProgress.partLabel?HocHoaProgress.partLabel(part):part)+': '+score+'/'+total)
+      :'✗ Chưa lưu được. Hãy nhập tên học sinh rồi chấm lại.';
+    box.appendChild(msg);
+  }
+}
+function gradeMC(key){
+ if(!DATA[key]||!DATA[key].mc){alert('Chưa có dữ liệu chấm cho '+key);return;}
+ let score=0,total=Object.keys(DATA[key].mc).length,detail='';
+ for(const [id,[ans,exp]] of Object.entries(DATA[key].mc)){
+  const c=document.querySelector(`input[name="${id}"]:checked`);
+  if(c&&c.value===ans){score++;detail+=`<div class="good">Câu ${id.split('_').pop()}: ✅ Đúng</div>`}
+  else{detail+=`<div class="bad">Câu ${id.split('_').pop()}: ❌ Chưa đúng</div><div class="explain">💡 ${exp}</div>`}
+ }
+ render(key+'_mc_result',`<b>Kết quả: ${score}/${total}</b><hr>${detail}`);
+ saveProgress(key,'mc',score,total);
+}
+function gradeTF(key){
+ let score=0,total=Object.keys(DATA[key].tf).length,detail='';
+ for(const [id,[ans,exp]] of Object.entries(DATA[key].tf)){
+  const c=document.querySelector(`input[name="${id}"]:checked`);
+  if(c&&c.value===ans){score++;detail+=`<div class="good">Nhận định ${id.split('_').pop()}: ✅ Đúng</div>`}
+  else{detail+=`<div class="bad">Nhận định ${id.split('_').pop()}: ❌ Chưa đúng</div><div class="explain">💡 ${exp}</div>`}
+ }
+ render(key+'_tf_result',`<b>Kết quả: ${score}/${total}</b><hr>${detail}`);
+ saveProgress(key,'tf',score,total);
+}
+function gradeShort(key){
+ let score=0,total=Object.keys(DATA[key].short).length,detail='';
+ for(const [id,[answers,exp]] of Object.entries(DATA[key].short)){
+  const val=(document.getElementById(id).value||'').trim().toLowerCase().replace(/\s+/g,'');
+  const ok=answers.some(a=>a.replace(/\s+/g,'')===val);
+  if(ok){score++;detail+=`<div class="good">Câu ${id.split('_').pop()}: ✅ Đúng</div>`}
+  else{detail+=`<div class="bad">Câu ${id.split('_').pop()}: ❌ Chưa đúng</div><div class="explain">💡 ${exp}</div>`}
+ }
+ render(key+'_short_result',`<b>Kết quả: ${score}/${total}</b><hr>${detail}`);
+ saveProgress(key,'short',score,total);
+}
+(function initName(){
+  if(!window.HocHoaProgress) return;
+  const input=document.getElementById('studentName');
+  const st=document.getElementById('nameStatus');
+  const cur=HocHoaProgress.getStudentName();
+  if(input&&cur){input.value=cur;if(st)st.textContent='Đang theo dõi: '+cur;}
+  const btn=document.getElementById('saveNameBtn');
+  if(btn)btn.onclick=function(){
+    const n=(input.value||'').trim();
+    if(!n){alert('Nhập tên học sinh');return;}
+    HocHoaProgress.setStudentName(n);
+    if(st)st.textContent='Đang theo dõi: '+n;
+  };
+})();
+</script>
+</body>
+</html>

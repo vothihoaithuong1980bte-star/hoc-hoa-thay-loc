@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Hóa học | Học Hóa cùng Thầy Lộc</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f1f5f9; color: #0f172a; }
+    header {
+      background: #0f172a; color: #fff; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    header a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { font-size: 1.5rem; margin: 0 0 6px; }
+    .sub { color: #64748b; margin-bottom: 14px; }
+    .sec-label {
+      font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase;
+      letter-spacing: .04em; margin: 16px 0 8px;
+    }
+    .pick {
+      display: block; width: 100%; text-align: left; margin-bottom: 8px;
+      padding: 12px 14px; border-radius: 12px; border: 1px solid #e2e8f0;
+      background: #fff; cursor: pointer; font: inherit;
+    }
+    .pick:hover, .pick.active { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .pick b { display: block; margin-bottom: 4px; }
+    .pick span { font-size: 0.88rem; color: #64748b; }
+    .panel {
+      display: none; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0;
+      padding: 18px 16px; margin-top: 10px;
+    }
+    .panel.show { display: block; }
+    .score {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 12px; font-weight: 600; flex-wrap: wrap;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .card {
+      min-height: 72px; border: 2px solid #e2e8f0; border-radius: 12px;
+      background: #f8fafc; cursor: pointer; font-weight: 600; font-size: 0.92rem;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 10px; transition: .15s;
+    }
+    .card:hover { border-color: #94a3b8; }
+    .card.selected { border-color: #2563eb; background: #eff6ff; }
+    .card.matched { border-color: #86efac; background: #dcfce7; color: #166534; cursor: default; }
+    .card.wrong { border-color: #fca5a5; background: #fee2e2; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 600;
+      background: #0f172a; color: #fff; cursor: pointer; font: inherit; margin-top: 12px;
+    }
+    .btn.ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; margin-left: 6px; }
+    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #eff6ff; font-size: 0.95rem; }
+    .atom-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .drop {
+      min-height: 120px; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 10px;
+      background: #f8fafc;
+    }
+    .drop h3 { margin: 0 0 8px; font-size: 0.95rem; }
+    .chip {
+      display: inline-block; margin: 4px; padding: 8px 12px; border-radius: 999px;
+      background: #e2e8f0; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .chip.used { opacity: .4; pointer-events: none; }
+    .pool { margin: 12px 0; min-height: 48px; }
+    .q-box {
+      padding: 14px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; margin-bottom: 12px;
+    }
+    .opt {
+      display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px;
+      border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; cursor: pointer; font: inherit;
+    }
+    .opt:hover { border-color: #93c5fd; }
+    .opt.ok { background: #dcfce7; border-color: #86efac; }
+    .opt.bad { background: #fee2e2; border-color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>🎮 Game Hóa học</strong>
+    <div>
+      <a href="index.html">Trang chủ</a> ·
+      <a href="hoa10-bai02.html">Bài 2</a> ·
+      <a href="hoa10-bai03.html">Bài 3</a> · <a href="hoa10-bai05.html">Bài 5</a> · <a href="hoa10-bai06.html">Bài 6</a> ·
+      <a href="trac-nghiem.html">Trắc nghiệm</a>
+    </div>
+  </header>
+  <div class="wrap">
+    <h1>Game ôn nhanh</h1>
+    <p class="sub">Minigame bám <b>Bài 1–3, 5 &amp; 6</b>: nguyên tử, nguyên tố, lớp vỏ electron, bảng tuần hoàn.</p>
+    <div id="syncStatus" class="msg" style="margin-bottom:12px">Đang kiểm tra phiên học…</div>
+    <button type="button" class="btn" id="syncBtn" style="margin:0 0 8px">Đồng bộ lên lớp ngay</button>
+
+    <div class="sec-label">Bài 1 – Thành phần nguyên tử</div>
+    <button type="button" class="pick active" data-game="match">
+      <b>1. Ghép thẻ khái niệm</b>
+      <span>Proton, neutron, electron, hạt nhân ↔ mô tả</span>
+    </button>
+    <button type="button" class="pick" data-game="atom">
+      <b>2. Sắp hạt vào nguyên tử</b>
+      <span>Đưa hạt vào «Hạt nhân» hoặc «Lớp vỏ»</span>
+    </button>
+
+    <div class="sec-label">Bài 2 – Nguyên tố hoá học</div>
+    <button type="button" class="pick" data-game="symbol">
+      <b>3. Ghép kí hiệu &amp; đồng vị</b>
+      <span>Ghép kí hiệu / khái niệm với mô tả đúng</span>
+    </button>
+    <button type="button" class="pick" data-game="avgmass">
+      <b>4. Tính nguyên tử khối trung bình</b>
+      <span>Chọn đáp án Ā từ % đồng vị (Cl, Ne…)</span>
+    </button>
+
+    <div class="sec-label">Bài 3 – Cấu trúc lớp vỏ electron</div>
+    <button type="button" class="pick" data-game="orbital">
+      <b>5. Ghép orbital &amp; nguyên lí</b>
+      <span>AO s/p, Pauli, Hund, vững bền, lớp–phân lớp</span>
+    </button>
+    <button type="button" class="pick" data-game="config">
+      <b>6. Cấu hình electron &amp; tính chất</b>
+      <span>Chọn cấu hình đúng / kim loại–phi kim–khí hiếm</span>
+    </button>
+
+    <div class="sec-label">Bài 5 – Bảng tuần hoàn</div>
+    <button type="button" class="pick" data-game="period">
+      <b>7. Ghép chu kì &amp; nhóm</b>
+      <span>Ô, chu kì, nhóm, electron hoá trị, Mendeleev…</span>
+    </button>
+    <button type="button" class="pick" data-game="classify">
+      <b>8. Phân loại nguyên tố</b>
+      <span>s/p/d/f và kim loại–phi kim–khí hiếm</span>
+    </button>
+
+    <div class="sec-label">Bài 6 – Xu hướng tính chất</div>
+    <button type="button" class="pick" data-game="trend">
+      <b>9. Ghép xu hướng tính chất</b>
+      <span>Bán kính, độ âm điện, kim loại–phi kim theo chu kì/nhóm</span>
+    </button>
+    <button type="button" class="pick" data-game="periodprop">
+      <b>10. Chọn xu hướng đúng</b>
+      <span>Quiz nhanh: biến đổi trong chu kì và nhóm A</span>
+    </button>
+
+    <div id="panel" class="panel show"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>
+    if (window.HocHoaProgress) HocHoaProgress.requireLoginRedirect();
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    /* ===== Game 1: match particles ===== */
+    const MATCH_PAIRS = [
+      { id: "p", left: "Proton", right: "Hạt mang điện +1, trong hạt nhân" },
+      { id: "n", left: "Neutron", right: "Hạt không mang điện, trong hạt nhân" },
+      { id: "e", left: "Electron", right: "Hạt mang điện −1, ở lớp vỏ" },
+      { id: "nuc", left: "Hạt nhân", right: "Gồm proton và neutron" },
+    ];
+    let matchState = null;
+
+    function startMatch() {
+      matchState = { selected: null, matched: {}, moves: 0, done: 0 };
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      panel.innerHTML =
+        '<div class="score"><span>Ghép thẻ – Bài 1</span><span id="mScore">Đã ghép: 0/' + MATCH_PAIRS.length + '</span></div>' +
+        '<div class="grid" id="mGrid"></div>' +
+        '<button type="button" class="btn" id="mReset">Chơi lại</button>' +
+        '<div class="msg" id="mMsg">Chọn một ô, rồi chọn ô mô tả tương ứng.</div>';
+      const grid = document.getElementById("mGrid");
+      const left = shuffle(MATCH_PAIRS.map(function (p) { return { id: p.id, text: p.left, side: "L" }; }));
+      const right = shuffle(MATCH_PAIRS.map(function (p) { return { id: p.id, text: p.right, side: "R" }; }));
+      left.concat(right).forEach(function (c) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "card";
+        el.textContent = c.text;
+        el.dataset.id = c.id;
+        el.dataset.side = c.side;
+        el.onclick = function () { onMatchClick(el); };
+        grid.appendChild(el);
+      });
+      document.getElementById("mReset").onclick = startMatch;
+    }
+
+    function onMatchClick(el) {
+      if (el.classList.contains("matched")) return;
+      const id = el.dataset.id;
+      const side = el.dataset.side;
+      if (!matchState.selected) {
+        document.querySelectorAll("#mGrid .card.selected").forEach(function (x) { x.classList.remove("selected"); });
+        el.classList.add("selected");
+        matchState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      if (matchState.selected.el === el) {
+        el.classList.remove("selected");
+        matchState.selected = null;
+        return;
+      }
+      if (matchState.selected.side === side) {
+        matchState.selected.el.classList.remove("selected");
+        el.classList.add("selected");
+        matchState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      matchState.moves += 1;
+      const a = matchState.selected;
+      if (a.id === id) {
+        a.el.classList.remove("selected");
+        a.el.classList.add("matched");
+        el.classList.add("matched");
+        matchState.done += 1;
+        matchState.selected = null;
+        document.getElementById("mScore").textContent = "Đã ghép: " + matchState.done + "/" + MATCH_PAIRS.length;
+        if (matchState.done === MATCH_PAIRS.length) {
+          document.getElementById("mMsg").textContent = "🎉 Hoàn thành! Proton & neutron ở hạt nhân; electron ở lớp vỏ.";
+          saveGame("match", MATCH_PAIRS.length, MATCH_PAIRS.length);
+        }
+      } else {
+        a.el.classList.add("wrong");
+        el.classList.add("wrong");
+        const prev = a.el;
+        matchState.selected = null;
+        setTimeout(function () {
+          prev.classList.remove("selected", "wrong");
+          el.classList.remove("wrong");
+        }, 450);
+      }
+    }
+
+    /* ===== Game 2: atom place ===== */
+    function startAtom() {
+      const items = [
+        { id: "p1", label: "Proton (+)", zone: "nuc" },
+        { id: "n1", label: "Neutron", zone: "nuc" },
+        { id: "e1", label: "Electron (−)", zone: "shell" },
+        { id: "e2", label: "Electron (−)", zone: "shell" },
+        { id: "p2", label: "Proton (+)", zone: "nuc" },
+      ];
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      panel.innerHTML =
+        '<div class="score"><span>Sắp hạt – Bài 1</span><span id="aScore">0/' + items.length + '</span></div>' +
+        '<p class="sub" style="margin:0 0 8px">Bấm một hạt, rồi bấm vùng «Hạt nhân» hoặc «Lớp vỏ».</p>' +
+        '<div class="pool" id="pool"></div>' +
+        '<div class="atom-zone">' +
+          '<div class="drop" data-zone="nuc" id="zNuc"><h3>◉ Hạt nhân</h3></div>' +
+          '<div class="drop" data-zone="shell" id="zShell"><h3>○ Lớp vỏ</h3></div>' +
+        '</div>' +
+        '<button type="button" class="btn" id="aReset">Chơi lại</button>' +
+        '<div class="msg" id="aMsg">Proton và neutron → hạt nhân. Electron → lớp vỏ.</div>';
+
+      let selected = null;
+      let correct = 0;
+      const placed = {};
+      const pool = document.getElementById("pool");
+      items.forEach(function (it) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = it.label;
+        chip.dataset.id = it.id;
+        chip.onclick = function () {
+          document.querySelectorAll(".chip").forEach(function (c) { c.style.outline = ""; });
+          if (placed[it.id]) return;
+          selected = it;
+          chip.style.outline = "2px solid #2563eb";
+        };
+        pool.appendChild(chip);
+      });
+
+      function tryPlace(zone) {
+        if (!selected || placed[selected.id]) return;
+        const chip = pool.querySelector('[data-id="' + selected.id + '"]');
+        if (selected.zone === zone) {
+          placed[selected.id] = true;
+          correct += 1;
+          chip.classList.add("used");
+          chip.style.outline = "";
+          const target = zone === "nuc" ? document.getElementById("zNuc") : document.getElementById("zShell");
+          const done = document.createElement("span");
+          done.className = "chip";
+          done.style.background = "#dcfce7";
+          done.textContent = selected.label;
+          target.appendChild(done);
+          document.getElementById("aScore").textContent = correct + "/" + items.length;
+          selected = null;
+          if (correct === items.length) {
+            document.getElementById("aMsg").textContent = "🎉 Đúng rồi! Hạt nhân = p + n; lớp vỏ = electron.";
+            saveGame("atom", correct, items.length);
+          }
+        } else {
+          document.getElementById("aMsg").textContent = "Chưa đúng vùng. Thử lại!";
+          chip.style.outline = "2px solid #ef4444";
+          setTimeout(function () { if (chip) chip.style.outline = ""; }, 400);
+        }
+      }
+      document.getElementById("zNuc").onclick = function () { tryPlace("nuc"); };
+      document.getElementById("zShell").onclick = function () { tryPlace("shell"); };
+      document.getElementById("aReset").onclick = startAtom;
+    }
+
+    /* ===== Game 3: symbol / isotope match (Bai 2) ===== */
+    const SYMBOL_PAIRS = [
+      { id: "nt", left: "Nguyên tố hoá học", right: "Tập hợp nguyên tử cùng số đơn vị điện tích hạt nhân" },
+      { id: "iso", left: "Đồng vị", right: "Cùng số proton, khác số neutron" },
+      { id: "z", left: "Số hiệu Z", right: "Bằng số proton trong hạt nhân" },
+      { id: "a", left: "Số khối A", right: "Tổng số proton + neutron" },
+      { id: "he", left: "⁴₂He", right: "2 proton, 2 neutron, 2 electron" },
+      { id: "avg", left: "Nguyên tử khối nguyên tố", right: "Trung bình có trọng số các đồng vị" },
+    ];
+    let symState = null;
+
+    function startSymbol() {
+      symState = { selected: null, done: 0, moves: 0 };
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      panel.innerHTML =
+        '<div class="score"><span>Kí hiệu &amp; đồng vị – Bài 2</span><span id="sScore">Đã ghép: 0/' + SYMBOL_PAIRS.length + '</span></div>' +
+        '<div class="grid" id="sGrid"></div>' +
+        '<button type="button" class="btn" id="sReset">Chơi lại</button>' +
+        '<div class="msg" id="sMsg">Ghép khái niệm / kí hiệu với mô tả đúng.</div>';
+      const grid = document.getElementById("sGrid");
+      const left = shuffle(SYMBOL_PAIRS.map(function (p) { return { id: p.id, text: p.left, side: "L" }; }));
+      const right = shuffle(SYMBOL_PAIRS.map(function (p) { return { id: p.id, text: p.right, side: "R" }; }));
+      left.concat(right).forEach(function (c) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "card";
+        el.textContent = c.text;
+        el.dataset.id = c.id;
+        el.dataset.side = c.side;
+        el.onclick = function () { onSymClick(el); };
+        grid.appendChild(el);
+      });
+      document.getElementById("sReset").onclick = startSymbol;
+    }
+
+    function onSymClick(el) {
+      if (el.classList.contains("matched")) return;
+      const id = el.dataset.id;
+      const side = el.dataset.side;
+      if (!symState.selected) {
+        document.querySelectorAll("#sGrid .card.selected").forEach(function (x) { x.classList.remove("selected"); });
+        el.classList.add("selected");
+        symState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      if (symState.selected.el === el) {
+        el.classList.remove("selected");
+        symState.selected = null;
+        return;
+      }
+      if (symState.selected.side === side) {
+        symState.selected.el.classList.remove("selected");
+        el.classList.add("selected");
+        symState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      symState.moves += 1;
+      const a = symState.selected;
+      if (a.id === id) {
+        a.el.classList.remove("selected");
+        a.el.classList.add("matched");
+        el.classList.add("matched");
+        symState.done += 1;
+        symState.selected = null;
+        document.getElementById("sScore").textContent = "Đã ghép: " + symState.done + "/" + SYMBOL_PAIRS.length;
+        if (symState.done === SYMBOL_PAIRS.length) {
+          document.getElementById("sMsg").textContent = "🎉 Giỏi! Cùng Z → cùng nguyên tố; khác n → đồng vị.";
+          saveGame("symbol", SYMBOL_PAIRS.length, SYMBOL_PAIRS.length);
+        }
+      } else {
+        a.el.classList.add("wrong");
+        el.classList.add("wrong");
+        const prev = a.el;
+        symState.selected = null;
+        setTimeout(function () {
+          prev.classList.remove("selected", "wrong");
+          el.classList.remove("wrong");
+        }, 450);
+      }
+    }
+
+    /* ===== Game 4: average mass quiz (Bai 2) ===== */
+    const AVG_QS = [
+      {
+        q: "Cl: 75,77% ³⁵Cl và 24,23% ³⁷Cl. Ā gần nhất?",
+        opts: ["35,0", "35,5", "36,0", "37,0"],
+        ok: 1,
+        tip: "Ā = (75,77×35 + 24,23×37)/100 ≈ 35,48 ≈ 35,5"
+      },
+      {
+        q: "Hai nguyên tử cùng nguyên tố khi nào?",
+        opts: ["Cùng số khối A", "Cùng số neutron", "Cùng số proton (Z)", "Cùng khối lượng tuyệt đối"],
+        ok: 2,
+        tip: "Cùng số đơn vị điện tích hạt nhân = cùng Z."
+      },
+      {
+        q: "Đồng vị ²⁹Si (Z = 14) có bao nhiêu neutron?",
+        opts: ["14", "15", "29", "43"],
+        ok: 1,
+        tip: "n = A − Z = 29 − 14 = 15"
+      },
+      {
+        q: "Kí hiệu ⁴₂He cho biết số electron (nguyên tử trung hòa) là?",
+        opts: ["2", "4", "6", "0"],
+        ok: 0,
+        tip: "Z = 2 → 2 proton, 2 electron; n = 4 − 2 = 2"
+      },
+      {
+        q: "Vì sao nguyên tử khối Cr trên bảng tuần hoàn ≈ 51,996 (không nguyên)?",
+        opts: [
+          "Vì electron có khối lượng lẻ",
+          "Vì là trung bình các đồng vị",
+          "Vì làm tròn sai",
+          "Vì Z không nguyên"
+        ],
+        ok: 1,
+        tip: "Giá trị trên BTH là nguyên tử khối trung bình của hỗn hợp đồng vị."
+      }
+    ];
+
+    function startAvgMass() {
+      let i = 0;
+      let score = 0;
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+
+      function render() {
+        if (i >= AVG_QS.length) {
+          panel.innerHTML =
+            '<div class="score"><span>Nguyên tử khối – Bài 2</span><span>' + score + '/' + AVG_QS.length + '</span></div>' +
+            '<div class="msg">🎉 Hoàn thành! Điểm: <b>' + score + '/' + AVG_QS.length + '</b></div>' +
+            '<button type="button" class="btn" id="avgReset">Chơi lại</button>';
+          document.getElementById("avgReset").onclick = startAvgMass;
+          saveGame("avgmass", score, AVG_QS.length);
+          return;
+        }
+        const Q = AVG_QS[i];
+        panel.innerHTML =
+          '<div class="score"><span>Câu ' + (i + 1) + '/' + AVG_QS.length + '</span><span>Đúng: ' + score + '</span></div>' +
+          '<div class="q-box"><b>' + Q.q + '</b></div>' +
+          '<div id="opts"></div>' +
+          '<div class="msg" id="avgMsg">Chọn một đáp án.</div>';
+        const box = document.getElementById("opts");
+        Q.opts.forEach(function (t, idx) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          b.textContent = String.fromCharCode(65 + idx) + ". " + t;
+          b.onclick = function () {
+            const all = box.querySelectorAll(".opt");
+            all.forEach(function (x) { x.disabled = true; });
+            if (idx === Q.ok) {
+              b.classList.add("ok");
+              score += 1;
+              document.getElementById("avgMsg").textContent = "✅ Đúng! " + Q.tip;
+            } else {
+              b.classList.add("bad");
+              all[Q.ok].classList.add("ok");
+              document.getElementById("avgMsg").textContent = "❌ Chưa đúng. " + Q.tip;
+            }
+            setTimeout(function () {
+              i += 1;
+              render();
+            }, 1400);
+          };
+          box.appendChild(b);
+        });
+      }
+      render();
+    }
+
+    /* ===== sync / save ===== */
+    function setStatus(msg) {
+      var el = document.getElementById("syncStatus");
+      if (el) el.textContent = msg;
+    }
+
+    async function syncNow(reason) {
+      var P = window.HocHoaProgress;
+      if (!P) {
+        setStatus("Không tải được progress.js");
+        return false;
+      }
+      if (!P.isLoggedIn()) {
+        setStatus("Chưa vào lớp — hãy mở «Vào lớp», chọn mã lớp + họ tên trước.");
+        return false;
+      }
+      var name = P.getStudentName();
+      var code = P.getClassCode();
+      if (P.markLessonOpen) P.markLessonOpen("hoa10-game-match");
+      if (!P.cloudEnabled()) {
+        setStatus("Tên «" + name + "» chỉ lưu trên máy này (Cloud chưa bật trong config.js).");
+        return false;
+      }
+      setStatus("Đang đồng bộ «" + name + "» (" + code + ")…");
+      try {
+        var r = await P.syncStudent(name);
+        if (r && r.ok) {
+          setStatus("✓ Đã gửi lên lớp: «" + name + "» — " + (reason || "ok"));
+          return true;
+        }
+        setStatus("✗ Lỗi đồng bộ: " + ((r && r.error) || "không rõ"));
+        return false;
+      } catch (e) {
+        setStatus("✗ Lỗi: " + (e && e.message ? e.message : e));
+        return false;
+      }
+    }
+
+    async function saveGame(type, score, total) {
+      try {
+        if (!window.HocHoaProgress) return;
+        var lid = "hoa10-game-" + type;
+        var res = HocHoaProgress.recordQuiz(lid, score, total, "game");
+        if (!res || !res.ok) {
+          setStatus("Chưa lưu được điểm game — kiểm tra đã vào lớp chưa.");
+          return;
+        }
+        await syncNow("hoàn thành " + type + " " + score + "/" + total);
+      } catch (e) {
+        console.warn("Lưu game:", e);
+      }
+    }
+
+    document.getElementById("syncBtn").onclick = function () { syncNow("bấm tay"); };
+    setTimeout(function () { syncNow("mở trang Game"); }, 500);
+
+
+    /* ===== Game 5: orbital match Bai 3 ===== */
+    const ORB_PAIRS = [
+      { id: "s", left: "Orbital s", right: "Dạng hình cầu" },
+      { id: "p", left: "Orbital p", right: "Dạng hình số 8 nổi" },
+      { id: "pauli", left: "Nguyên lí Pauli", right: "Mỗi AO tối đa 2e, spin ngược" },
+      { id: "hund", left: "Quy tắc Hund", right: "Ưu tiên electron độc thân, cùng chiều spin" },
+      { id: "vb", left: "Nguyên lí vững bền", right: "Điền orbital năng lượng thấp → cao" },
+      { id: "maxp", left: "Phân lớp p", right: "Tối đa 6 electron (3 AO)" },
+    ];
+    let orbState = null;
+    function startOrbital() {
+      orbState = { selected: null, done: 0 };
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      panel.innerHTML =
+        '<div class="score"><span>Orbital – Bài 3</span><span id="oScore">Đã ghép: 0/' + ORB_PAIRS.length + '</span></div>' +
+        '<div class="grid" id="oGrid"></div>' +
+        '<button type="button" class="btn" id="oReset">Chơi lại</button>' +
+        '<div class="msg" id="oMsg">Ghép khái niệm với mô tả.</div>';
+      const grid = document.getElementById("oGrid");
+      const left = shuffle(ORB_PAIRS.map(function (p) { return { id: p.id, text: p.left, side: "L" }; }));
+      const right = shuffle(ORB_PAIRS.map(function (p) { return { id: p.id, text: p.right, side: "R" }; }));
+      left.concat(right).forEach(function (c) {
+        const el = document.createElement("button");
+        el.type = "button"; el.className = "card"; el.textContent = c.text;
+        el.dataset.id = c.id; el.dataset.side = c.side;
+        el.onclick = function () { onOrbClick(el); };
+        grid.appendChild(el);
+      });
+      document.getElementById("oReset").onclick = startOrbital;
+    }
+    function onOrbClick(el) {
+      if (el.classList.contains("matched")) return;
+      const id = el.dataset.id, side = el.dataset.side;
+      if (!orbState.selected) {
+        document.querySelectorAll("#oGrid .card.selected").forEach(function (x) { x.classList.remove("selected"); });
+        el.classList.add("selected");
+        orbState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      if (orbState.selected.el === el) { el.classList.remove("selected"); orbState.selected = null; return; }
+      if (orbState.selected.side === side) {
+        orbState.selected.el.classList.remove("selected");
+        el.classList.add("selected");
+        orbState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      const a = orbState.selected;
+      if (a.id === id) {
+        a.el.classList.remove("selected"); a.el.classList.add("matched"); el.classList.add("matched");
+        orbState.done += 1; orbState.selected = null;
+        document.getElementById("oScore").textContent = "Đã ghép: " + orbState.done + "/" + ORB_PAIRS.length;
+        if (orbState.done === ORB_PAIRS.length) {
+          document.getElementById("oMsg").textContent = "🎉 Giỏi! Nhớ Pauli, Hund và vững bền khi viết cấu hình.";
+          saveGame("orbital", ORB_PAIRS.length, ORB_PAIRS.length);
+        }
+      } else {
+        a.el.classList.add("wrong"); el.classList.add("wrong");
+        const prev = a.el; orbState.selected = null;
+        setTimeout(function () { prev.classList.remove("selected","wrong"); el.classList.remove("wrong"); }, 450);
+      }
+    }
+
+    /* ===== Game 6: config quiz Bai 3 ===== */
+    const CFG_QS = [
+      { q: "Cấu hình electron Z = 8 (O) là?", opts: ["1s²2s²2p³", "1s²2s²2p⁴", "1s²2s²2p⁵", "1s²2s¹2p⁵"], ok: 1, tip: "O: 1s²2s²2p⁴" },
+      { q: "Cấu hình Z = 16 (S) là?", opts: ["…3s²3p³", "…3s²3p⁵", "…3s²3p⁴", "…3s¹3p⁵"], ok: 2, tip: "S: 1s²2s²2p⁶3s²3p⁴" },
+      { q: "Z = 19 (K) electron cuối điền vào?", opts: ["3p", "3d", "4s", "4p"], ok: 2, tip: "[Ar]4s¹ — nguyên tố s" },
+      { q: "Cl (Z=17) có 7e ngoài cùng →?", opts: ["Kim loại", "Phi kim", "Khí hiếm", "Không đoán được"], ok: 1, tip: "5–7e ngoài cùng thường là phi kim" },
+      { q: "Ca lớp ngoài 4s² →?", opts: ["Phi kim", "Khí hiếm", "Kim loại", "Á kim"], ok: 2, tip: "1–3e ngoài cùng thường kim loại" },
+    ];
+    function startConfig() {
+      let i = 0, score = 0;
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      function render() {
+        if (i >= CFG_QS.length) {
+          panel.innerHTML = '<div class="score"><span>Cấu hình – Bài 3</span><span>' + score + '/' + CFG_QS.length + '</span></div>' +
+            '<div class="msg">🎉 Hoàn thành! <b>' + score + '/' + CFG_QS.length + '</b></div>' +
+            '<button type="button" class="btn" id="cReset">Chơi lại</button>';
+          document.getElementById("cReset").onclick = startConfig;
+          saveGame("config", score, CFG_QS.length);
+          return;
+        }
+        const Q = CFG_QS[i];
+        panel.innerHTML = '<div class="score"><span>Câu ' + (i+1) + '/' + CFG_QS.length + '</span><span>Đúng: ' + score + '</span></div>' +
+          '<div class="q-box"><b>' + Q.q + '</b></div><div id="opts"></div><div class="msg" id="cMsg">Chọn đáp án.</div>';
+        const box = document.getElementById("opts");
+        Q.opts.forEach(function (txt, idx) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "opt";
+          b.textContent = String.fromCharCode(65+idx) + ". " + txt;
+          b.onclick = function () {
+            box.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
+            if (idx === Q.ok) { b.classList.add("ok"); score++; document.getElementById("cMsg").textContent = "✅ " + Q.tip; }
+            else { b.classList.add("bad"); box.children[Q.ok].classList.add("ok"); document.getElementById("cMsg").textContent = "❌ " + Q.tip; }
+            setTimeout(function () { i++; render(); }, 1300);
+          };
+          box.appendChild(b);
+        });
+      }
+      render();
+    }
+
+
+
+    const PERIOD_PAIRS = [
+      { id: "ck", left: "Chu kì", right: "Cùng số lớp electron (một hàng)" },
+      { id: "nh", left: "Nhóm", right: "Cấu hình electron tương tự (một cột)" },
+      { id: "o", left: "Ô nguyên tố", right: "Số thứ tự ô = số hiệu nguyên tử Z" },
+      { id: "eh", left: "Electron hoá trị", right: "e tham gia tạo liên kết hoá học" },
+      { id: "m", left: "Mendeleev (1869)", right: "Để trống ô, dự đoán nguyên tố chưa biết" },
+      { id: "z", left: "BTH hiện đại", right: "Sắp xếp theo Z tăng dần" },
+    ];
+    let perState = null;
+    function startPeriod() {
+      perState = { selected: null, done: 0 };
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      panel.innerHTML = '<div class="score"><span>Chu kì & nhóm – Bài 5</span><span id="pScore">0/' + PERIOD_PAIRS.length + '</span></div><div class="grid" id="pGrid"></div><button type="button" class="btn" id="pReset">Chơi lại</button><div class="msg" id="pMsg">Ghép khái niệm với mô tả.</div>';
+      const grid = document.getElementById("pGrid");
+      const left = shuffle(PERIOD_PAIRS.map(function (p) { return { id: p.id, text: p.left, side: "L" }; }));
+      const right = shuffle(PERIOD_PAIRS.map(function (p) { return { id: p.id, text: p.right, side: "R" }; }));
+      left.concat(right).forEach(function (c) {
+        const el = document.createElement("button");
+        el.type = "button"; el.className = "card"; el.textContent = c.text;
+        el.dataset.id = c.id; el.dataset.side = c.side;
+        el.onclick = function () { onPerClick(el); };
+        grid.appendChild(el);
+      });
+      document.getElementById("pReset").onclick = startPeriod;
+    }
+    function onPerClick(el) {
+      if (el.classList.contains("matched")) return;
+      const id = el.dataset.id, side = el.dataset.side;
+      if (!perState.selected) {
+        document.querySelectorAll("#pGrid .card.selected").forEach(function (x) { x.classList.remove("selected"); });
+        el.classList.add("selected");
+        perState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      if (perState.selected.el === el) { el.classList.remove("selected"); perState.selected = null; return; }
+      if (perState.selected.side === side) {
+        perState.selected.el.classList.remove("selected");
+        el.classList.add("selected");
+        perState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      const a = perState.selected;
+      if (a.id === id) {
+        a.el.classList.remove("selected"); a.el.classList.add("matched"); el.classList.add("matched");
+        perState.done++; perState.selected = null;
+        document.getElementById("pScore").textContent = perState.done + "/" + PERIOD_PAIRS.length;
+        if (perState.done === PERIOD_PAIRS.length) {
+          document.getElementById("pMsg").textContent = "🎉 Giỏi! Hàng = chu kì, cột = nhóm.";
+          saveGame("period", PERIOD_PAIRS.length, PERIOD_PAIRS.length);
+        }
+      } else {
+        a.el.classList.add("wrong"); el.classList.add("wrong");
+        const prev = a.el; perState.selected = null;
+        setTimeout(function () { prev.classList.remove("selected","wrong"); el.classList.remove("wrong"); }, 450);
+      }
+    }
+
+    const CLASS_QS = [
+      { q: "₁₁Na thuộc loại?", opts: ["s", "p", "d", "f"], ok: 0, tip: "Electron cuối ở 3s → s" },
+      { q: "₁₃Al thuộc loại?", opts: ["s", "p", "d", "f"], ok: 1, tip: "Electron cuối ở 3p → p" },
+      { q: "₂₆Fe thuộc loại?", opts: ["s", "p", "d", "f"], ok: 2, tip: "Kim loại chuyển tiếp → d" },
+      { q: "₁₈Ar về tính chất?", opts: ["Kim loại", "Phi kim", "Khí hiếm", "Á kim"], ok: 2, tip: "Nhóm VIIIA → khí hiếm" },
+      { q: "S (nhóm VIA) về tính chất?", opts: ["Kim loại", "Phi kim", "Khí hiếm", "d"], ok: 1, tip: "VIA thường phi kim" },
+    ];
+    function startClassify() {
+      let i = 0, score = 0;
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      function render() {
+        if (i >= CLASS_QS.length) {
+          panel.innerHTML = '<div class="score"><span>Phân loại – Bài 5</span><span>' + score + '/' + CLASS_QS.length + '</span></div><div class="msg">🎉 Hoàn thành!</div><button type="button" class="btn" id="clReset">Chơi lại</button>';
+          document.getElementById("clReset").onclick = startClassify;
+          saveGame("classify", score, CLASS_QS.length);
+          return;
+        }
+        const Q = CLASS_QS[i];
+        panel.innerHTML = '<div class="score"><span>Câu ' + (i+1) + '/' + CLASS_QS.length + '</span><span>Đúng: ' + score + '</span></div><div class="q-box"><b>' + Q.q + '</b></div><div id="opts"></div><div class="msg" id="clMsg">Chọn đáp án.</div>';
+        const box = document.getElementById("opts");
+        Q.opts.forEach(function (txt, idx) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "opt";
+          b.textContent = String.fromCharCode(65+idx) + ". " + txt;
+          b.onclick = function () {
+            box.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
+            if (idx === Q.ok) { b.classList.add("ok"); score++; document.getElementById("clMsg").textContent = "✅ " + Q.tip; }
+            else { b.classList.add("bad"); box.children[Q.ok].classList.add("ok"); document.getElementById("clMsg").textContent = "❌ " + Q.tip; }
+            setTimeout(function () { i++; render(); }, 1200);
+          };
+          box.appendChild(b);
+        });
+      }
+      render();
+    }
+
+
+    
+    /* ===== Game 9-10: Bài 6 ===== */
+    const TREND_PAIRS = [
+      { id: "r1", left: "Bán kính trong chu kì", right: "Giảm khi Z tăng (trái → phải)" },
+      { id: "r2", left: "Bán kính trong nhóm A", right: "Tăng từ trên xuống dưới" },
+      { id: "x1", left: "Độ âm điện trong chu kì", right: "Tăng từ trái sang phải" },
+      { id: "x2", left: "Độ âm điện trong nhóm A", right: "Giảm từ trên xuống dưới" },
+      { id: "m1", left: "Tính kim loại trong chu kì", right: "Giảm theo chiều tăng Z" },
+      { id: "m2", left: "Tính kim loại trong nhóm A", right: "Tăng từ trên xuống dưới" },
+    ];
+    let trendState = null;
+    function startTrend() {
+      trendState = { selected: null, done: 0 };
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      panel.innerHTML = '<div class="score"><span>Xu hướng – Bài 6</span><span id="tScore">0/' + TREND_PAIRS.length + '</span></div><div class="grid" id="tGrid"></div><button type="button" class="btn" id="tReset">Chơi lại</button><div class="msg" id="tMsg">Ghép khái niệm với xu hướng đúng.</div>';
+      const grid = document.getElementById("tGrid");
+      const left = shuffle(TREND_PAIRS.map(function (p) { return { id: p.id, text: p.left, side: "L" }; }));
+      const right = shuffle(TREND_PAIRS.map(function (p) { return { id: p.id, text: p.right, side: "R" }; }));
+      left.concat(right).forEach(function (c) {
+        const el = document.createElement("button");
+        el.type = "button"; el.className = "card"; el.textContent = c.text;
+        el.dataset.id = c.id; el.dataset.side = c.side;
+        el.onclick = function () { onTrendClick(el); };
+        grid.appendChild(el);
+      });
+      document.getElementById("tReset").onclick = startTrend;
+    }
+    function onTrendClick(el) {
+      if (el.classList.contains("matched")) return;
+      const id = el.dataset.id, side = el.dataset.side;
+      if (!trendState.selected) {
+        document.querySelectorAll("#tGrid .card.selected").forEach(function (x) { x.classList.remove("selected"); });
+        el.classList.add("selected");
+        trendState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      if (trendState.selected.el === el) { el.classList.remove("selected"); trendState.selected = null; return; }
+      if (trendState.selected.side === side) {
+        trendState.selected.el.classList.remove("selected");
+        el.classList.add("selected");
+        trendState.selected = { id: id, side: side, el: el };
+        return;
+      }
+      const a = trendState.selected;
+      if (a.id === id) {
+        a.el.classList.remove("selected"); a.el.classList.add("matched"); el.classList.add("matched");
+        trendState.done++; trendState.selected = null;
+        document.getElementById("tScore").textContent = trendState.done + "/" + TREND_PAIRS.length;
+        if (trendState.done === TREND_PAIRS.length) {
+          document.getElementById("tMsg").textContent = "🎉 Giỏi! Nhớ: chu kì ≠ nhóm A.";
+          saveGame("trend", TREND_PAIRS.length, TREND_PAIRS.length);
+        }
+      } else {
+        a.el.classList.add("wrong"); el.classList.add("wrong");
+        const prev = a.el; trendState.selected = null;
+        setTimeout(function () { prev.classList.remove("selected","wrong"); el.classList.remove("wrong"); }, 450);
+      }
+    }
+
+    const PROP_QS = [
+      { q: "Trong chu kì, bán kính nguyên tử khi Z tăng?", opts: ["Tăng", "Giảm", "Không đổi", "Tăng rồi giảm"], ok: 1, tip: "Cùng số lớp e, lực hút tăng → bán kính giảm." },
+      { q: "Trong nhóm A, độ âm điện từ trên xuống?", opts: ["Tăng", "Giảm", "Không đổi", "Dao động"], ok: 1, tip: "Số lớp e tăng → lực hút e ngoài cùng giảm." },
+      { q: "Tính kim loại mạnh nhất trong Li, Na, K, Cs?", opts: ["Li", "Na", "K", "Cs"], ok: 3, tip: "Nhóm IA: kim loại tăng từ trên xuống." },
+      { q: "Trong chu kì 3, từ Na đến Cl tính phi kim?", opts: ["Giảm", "Tăng", "Không đổi", "Giảm rồi tăng"], ok: 1, tip: "Trong chu kì: phi kim tăng theo chiều tăng Z." },
+      { q: "Nguyên tố có tính phi kim mạnh nhất: O, F, Cl, Se?", opts: ["O", "F", "Cl", "Se"], ok: 1, tip: "F đứng đầu nhóm VIIA, χ rất lớn." },
+    ];
+    function startPeriodProp() {
+      let i = 0, score = 0;
+      const panel = document.getElementById("panel");
+      panel.classList.add("show");
+      function render() {
+        if (i >= PROP_QS.length) {
+          panel.innerHTML = '<div class="score"><span>Xu hướng – Bài 6</span><span>' + score + '/' + PROP_QS.length + '</span></div><div class="msg">🎉 Hoàn thành!</div><button type="button" class="btn" id="ppReset">Chơi lại</button>';
+          document.getElementById("ppReset").onclick = startPeriodProp;
+          saveGame("periodprop", score, PROP_QS.length);
+          return;
+        }
+        const Q = PROP_QS[i];
+        panel.innerHTML = '<div class="score"><span>Câu ' + (i+1) + '/' + PROP_QS.length + '</span><span>Đúng: ' + score + '</span></div>' +
+          '<div class="q-box"><b>' + Q.q + '</b></div><div id="opts"></div><div class="msg" id="ppMsg">Chọn đáp án.</div>';
+        const box = document.getElementById("opts");
+        Q.opts.forEach(function (txt, idx) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "opt";
+          b.textContent = String.fromCharCode(65+idx) + ". " + txt;
+          b.onclick = function () {
+            box.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
+            if (idx === Q.ok) { b.classList.add("ok"); score++; document.getElementById("ppMsg").textContent = "✅ " + Q.tip; }
+            else { b.classList.add("bad"); box.children[Q.ok].classList.add("ok"); document.getElementById("ppMsg").textContent = "❌ " + Q.tip; }
+            setTimeout(function () { i++; render(); }, 1200);
+          };
+          box.appendChild(b);
+        });
+      }
+      render();
+    }
+
+
+    function openGame(id) {
+      document.querySelectorAll(".pick").forEach(function (p) {
+        p.classList.toggle("active", p.getAttribute("data-game") === id);
+      });
+      if (id === "match") startMatch();
+      else if (id === "atom") startAtom();
+      else if (id === "symbol") startSymbol();
+      else if (id === "avgmass") startAvgMass();
+      else if (id === "orbital") startOrbital();
+      else if (id === "config") startConfig();
+      else if (id === "period") startPeriod();
+      else if (id === "classify") startClassify();
+      else if (id === "trend") startTrend();
+      else if (id === "periodprop") startPeriodProp();
+    }
+
+    document.querySelectorAll(".pick").forEach(function (btn) {
+      btn.onclick = function () { openGame(btn.getAttribute("data-game")); };
+    });
+    startMatch();
+  </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý lớp | Học Hóa cùng Thầy Lộc</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f1f5f9;color:#0f172a}
+    header{background:#0f172a;color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+    header a{color:#93c5fd;text-decoration:none;font-weight:600}
+    .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+    h1{font-size:1.35rem;margin:0 0 6px}
+    .meta{color:#64748b;font-size:.9rem}
+    .gate,.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);margin-bottom:14px}
+    .gate input,.card input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin:8px 0 12px}
+    .btn{border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;background:#0f172a;color:#fff;font:inherit}
+    .btn.ghost{background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+    .btn.danger{background:#b91c1c}
+    .btn.sm{padding:6px 10px;font-size:.85rem}
+    .hidden{display:none!important}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e2e8f0}
+    .row:last-child{border-bottom:0}
+    .code{font-weight:700;font-family:ui-monospace,monospace}
+    .status{font-size:.85rem;padding:6px 10px;border-radius:8px;background:#fef3c7;color:#92400e;display:inline-block;margin:8px 0}
+    .status.ok{background:#dcfce7;color:#166534}
+    .hint{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;font-size:.9rem;margin-bottom:14px;line-height:1.5}
+    label{font-weight:600;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Quản lý lớp</strong>
+    <div>
+      <a href="theo-doi.html">Theo dõi</a> ·
+      <a href="index.html">Trang chủ</a>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="gate" id="gate">
+      <h1>Dành cho giáo viên</h1>
+      <p class="meta">Nhập PIN để thêm / đổi tên / xóa mã lớp. HS chỉ vào được các mã còn trong danh sách.</p>
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" placeholder="PIN giáo viên" autocomplete="current-password">
+      <button type="button" class="btn" id="pinBtn">Vào quản lý</button>
+    </div>
+
+    <div id="app" class="hidden">
+      <h1>Danh sách lớp</h1>
+      <p class="meta">Ví dụ mã: <b>H10-26A1</b>, <b>H10-26A2</b>, <b>10A1</b>… Tên lớp do thầy đặt.</p>
+      <div id="cloudSt" class="status">…</div>
+      <div class="hint">
+        Gửi HS: <b>link website</b> + <b>mã lớp</b> đúng lớp của em.<br>
+        Trên <b>Theo dõi</b> có thể lọc theo từng mã lớp.
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:1.05rem">Thêm lớp mới</h2>
+        <label for="newCode">Mã lớp (HS phải nhập đúng)</label>
+        <input id="newCode" type="text" placeholder="VD: 10A1 hoặc H10-26A1" autocomplete="off">
+        <label for="newName">Tên lớp (hiển thị cho thầy)</label>
+        <input id="newName" type="text" placeholder="VD: Hóa 10 – Lớp 10A1" autocomplete="off">
+        <button type="button" class="btn" id="addBtn">Thêm lớp</button>
+      </div>
+
+      <div class="card" id="listCard">
+        <h2 style="margin:0 0 8px;font-size:1.05rem">Các lớp hiện có</h2>
+        <div id="list"><p class="meta">Đang tải…</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>
+    const C = window.HocHoaConfig || {};
+    const P = window.HocHoaProgress;
+    const PIN_KEY = "hoc-hoa-thay-loc.teacher";
+
+    function unlock() {
+      document.getElementById("gate").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      load();
+    }
+    if (sessionStorage.getItem(PIN_KEY) === "1") unlock();
+    document.getElementById("pinBtn").onclick = function () {
+      if ((document.getElementById("pin").value || "").trim() === String(C.TEACHER_PIN || "")) {
+        sessionStorage.setItem(PIN_KEY, "1");
+        unlock();
+      } else alert("PIN không đúng.");
+    };
+
+    function getSb() {
+      if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY || !window.supabase) return null;
+      if (!window.__qlSb) {
+        window.__qlSb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+      }
+      return window.__qlSb;
+    }
+
+    async function load() {
+      const st = document.getElementById("cloudSt");
+      const sb = getSb();
+      if (!sb) {
+        st.textContent = "Chưa Cloud — chỉ dùng lớp trong config.js. Điền SUPABASE_URL/KEY rồi chạy thêm SQL class_list.";
+        st.className = "status";
+        renderLocal();
+        return;
+      }
+      st.textContent = "Cloud: đang tải danh sách lớp…";
+      const { data, error } = await sb.from("class_list").select("code,name,active").order("code");
+      if (error) {
+        st.textContent = "Lỗi: " + error.message + " — hãy chạy SQL tạo bảng class_list trong Supabase.";
+        st.className = "status";
+        renderLocal();
+        return;
+      }
+      st.textContent = "Cloud OK — thầy thêm/sửa lớp tại đây, không cần sửa code.";
+      st.className = "status ok";
+      render(data || []);
+    }
+
+    function renderLocal() {
+      const list = (C.CLASSES || []).map(function (x) {
+        return { code: x.code, name: x.name, active: true };
+      });
+      if (!list.length && C.CLASS_CODE) {
+        list.push({ code: C.CLASS_CODE, name: C.CLASS_NAME || C.CLASS_CODE, active: true });
+      }
+      render(list, true);
+    }
+
+    function render(rows, localOnly) {
+      const el = document.getElementById("list");
+      if (!rows.length) {
+        el.innerHTML = "<p class='meta'>Chưa có lớp. Thêm mã + tên phía trên.</p>";
+        return;
+      }
+      el.innerHTML = rows.map(function (r) {
+        return (
+          '<div class="row" data-code="' + r.code + '">' +
+            '<div><div class="code">' + r.code + '</div><div class="meta">' + (r.name || "") + "</div></div>" +
+            (localOnly
+              ? '<span class="meta">Sửa trong config.js</span>'
+              : '<button type="button" class="btn danger sm" data-del="' + r.code + '">Xóa</button>') +
+          "</div>"
+        );
+      }).join("");
+      el.querySelectorAll("[data-del]").forEach(function (btn) {
+        btn.onclick = function () { removeClass(btn.getAttribute("data-del")); };
+      });
+    }
+
+    async function addClass() {
+      const code = (document.getElementById("newCode").value || "").trim().toUpperCase();
+      const name = (document.getElementById("newName").value || "").trim();
+      if (!code || !name) {
+        alert("Nhập đủ mã lớp và tên lớp.");
+        return;
+      }
+      const sb = getSb();
+      if (!sb) {
+        alert("Cần Cloud (Supabase) để lưu lớp. Điền config.js và chạy SQL class_list.");
+        return;
+      }
+      const { error } = await sb.from("class_list").upsert({ code: code, name: name, active: true });
+      if (error) {
+        alert("Lỗi: " + error.message);
+        return;
+      }
+      document.getElementById("newCode").value = "";
+      document.getElementById("newName").value = "";
+      // refresh cache in progress module if any
+      if (P && P.invalidateClassCache) P.invalidateClassCache();
+      load();
+    }
+
+    async function removeClass(code) {
+      if (!confirm("Xóa mã lớp «" + code + "»?\nHS còn dùng mã này sẽ không vào được.\n(Dữ liệu tiến độ cũ vẫn còn trong student_progress.)")) return;
+      const sb = getSb();
+      if (!sb) return;
+      const { error } = await sb.from("class_list").delete().eq("code", code);
+      if (error) alert(error.message);
+      if (P && P.invalidateClassCache) P.invalidateClassCache();
+      load();
+    }
+
+    document.getElementById("addBtn").onclick = addClass;
+  </script>
+</body>
+</html>

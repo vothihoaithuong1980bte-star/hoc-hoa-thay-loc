@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Hóa cùng Thầy Lộc - Đột Phá Điểm Số Hóa Học</title>
+    <meta name="description" content="Trang web học Hóa học hiện đại cùng Thầy Lộc. Biến việc học Hóa học thành hành trình khám phá thú vị với AI Gia sư, Game Hóa học và Trắc nghiệm thông minh.">
+    <meta name="keywords" content="học hóa, hóa học, thầy lộc, trắc nghiệm hóa, AI gia sư, game hóa học, ôn thi THPT">
+    <meta name="author" content="Học Hóa cùng Thầy Lộc">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="Học Hóa cùng Thầy Lộc - Đột Phá Điểm Số Hóa Học">
+    <meta property="og:description" content="Biến việc học Hóa học thành hành trình khám phá thú vị với AI Gia sư, Game Hóa học và Trắc nghiệm thông minh.">
+    <meta property="og:site_name" content="Học Hóa cùng Thầy Lộc">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Học Hóa cùng Thầy Lộc">
+    <meta name="twitter:description" content="Nền tảng học Hóa hiện đại: AI Gia sư, Game & Trắc nghiệm thông minh.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Particles Canvas -->
+    <canvas id="bg-particles-canvas"></canvas>
+    
+    <!-- Subtle Periodic Table Watermark -->
+    <div class="periodic-watermark" aria-hidden="true">
+        <div class="watermark-row">
+            <span class="watermark-item">H</span>
+            <span class="watermark-item">He</span>
+        </div>
+        <div class="watermark-row">
+            <span class="watermark-item">Li</span>
+            <span class="watermark-item">Be</span>
+            <span class="watermark-item">B</span>
+            <span class="watermark-item">C</span>
+            <span class="watermark-item">N</span>
+            <span class="watermark-item">O</span>
+            <span class="watermark-item">F</span>
+            <span class="watermark-item">Ne</span>
+        </div>
+        <div class="watermark-row">
+            <span class="watermark-item">Na</span>
+            <span class="watermark-item">Mg</span>
+            <span class="watermark-item">Al</span>
+            <span class="watermark-item">Si</span>
+            <span class="watermark-item">P</span>
+            <span class="watermark-item">S</span>
+            <span class="watermark-item">Cl</span>
+            <span class="watermark-item">Ar</span>
+        </div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🧪</span>
+                <span class="logo-text">Học Hóa cùng Thầy Lộc</span>
+            </a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" id="mobileMenuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#" class="nav-link active">Trang chủ</a></li>
+                    <li><a href="vao-lop.html" class="nav-link">Vào lớp</a></li>
+                    <li><a href="#lessons" class="nav-link">Bài học</a></li>
+                    <li><a href="trac-nghiem.html" class="nav-link">Trắc nghiệm</a></li>
+                    <li><a href="game.html" class="nav-link">Game</a></li>
+                    <li><a href="ai-gia-su.html" class="nav-link">AI Gia sư</a></li>
+                    <li><a href="theo-doi.html" class="nav-link">Theo dõi HS</a></li>
+                    <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="#lessons" class="btn btn-primary btn-ripple">Bài học</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-container">
+            <div class="hero-content fade-in-slide-up">
+                <div class="badge">🧪 Nền tảng học Hóa thông minh</div>
+                <h1 class="hero-title">
+                    HỌC HÓA CÙNG<br>
+                    <span class="text-gradient">THẦY LỘC</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Biến việc học Hóa học thành hành trình khám phá đầy thú vị. Trực quan hóa mọi phản ứng, làm chủ kiến thức và bứt phá điểm số dễ dàng.
+                </p>
+                <div class="hero-actions">
+                    <a href="#lessons" class="btn btn-primary btn-ripple">Xem bài học</a>
+                    <a href="hoa10-bai00.html" class="btn btn-secondary btn-ripple">Bắt đầu từ Mở đầu</a>
+                </div>
+            </div>
+            
+            <div class="hero-illustration">
+                <div class="illustration-wrapper">
+                    <!-- Glow effect behind SVG -->
+                    <div class="glow-sphere"></div>
+                    
+                    <!-- Interactive 3D Canvas -->
+                    <canvas id="chemistry-hero-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header text-center fade-in-section">
+                <h2 class="section-title">Chương Trình Học Toàn Diện</h2>
+                <p class="section-subtitle">Phương pháp giảng dạy hiện đại tích hợp công nghệ, giúp học sinh dễ dàng làm chủ môn Hóa học.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature Card 1 -->
+                <div class="feature-card glass-card fade-in-section">
+                    <div class="feature-icon-wrapper red-theme">
+                        <span class="feature-icon">📖</span>
+                    </div>
+                    <h3 class="feature-card-title">Học theo bài</h3>
+                    <p class="feature-card-desc">Chinh phục mọi chuyên đề với sơ đồ tư duy tương tác và video thí nghiệm thực tế ảo sinh động.</p>
+                    <a href="#lessons" class="feature-link">Tìm hiểu thêm <span class="arrow">→</span></a>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="feature-card glass-card fade-in-section">
+                    <div class="feature-icon-wrapper green-theme">
+                        <span class="feature-icon">📝</span>
+                    </div>
+                    <h3 class="feature-card-title">Trắc nghiệm</h3>
+                    <p class="feature-card-desc">Luyện tập thông minh với đề thi cá nhân hóa, gợi ý lời giải tức thì và phân tích lỗi sai chi tiết.</p>
+                    <a href="trac-nghiem.html" class="feature-link">Luyện tập ngay <span class="arrow">→</span></a>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="feature-card glass-card fade-in-section">
+                    <div class="feature-icon-wrapper yellow-theme">
+                        <span class="feature-icon">🎮</span>
+                    </div>
+                    <h3 class="feature-card-title">Game Hóa học</h3>
+                    <p class="feature-card-desc">Khám phá thế giới nguyên tử qua các trò chơi nhập vai ghép nguyên tố, giải đố phản ứng kỳ thú.</p>
+                    <a href="game.html" class="feature-link">Chơi ngay <span class="arrow">→</span></a>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div class="feature-card glass-card fade-in-section">
+                    <div class="feature-icon-wrapper blue-theme">
+                        <span class="feature-icon">🤖</span>
+                    </div>
+                    <h3 class="feature-card-title">AI Gia sư</h3>
+                    <p class="feature-card-desc">Nhận lời giải chi tiết, sơ đồ phản ứng và giải đáp mọi thắc mắc học tập tức thì từ siêu trợ lý AI 24/7.</p>
+                    <a href="ai-gia-su.html" class="feature-link">Trò chuyện với AI <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section class="lessons-section" id="lessons">
+        <div class="container">
+            <div class="section-header text-center fade-in-section">
+                <h2 class="section-title">Danh sách bài học</h2>
+                <p class="section-subtitle">Học theo chương trình lớp 10 · 11 · 12, bám sát SGK và cấu trúc đề thi THPT.</p>
+            </div>
+
+            <!-- Grade filter tabs -->
+            <div class="lesson-tabs fade-in-section" role="tablist" aria-label="Chọn khối lớp">
+                <button type="button" class="lesson-tab active" data-grade="all" role="tab" aria-selected="true">Tất cả</button>
+                <button type="button" class="lesson-tab" data-grade="10" role="tab" aria-selected="false">Lớp 10</button>
+                <button type="button" class="lesson-tab" data-grade="11" role="tab" aria-selected="false">Lớp 11</button>
+                <button type="button" class="lesson-tab" data-grade="12" role="tab" aria-selected="false">Lớp 12</button>
+            </div>
+
+            <div class="lessons-grid" id="lessonsGrid">
+                <!-- Mở đầu -->
+                <article class="lesson-card glass-card fade-in-section" data-grade="10" data-lesson-id="hoa10-bai00">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">📘</div>
+                    <h3 class="lesson-title">Mở đầu – Đối tượng &amp; phương pháp học Hóa</h3>
+                    <p class="lesson-desc">Hóa học nghiên cứu gì? Vai trò đời sống; cách học và quy trình nghiên cứu khoa học.</p>
+                    <div class="lesson-meta">
+                        <span>📖 Bài mở đầu</span>
+                        <span>⏱️ ~40 phút</span>
+                        <span class="lesson-progress-tag is-empty" data-progress-slot>Chưa học</span>
+                    </div>
+                    <a href="hoa10-bai00.html" class="btn btn-secondary btn-sm lesson-btn">Vào học</a>
+                </article>
+
+                <!-- Lớp 10 -->
+                <article class="lesson-card glass-card fade-in-section" data-grade="10" data-lesson-id="hoa10-bai01">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">⚛️</div>
+                    <h3 class="lesson-title">Bài 1. Thành phần của nguyên tử</h3>
+                    <p class="lesson-desc">Proton, neutron, electron; kích thước &amp; khối lượng; số hiệu Z và số khối A.</p>
+                    <div class="lesson-meta">
+                        <span>📖 1 bài</span>
+                        <span>⏱️ ~45 phút</span>
+                        <span class="lesson-progress-tag is-empty" data-progress-slot>Chưa học</span>
+                    </div>
+                    <a href="hoa10-bai01.html" class="btn btn-secondary btn-sm lesson-btn">Vào học</a>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="10" data-lesson-id="hoa10-bai02">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">🧬</div>
+                    <h3 class="lesson-title">Bài 2. Nguyên tố hoá học</h3>
+                    <p class="lesson-desc">Nguyên tố, kí hiệu nguyên tử, đồng vị, nguyên tử khối trung bình theo phổ khối lượng.</p>
+                    <div class="lesson-meta">
+                        <span>📖 1 bài</span>
+                        <span>⏱️ ~45 phút</span>
+                        <span class="lesson-progress-tag is-empty" data-progress-slot>Chưa học</span>
+                    </div>
+                    <a href="hoa10-bai02.html" class="btn btn-secondary btn-sm lesson-btn">Vào học</a>
+                </article>
+                <article class="lesson-card glass-card fade-in-section" data-grade="10" data-lesson-id="hoa10-bai03">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">🌀</div>
+                    <h3 class="lesson-title">Bài 3. Cấu trúc lớp vỏ electron</h3>
+                    <p class="lesson-desc">Orbital, lớp–phân lớp, cấu hình electron 20 nguyên tố đầu; dự đoán kim loại/phi kim.</p>
+                    <div class="lesson-meta">
+                        <span>📖 1 bài</span>
+                        <span>⏱️ ~50 phút</span>
+                        <span class="lesson-progress-tag is-empty" data-progress-slot>Chưa học</span>
+                    </div>
+                    <a href="hoa10-bai03.html" class="btn btn-secondary btn-sm lesson-btn">Vào học</a>
+                </article>
+                <article class="lesson-card glass-card fade-in-section" data-grade="10" data-lesson-id="hoa10-bai05">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">📊</div>
+                    <h3 class="lesson-title">Bài 5. Cấu tạo bảng tuần hoàn</h3>
+                    <p class="lesson-desc">Lịch sử BTH, ô–chu kì–nhóm; phân loại s/p/d/f và kim loại–phi kim–khí hiếm.</p>
+                    <div class="lesson-meta">
+                        <span>📖 1 bài</span>
+                        <span>⏱️ ~45 phút</span>
+                        <span class="lesson-progress-tag is-empty" data-progress-slot>Chưa học</span>
+                    </div>
+                    <a href="hoa10-bai05.html" class="btn btn-secondary btn-sm lesson-btn">Vào học</a>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="10" data-lesson-id="hoa10-bai06">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">📉</div>
+                    <h3 class="lesson-title">Bài 6. Xu hướng biến đổi tính chất</h3>
+                    <p class="lesson-desc">Bán kính, độ âm điện, tính kim loại–phi kim theo chu kì và nhóm A.</p>
+                    <div class="lesson-meta">
+                        <span>📖 1 bài</span>
+                        <span>⏱️ ~45 phút</span>
+                        <span class="lesson-progress-tag is-empty" data-progress-slot>Chưa học</span>
+                    </div>
+                    <a href="hoa10-bai06.html" class="btn btn-secondary btn-sm lesson-btn">Vào học</a>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="10">
+                    <div class="lesson-badge grade-10">Lớp 10</div>
+                    <div class="lesson-icon">⚖️</div>
+                    <h3 class="lesson-title">Phản ứng hóa học</h3>
+                    <p class="lesson-desc">Phương trình hóa học, cân bằng phản ứng, định luật bảo toàn khối lượng.</p>
+                    <div class="lesson-meta">
+                        <span>📹 7 bài</span>
+                        <span>⏱️ ~2 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Phản ứng hóa học">Vào học</button>
+                </article>
+
+                <!-- Lớp 11 -->
+                <article class="lesson-card glass-card fade-in-section" data-grade="11">
+                    <div class="lesson-badge grade-11">Lớp 11</div>
+                    <div class="lesson-icon">🔥</div>
+                    <h3 class="lesson-title">Nhiệt hóa học</h3>
+                    <p class="lesson-desc">Nhiệt phản ứng, entanpi, định luật Hess, biểu đồ năng lượng.</p>
+                    <div class="lesson-meta">
+                        <span>📹 5 bài</span>
+                        <span>⏱️ ~1.5 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Nhiệt hóa học">Vào học</button>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="11">
+                    <div class="lesson-badge grade-11">Lớp 11</div>
+                    <div class="lesson-icon">⚡</div>
+                    <h3 class="lesson-title">Tốc độ phản ứng &amp; Cân bằng</h3>
+                    <p class="lesson-desc">Yếu tố ảnh hưởng tốc độ, cân bằng hóa học, nguyên lý Le Chatelier.</p>
+                    <div class="lesson-meta">
+                        <span>📹 9 bài</span>
+                        <span>⏱️ ~2.5 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Tốc độ phản ứng &amp; Cân bằng">Vào học</button>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="11">
+                    <div class="lesson-badge grade-11">Lớp 11</div>
+                    <div class="lesson-icon">🧪</div>
+                    <h3 class="lesson-title">Axit – Bazơ – Muối</h3>
+                    <p class="lesson-desc">Lý thuyết Brønsted–Lowry, pH, chỉ thị, phản ứng trung hòa và thủy phân.</p>
+                    <div class="lesson-meta">
+                        <span>📹 8 bài</span>
+                        <span>⏱️ ~2 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Axit – Bazơ – Muối">Vào học</button>
+                </article>
+
+                <!-- Lớp 12 -->
+                <article class="lesson-card glass-card fade-in-section" data-grade="12">
+                    <div class="lesson-badge grade-12">Lớp 12</div>
+                    <div class="lesson-icon">🧬</div>
+                    <h3 class="lesson-title">Este – Lipit</h3>
+                    <p class="lesson-desc">Cấu tạo, tính chất, phản ứng xà phòng hóa, ứng dụng trong đời sống.</p>
+                    <div class="lesson-meta">
+                        <span>📹 6 bài</span>
+                        <span>⏱️ ~1.5 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Este – Lipit">Vào học</button>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="12">
+                    <div class="lesson-badge grade-12">Lớp 12</div>
+                    <div class="lesson-icon">🧵</div>
+                    <h3 class="lesson-title">Cacbohidrat &amp; Protein</h3>
+                    <p class="lesson-desc">Glucose, saccarozơ, tinh bột, xenlulozơ, amino axit và cấu trúc protein.</p>
+                    <div class="lesson-meta">
+                        <span>📹 7 bài</span>
+                        <span>⏱️ ~2 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Cacbohidrat &amp; Protein">Vào học</button>
+                </article>
+
+                <article class="lesson-card glass-card fade-in-section" data-grade="12">
+                    <div class="lesson-badge grade-12">Lớp 12</div>
+                    <div class="lesson-icon">🏭</div>
+                    <h3 class="lesson-title">Đại cương kim loại &amp; Pin điện</h3>
+                    <p class="lesson-desc">Dãy điện hóa, ăn mòn kim loại, pin Galvani, điện phân và ứng dụng.</p>
+                    <div class="lesson-meta">
+                        <span>📹 10 bài</span>
+                        <span>⏱️ ~3 giờ</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm lesson-btn" data-lesson="Đại cương kim loại &amp; Pin điện">Vào học</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us-section" id="why-us">
+        <div class="container">
+            <div class="section-header text-center fade-in-section">
+                <h2 class="section-title">Tại sao học sinh yêu thích HHCTL?</h2>
+                <p class="section-subtitle">Nền tảng học tập kết hợp công nghệ giúp học sinh hứng thú hơn, học nhanh hơn và nhớ lâu hơn.</p>
+            </div>
+            
+            <div class="why-us-grid">
+                <!-- Card 1 -->
+                <div class="why-card glass-card fade-in-section">
+                    <div class="why-icon red-theme">🎯</div>
+                    <h3 class="why-card-title">Học dễ hiểu</h3>
+                    <p class="why-card-desc">Lý thuyết khô khan được chuyển hóa thành hình ảnh 3D và video thí nghiệm trực quan, giúp bạn nắm bắt bản chất phản ứng chỉ trong vài phút.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="why-card glass-card fade-in-section">
+                    <div class="why-icon purple-theme">🧠</div>
+                    <h3 class="why-card-title">Ghi nhớ lâu</h3>
+                    <p class="why-card-desc">Phương pháp lặp lại ngắt quãng (Spaced Repetition) kết hợp Flashcard tương tác giúp ghi nhớ chuỗi phản ứng và hóa trị một cách tự nhiên.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="why-card glass-card fade-in-section">
+                    <div class="why-icon yellow-theme">🎮</div>
+                    <h3 class="why-card-title">Học qua Game</h3>
+                    <p class="why-card-desc">Chơi mà học với hệ thống game cân bằng hóa học, đấu trường nguyên tố giúp xua tan áp lực thi cử và tạo động lực học tập.</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="why-card glass-card fade-in-section">
+                    <div class="why-icon blue-theme">🤖</div>
+                    <h3 class="why-card-title">AI hỗ trợ</h3>
+                    <p class="why-card-desc">Gia sư AI thông minh đồng hành mọi lúc mọi nơi, sẵn sàng phân tích và hướng dẫn giải các bài tập khó từ cơ bản đến nâng cao.</p>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="why-card glass-card fade-in-section">
+                    <div class="why-icon green-theme">🏆</div>
+                    <h3 class="why-card-title">Theo dõi tiến bộ</h3>
+                    <p class="why-card-desc">Hệ thống Dashboard báo cáo trực quan điểm mạnh, điểm yếu và gợi ý lộ trình ôn luyện tối ưu hóa thời gian học tập.</p>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="why-card glass-card fade-in-section">
+                    <div class="why-icon pink-theme">📈</div>
+                    <h3 class="why-card-title">Nâng cao điểm số</h3>
+                    <p class="why-card-desc">Cam kết cải thiện kết quả học tập vượt trội nhờ ngân hàng đề kiểm tra bám sát cấu trúc đề thi THPT và các kỳ thi lớn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section class="cta-section" id="ai-tutor">
+        <div class="container">
+            <div class="cta-card glass-card fade-in-section">
+                <div class="cta-glow"></div>
+                <div class="cta-content">
+                    <h2 class="cta-title">Sẵn sàng bứt phá điểm số Hóa học?</h2>
+                    <p class="cta-desc">Hãy bắt đầu từ bài Mở đầu và Bài 1 – Thành phần của nguyên tử.</p>
+                    <a href="#lessons" class="btn btn-white btn-ripple">Vào danh sách bài học</a>
+                </div>
+                <div class="cta-decoration">
+                    <!-- Mini chemistry graphic inside CTA -->
+                    <div class="mini-molecule floating">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                            <line x1="30" y1="60" x2="90" y2="60" stroke="#ffffff" stroke-width="2" stroke-opacity="0.5"/>
+                            <line x1="60" y1="30" x2="60" y2="90" stroke="#ffffff" stroke-width="2" stroke-opacity="0.5"/>
+                            <circle cx="30" cy="60" r="12" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="90" cy="60" r="12" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="60" cy="30" r="16" fill="url(#ctaMoleculeGrad)" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="60" cy="90" r="10" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="ctaMoleculeGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#06b6d4" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="main-footer" id="contact">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <a href="#" class="logo footer-logo">
+                    <span class="logo-icon">🧪</span>
+                    <span class="logo-text">Học Hóa cùng Thầy Lộc</span>
+                </a>
+                <p class="footer-desc">Đồng hành cùng học sinh chinh phục môn Hóa học bằng phương pháp tư duy trực quan và công nghệ tiên tiến.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Khám phá</h4>
+                <ul>
+                    <li><a href="#lessons">Bài học</a></li>
+                    <li><a href="trac-nghiem.html">Trắc nghiệm</a></li>
+                    <li><a href="game.html">Game Hóa học</a></li>
+                    <li><a href="ai-gia-su.html">AI Gia sư</a></li>
+                    <li><a href="vao-lop.html">Vào lớp</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact" id="contact-info">
+                <h4>Liên hệ</h4>
+                <p>📧 Email: <a href="mailto:locmkhai@gmail.com" style="color:inherit;text-decoration:underline">locmkhai@gmail.com</a></p>
+                <p>💬 Gửi câu hỏi học tập qua email trên</p>
+                <p class="meta" style="opacity:.85;font-size:.9rem">Mã lớp do thầy gửi (vd. H10-26)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>&copy; 2026 Học Hóa cùng Thầy Lộc. All rights reserved.</p>
+                <p class="designed-by">Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Lên đầu trang">
+        <svg class="back-to-top-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        <span class="back-to-top-text">Lên đầu trang</span>
+    </button>
+
+    <!-- Javascript file -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="progress.js"></script>
+    <script type="module" src="script.js"></script>
+    <script>
+      if (window.HocHoaProgress) HocHoaProgress.paintLessonCards();
+      document.querySelectorAll('.js-soon').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var msg = a.getAttribute('data-soon') || 'Tính năng sắp ra mắt.';
+          var toast = document.getElementById('toast');
+          if (toast) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(function () { toast.classList.remove('show'); }, 3200);
+          } else {
+            alert(msg);
+          }
+        });
+      });
+    </script>
+
+    <script>
+      (function(){
+        if(!window.HocHoaProgress) return;
+        var name = HocHoaProgress.getStudentName();
+        var code = HocHoaProgress.getClassCode();
+        if(name && code){
+          var nav = document.querySelector('.nav-links');
+          if(nav && !document.getElementById('sessionBadge')){
+            var li = document.createElement('li');
+            li.id = 'sessionBadge';
+            li.innerHTML = '<span class="nav-link" style="opacity:.85;cursor:default">👤 '+name+' · '+code+'</span>';
+            nav.appendChild(li);
+          }
+        }
+      })();
+    </script>
+
+</body>
+</html>

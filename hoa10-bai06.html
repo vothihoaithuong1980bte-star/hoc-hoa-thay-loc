@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 6. Xu hướng biến đổi tính chất nguyên tố trong chu kì và nhóm | Học Hóa cùng Thầy Lộc</title>
+  <meta name="description" content="Bài 6 Hóa 10 KNTT - Bán kính nguyên tử, độ âm điện, tính kim loại và phi kim theo chu kì và nhóm A.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #06b6d4;
+      --dark: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      --font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .back {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+    }
+    .back:hover { background: #dbeafe; text-decoration: none; }
+    .prog { height: 4px; background: #e2e8f0; }
+    .bar { height: 100%; width: 0; background: var(--grad); transition: width 0.1s linear; }
+
+    .layout {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+    }
+    .side {
+      position: sticky;
+      top: 72px;
+      height: max-content;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+    .side h3 { margin: 0 0 12px; font-size: 0.95rem; }
+    .side a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .side a:hover, .side a.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 32px 28px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+      border-color: #dbeafe;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.2;
+      margin: 14px 0 8px;
+      font-weight: 800;
+    }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+
+    .card {
+      padding: 26px 24px;
+      margin-top: 18px;
+      scroll-margin-top: 80px;
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .card h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card p { margin: 0 0 12px; }
+    .card ul, .card ol { margin: 0 0 14px; padding-left: 1.3em; }
+    .card li { margin-bottom: 6px; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .box b { display: block; margin-bottom: 4px; color: var(--dark); }
+
+    .callout {
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+    }
+    .memory {
+      padding: 16px 18px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+    }
+    .note {
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .ask {
+      padding: 14px 16px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .symbol-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px;
+      background: radial-gradient(circle at center, #eff6ff, #f8fafc);
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .nuclide {
+      font-family: ui-monospace, monospace;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      position: relative;
+      line-height: 1;
+      padding: 8px 16px;
+    }
+    .nuclide .A {
+      position: absolute;
+      left: -0.15em;
+      top: -0.35em;
+      font-size: 0.55em;
+    }
+    .nuclide .Z {
+      position: absolute;
+      left: -0.15em;
+      bottom: -0.25em;
+      font-size: 0.55em;
+    }
+    .nuclide .X { margin-left: 0.55em; }
+
+    .isotope-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .iso {
+      text-align: center;
+      padding: 16px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .iso .atom-mini {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 2px solid #93c5fd;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: #eff6ff;
+    }
+    .iso .core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .iso .name { font-weight: 700; font-size: 0.9rem; }
+    .iso .meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .formula {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+    .formula-block {
+      display: block;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.98rem;
+      margin: 12px 0;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .chart {
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .chart h4 { margin: 0 0 12px; font-size: 0.95rem; text-align: center; }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 28px;
+      height: 180px;
+      padding: 0 12px 8px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 64px;
+    }
+    .bar-fill {
+      width: 48px;
+      border-radius: 8px 8px 0 0;
+      background: var(--grad);
+      min-height: 4px;
+    }
+    .bar-pct { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .bar-label { font-size: 0.8rem; font-weight: 600; margin-top: 6px; text-align: center; }
+
+    .example {
+      padding: 16px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--grad); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    .answer, .result {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .answer.show, .result.show { display: block; }
+
+    .option {
+      display: block;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option:hover { background: #f8fafc; border-color: #bfdbfe; }
+    .option input { margin-right: 8px; }
+
+    .quiz-q {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-q:last-of-type { border-bottom: none; }
+    .quiz-q.quiz-correct {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-wrong {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .quiz-q.quiz-unanswered {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+    .question-feedback {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .question-explanation {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 8px;
+      flex-wrap: wrap;
+    }
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      z-index: 40;
+    }
+    .top-btn.show { display: grid; place-items: center; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 0 14px; }
+      .side { position: relative; top: 0; }
+      .grid2, .grid3, .isotope-cards { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .card { padding: 20px 16px; }
+    }
+  
+    .orbit-box {
+      display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; margin: 6px 0;
+    }
+    .orb {
+      width: 28px; height: 28px; border: 2px solid #334155; border-radius: 4px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; background: #fff;
+    }
+    .cfg {
+      font-family: ui-monospace, monospace; background: #0f172a; color: #e2e8f0;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .data-table { width: 100%; overflow-x: auto; margin: 12px 0; }
+    .data-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 320px; }
+    .data-table th, .data-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .data-table th { background: #eff6ff; color: var(--primary); }
+    .data-table tr:nth-child(even) td { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="head">
+      <a class="logo" href="index.html">Học Hóa <span>cùng Thầy Lộc</span></a>
+      <a class="back" href="index.html#lessons">← Danh sách bài</a>
+    </div>
+    <div class="prog"><div class="bar" id="progressBar"></div></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <h3>Mục lục</h3>
+      <a href="#muctieu">Mục tiêu</a>
+      <a href="#cauhinh">Cấu hình e nhóm A</a>
+      <a href="#bankinh">Bán kính nguyên tử</a>
+      <a href="#doamdien">Độ âm điện</a>
+      <a href="#kimloai">Tính kim loại &amp; phi kim</a>
+      <a href="#vidu">Ví dụ</a>
+      <a href="#luyentap">Luyện tập</a>
+      <a href="#quiz">Trắc nghiệm</a>
+      <a href="#ghinho">Ghi nhớ</a>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <span class="badge">Hóa 10 · KNTT · Bài 6</span>
+        <h1>Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một chu kì và trong một nhóm</h1>
+        <p class="muted">Bán kính nguyên tử · Độ âm điện · Tính kim loại và tính phi kim</p>
+      </section>
+
+      <section id="muctieu" class="card">
+        <h2>🎯 Mục tiêu</h2>
+        <ul>
+          <li>Giải thích được xu hướng biến đổi <b>bán kính nguyên tử</b> trong một chu kì và trong một nhóm A (lực hút hạt nhân – electron ngoài cùng; số lớp electron).</li>
+          <li>Nhận xét và giải thích được xu hướng biến đổi <b>độ âm điện</b> và <b>tính kim loại / phi kim</b> của nguyên tử các nguyên tố trong một chu kì, trong một nhóm A.</li>
+        </ul>
+        <div class="ask"><b>Câu hỏi mở đầu:</b> Trong bảng tuần hoàn, một số tính chất của nguyên tử và đơn chất biến đổi theo xu hướng nào trong một chu kì, trong một nhóm A? Vì sao?</div>
+      </section>
+
+      <section id="cauhinh" class="card">
+        <h2>① Cấu hình electron lớp ngoài cùng – nhóm A</h2>
+        <p>Nhóm A gồm các nguyên tố <b>s</b> và <b>p</b>. Nguyên tử các nguyên tố cùng một nhóm A có <b>số electron lớp ngoài cùng (electron hoá trị) bằng nhau</b> (trừ He trong nhóm VIIIA) → tính chất hoá học tương tự nhau.</p>
+        <p>Sau mỗi chu kì, cấu hình electron lớp ngoài cùng được <b>lặp lại tuần hoàn</b>. Sự biến đổi tuần hoàn cấu hình e lớp ngoài cùng khi Z tăng là nguyên nhân biến đổi tuần hoàn tính chất các nguyên tố.</p>
+        <div class="data-table">
+          <table>
+            <thead><tr><th>Nhóm</th><th>IA</th><th>IIA</th><th>IIIA</th><th>IVA</th><th>VA</th><th>VIA</th><th>VIIA</th><th>VIIIA</th></tr></thead>
+            <tbody>
+              <tr><td>Chu kì 2</td><td>Li 2s¹</td><td>Be 2s²</td><td>B 2s²2p¹</td><td>C 2s²2p²</td><td>N 2s²2p³</td><td>O 2s²2p⁴</td><td>F 2s²2p⁵</td><td>Ne 2s²2p⁶</td></tr>
+              <tr><td>Chu kì 3</td><td>Na 3s¹</td><td>Mg 3s²</td><td>Al 3s²3p¹</td><td>Si 3s²3p²</td><td>P 3s²3p³</td><td>S 3s²3p⁴</td><td>Cl 3s²3p⁵</td><td>Ar 3s²3p⁶</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><b>Nhớ:</b> Số e ngoài cùng nhóm A thường bằng số thứ tự nhóm (He là ngoại lệ).</div>
+      </section>
+
+      <section id="bankinh" class="card">
+        <h2>② Bán kính nguyên tử</h2>
+        <p>Một cách gần đúng, bán kính nguyên tử ≈ <b>nửa khoảng cách</b> giữa hai hạt nhân gần nhau nhất trong chất rắn đơn chất hoặc phân tử hai nguyên tử giống nhau.</p>
+        <p>Bán kính phụ thuộc lực hút giữa hạt nhân và electron lớp ngoài cùng: <b>lực hút tăng → bán kính giảm</b> và ngược lại.</p>
+        <div class="callout">
+          <b>Xu hướng:</b><br>
+          • <b>Trong một chu kì:</b> bán kính nguyên tử <b>giảm</b> theo chiều tăng Z (cùng số lớp e, lực hút hạt nhân tăng).<br>
+          • <b>Trong một nhóm A:</b> bán kính nguyên tử <b>tăng</b> theo chiều tăng Z (số lớp electron tăng).
+        </div>
+        <div class="example">
+          <b>Ví dụ:</b> So sánh bán kính Li (Z=3) và K (Z=19)?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v1',this)">💡 Hiện lời giải</button>
+          <div id="v1" class="answer">
+            Cùng nhóm IA. K có nhiều lớp electron hơn Li → bán kính K <b>lớn hơn</b> Li (trong nhóm A: bán kính tăng từ trên xuống).
+          </div>
+        </div>
+        <div class="example">
+          <b>Ví dụ:</b> So sánh bán kính Ca (Z=20) và Se (Z=34)?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v2',this)">💡 Hiện lời giải</button>
+          <div id="v2" class="answer">
+            Cùng chu kì 4. Se đứng bên phải Ca → Z lớn hơn, lực hút e ngoài cùng mạnh hơn → bán kính Se <b>nhỏ hơn</b> Ca.
+          </div>
+        </div>
+      </section>
+
+      <section id="doamdien" class="card">
+        <h2>③ Độ âm điện</h2>
+        <p><b>Độ âm điện (χ)</b> đặc trưng khả năng hút electron của nguyên tử khi tạo liên kết hoá học.</p>
+        <ul>
+          <li>Độ âm điện <b>nhỏ</b> → dễ nhường electron.</li>
+          <li>Độ âm điện <b>lớn</b> → dễ nhận electron.</li>
+        </ul>
+        <p>Bảng giá trị tương đối theo L. C. Pauling (1932). Ví dụ: F (3,98) lớn nhất trong các nguyên tố thông dụng; Cs (0,79) rất nhỏ.</p>
+        <div class="callout">
+          <b>Xu hướng theo chiều tăng Z:</b><br>
+          • <b>Trong chu kì:</b> độ âm điện <b>tăng</b> từ trái sang phải (số e ngoài cùng tăng, lực hút tăng).<br>
+          • <b>Trong nhóm A:</b> độ âm điện <b>giảm</b> từ trên xuống (số lớp e tăng, lực hút e ngoài cùng giảm).
+        </div>
+        <div class="note"><b>Em có biết — Năng lượng ion hoá thứ nhất (I₁):</b> năng lượng tối thiểu để tách e thứ nhất khỏi nguyên tử khí ở trạng thái cơ bản. Trong chu kì I₁ có xu hướng tăng; trong nhóm A có xu hướng giảm theo chiều tăng Z.</div>
+        <div class="example">
+          <b>Ví dụ:</b> Dãy Ca, Mg, P, S sắp theo độ âm điện tăng dần. Giải thích?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v3',this)">💡 Hiện lời giải</button>
+          <div id="v3" class="answer">
+            Mg và Ca cùng nhóm IIA → χ(Mg) &gt; χ(Ca) (từ trên xuống giảm).<br>
+            P và S cùng chu kì 3 → χ(S) &gt; χ(P) (trái → phải tăng).<br>
+            Mg (IIA) nhỏ hơn P, S (VA, VIA) trong cùng vùng chu kì 3.<br>
+            → Thứ tự tăng: <b>Ca &lt; Mg &lt; P &lt; S</b>.
+          </div>
+        </div>
+      </section>
+
+      <section id="kimloai" class="card">
+        <h2>④ Tính kim loại và tính phi kim</h2>
+        <h3>1. Khái niệm</h3>
+        <ul>
+          <li><b>Tính kim loại:</b> nguyên tử dễ nhường electron thành ion dương. Càng dễ nhường → tính kim loại càng mạnh.</li>
+          <li><b>Tính phi kim:</b> nguyên tử dễ nhận electron thành ion âm. Càng dễ nhận → tính phi kim càng mạnh.</li>
+        </ul>
+        <h3>2. Xu hướng biến đổi</h3>
+        <div class="callout">
+          <b>Trong một chu kì</b> (Z tăng, trái → phải): bán kính giảm, lực hút tăng → khả năng nhường e giảm, nhận e tăng → <b>tính kim loại giảm, tính phi kim tăng</b>.<br><br>
+          <b>Trong một nhóm A</b> (Z tăng, trên → dưới): bán kính tăng nhanh → lực hút e ngoài cùng giảm → <b>tính kim loại tăng, tính phi kim giảm</b>.
+        </div>
+        <div class="data-table">
+          <table>
+            <thead><tr><th>Chu kì 3</th><th>Na</th><th>Mg</th><th>Al</th><th>Si</th><th>P</th><th>S</th><th>Cl</th></tr></thead>
+            <tbody>
+              <tr><td>Tính chất</td><td>KL điển hình</td><td>KL mạnh</td><td>KL hoạt động</td><td>PK rất yếu</td><td>PK yếu</td><td>PK TB</td><td>PK điển hình</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:0.9rem">Chiều giảm tính kim loại / tăng tính phi kim: Na → Cl</p>
+        <div class="grid2">
+          <div class="box"><b>Nhóm IA</b>Li → Na → K → Rb → Cs<br>Chiều <b>tăng</b> tính kim loại</div>
+          <div class="box"><b>Nhóm VIIA</b>F → Cl → Br → I<br>Chiều <b>giảm</b> tính phi kim</div>
+        </div>
+        <div class="example">
+          <b>Thí nghiệm gợi ý:</b> Na phản ứng với nước mạnh hơn Mg → tính kim loại Na &gt; Mg (cùng chu kì, Na bên trái).<br>
+          Cl₂ oxi hoá I⁻ trong dung dịch KI → tính phi kim Cl &gt; I (cùng nhóm VIIA, Cl ở trên).
+        </div>
+      </section>
+
+      <section id="vidu" class="card">
+        <h2>💡 Ví dụ vận dụng</h2>
+        <div class="example">
+          <b>BT.</b> Sắp xếp Ba, Mg, Ca, Sr theo thứ tự giảm dần tính kim loại và giải thích.
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v4',this)">💡 Hiện lời giải</button>
+          <div id="v4" class="answer">
+            Cùng nhóm IIA. Trong nhóm A, tính kim loại tăng từ trên xuống.<br>
+            → <b>Ba &gt; Sr &gt; Ca &gt; Mg</b>.
+          </div>
+        </div>
+        <div class="example">
+          <b>BT.</b> Trong O, F, Cl, Se nguyên tố có tính phi kim mạnh nhất là?
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v5',this)">💡 Hiện lời giải</button>
+          <div id="v5" class="answer">
+            F đứng đầu nhóm VIIA (trên cùng) và có độ âm điện rất lớn → <b>F</b> có tính phi kim mạnh nhất trong bốn nguyên tố nêu.
+          </div>
+        </div>
+        <div class="example">
+          <b>BT (Almelec):</b> Hợp kim Al + Mg + Si. Sắp xếp tăng dần bán kính; giảm dần độ âm điện.
+          <br><button type="button" class="btn btn-primary" onclick="toggleAns('v6',this)">💡 Hiện lời giải</button>
+          <div id="v6" class="answer">
+            Bán kính tăng: <b>Si &lt; Al &lt; Mg</b> (cùng chu kì 3: Si, Al; Mg cùng nhóm IIA với… thực tế trong chu kì 3: Mg &gt; Al &gt; Si về bán kính).<br>
+            Độ âm điện giảm: <b>Si &gt; Al &gt; Mg</b> (trái → phải trong chu kì: χ tăng).
+          </div>
+        </div>
+      </section>
+
+      <section id="luyentap" class="card">
+        <h2>✏️ Luyện tập nhanh</h2>
+        <div class="example">
+          <b>Trong một chu kì, bán kính nguyên tử:</b>
+          <label class="option"><input type="radio" name="p" value="A"> A. Tăng theo chiều tăng Z</label>
+          <label class="option"><input type="radio" name="p" value="B"> B. Giảm theo chiều tăng Z</label>
+          <label class="option"><input type="radio" name="p" value="C"> C. Không đổi</label>
+          <label class="option"><input type="radio" name="p" value="D"> D. Tăng rồi giảm</label>
+          <button type="button" class="btn btn-primary" style="margin-top:8px" onclick="practice()">Kiểm tra</button>
+          <div id="pa" class="answer"></div>
+        </div>
+      </section>
+
+      <section id="quiz" class="card">
+        <h2>📝 Trắc nghiệm trong bài (5 câu)</h2>
+        <form id="quizForm">
+          <div class="quiz-q" data-explanation="Trong chu kì: cùng số lớp e, Z tăng → lực hút tăng → bán kính giảm.">
+            <b>Câu 1.</b> Trong một chu kì, bán kính nguyên tử:
+            <label class="option"><input type="radio" name="q1" value="A"> A. Tăng theo chiều tăng Z</label>
+            <label class="option"><input type="radio" name="q1" value="B"> B. Giảm theo chiều tăng Z</label>
+            <label class="option"><input type="radio" name="q1" value="C"> C. Không đổi</label>
+            <label class="option"><input type="radio" name="q1" value="D"> D. Tăng rồi giảm thất thường</label>
+          </div>
+          <div class="quiz-q" data-explanation="Trong nhóm A: số lớp e tăng → bán kính tăng, χ giảm.">
+            <b>Câu 2.</b> Trong một nhóm A, theo chiều từ trên xuống:
+            <label class="option"><input type="radio" name="q2" value="A"> A. Bán kính giảm, độ âm điện tăng</label>
+            <label class="option"><input type="radio" name="q2" value="B"> B. Bán kính tăng, độ âm điện giảm</label>
+            <label class="option"><input type="radio" name="q2" value="C"> C. Cả hai đều tăng</label>
+            <label class="option"><input type="radio" name="q2" value="D"> D. Cả hai đều giảm</label>
+          </div>
+          <div class="quiz-q" data-explanation="Trong chu kì: tính kim loại giảm, tính phi kim tăng theo chiều tăng Z.">
+            <b>Câu 3.</b> Trong một chu kì, theo chiều tăng Z:
+            <label class="option"><input type="radio" name="q3" value="A"> A. Tính kim loại tăng, phi kim giảm</label>
+            <label class="option"><input type="radio" name="q3" value="B"> B. Tính kim loại giảm, phi kim tăng</label>
+            <label class="option"><input type="radio" name="q3" value="C"> C. Cả hai tăng</label>
+            <label class="option"><input type="radio" name="q3" value="D"> D. Cả hai giảm</label>
+          </div>
+          <div class="quiz-q" data-explanation="Nhóm IA: tính kim loại tăng từ trên xuống → Cs mạnh hơn K, Na, Li.">
+            <b>Câu 4.</b> Nguyên tố có tính kim loại mạnh nhất trong Li, Na, K, Cs là:
+            <label class="option"><input type="radio" name="q4" value="A"> A. Li</label>
+            <label class="option"><input type="radio" name="q4" value="B"> B. Na</label>
+            <label class="option"><input type="radio" name="q4" value="C"> C. K</label>
+            <label class="option"><input type="radio" name="q4" value="D"> D. Cs</label>
+          </div>
+          <div class="quiz-q" data-explanation="F đứng đầu nhóm VIIA, độ âm điện lớn → tính phi kim mạnh nhất.">
+            <b>Câu 5.</b> Trong O, F, Cl, Se nguyên tố có tính phi kim mạnh nhất là:
+            <label class="option"><input type="radio" name="q5" value="A"> A. O</label>
+            <label class="option"><input type="radio" name="q5" value="B"> B. F</label>
+            <label class="option"><input type="radio" name="q5" value="C"> C. Se</label>
+            <label class="option"><input type="radio" name="q5" value="D"> D. Cl</label>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="grade()">Chấm điểm</button>
+        </form>
+        <div id="qr" class="result"></div>
+      </section>
+
+      <section id="ghinho" class="card">
+        <h2>⭐ Ghi nhớ – Em đã học</h2>
+        <div class="memory">
+          <p><b>Theo chiều tăng Z:</b></p>
+          <ul style="margin:0;padding-left:1.2em">
+            <li><b>Trong chu kì:</b> bán kính ↓ · độ âm điện ↑ · tính kim loại ↓ · tính phi kim ↑ · số e hoá trị nhóm A tăng từ 1 → 8.</li>
+            <li><b>Trong nhóm A:</b> bán kính ↑ · độ âm điện ↓ · tính kim loại ↑ · tính phi kim ↓.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="nav-btns">
+        <a class="btn btn-secondary" href="hoa10-bai05.html">← Bài 5</a>
+        <a class="btn btn-primary" href="index.html#lessons">🏠 Danh sách bài học</a>
+      </div>
+    </main>
+  </div>
+
+  <button id="top" class="top-btn" aria-label="Lên đầu" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+  <script>if (window.HocHoaProgress) HocHoaProgress.requireLoginRedirect();</script>
+  <script>
+    var __progress = window.HocHoaProgress && HocHoaProgress.trackLessonPage('hoa10-bai06');
+    function toggleAns(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'Ẩn lời giải' : '💡 Hiện lời giải';
+    }
+    function practice() {
+      const c = document.querySelector('input[name=p]:checked');
+      const e = document.getElementById('pa');
+      e.classList.add('show');
+      e.innerHTML = c && c.value === 'B'
+        ? '✅ Đúng! Trong chu kì, bán kính <b>giảm</b> theo chiều tăng Z.'
+        : '❌ Đáp án đúng: <b>B</b>.';
+    }
+    function grade() {
+      const answers = { q1: 'B', q2: 'B', q3: 'B', q4: 'D', q5: 'B' };
+      let score = 0, answered = 0;
+      for (const q in answers) {
+        const checked = document.querySelector('input[name=' + q + ']:checked');
+        if (checked) answered++;
+        const block = document.querySelector('input[name=' + q + ']').closest('.quiz-q');
+        block.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-unanswered');
+        const old = block.querySelector('.question-feedback');
+        if (old) old.remove();
+        const ok = checked && checked.value === answers[q];
+        if (ok) score++;
+        block.classList.add(ok ? 'quiz-correct' : (checked ? 'quiz-wrong' : 'quiz-unanswered'));
+        const f = document.createElement('div');
+        f.className = 'question-feedback';
+        f.textContent = ok ? '✅ Đúng' : ('💡 ' + (block.getAttribute('data-explanation') || ''));
+        block.appendChild(f);
+      }
+      const r = document.getElementById('qr');
+      r.classList.add('show');
+      r.innerHTML = '<b>Kết quả: ' + score + '/5</b>' + (answered < 5 ? ' (chưa trả lời đủ)' : '');
+      if (window.HocHoaProgress) {
+        try { HocHoaProgress.recordQuiz('hoa10-bai06', score, 5, 'quiz'); } catch (e) {}
+      }
+    }
+    // progress bar + side active
+    (function () {
+      const bar = document.getElementById('progressBar');
+      const links = document.querySelectorAll('.side a');
+      const sections = [];
+      links.forEach(function (a) {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) sections.push({ id: id, el: el, a: a });
+      });
+      function onScroll() {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+        if (bar) bar.style.width = Math.min(100, Math.max(0, p)) + '%';
+        let cur = sections[0];
+        sections.forEach(function (s) {
+          if (s.el.getBoundingClientRect().top <= 100) cur = s;
+        });
+        links.forEach(function (a) { a.classList.remove('active'); });
+        if (cur) cur.a.classList.add('active');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
